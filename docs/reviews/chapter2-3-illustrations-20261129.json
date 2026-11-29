@@ -1,0 +1,338 @@
+{
+  "基準コミット": "bbf3441",
+  "標準画風": {
+    "技術図の元の指示": "crane-app/docs/reviews/figure-style-jobs-20261106.json の overhead の共通指示",
+    "技術図の参照": "1-4_crane_types_style26.png",
+    "概念図の組版": "figure-tools/ch3_pipe_typography_native_20261018.py、教材図_作図仕様_ChatGPT用.md",
+    "概念図の参照": "3-2_pipe_paths_daily.png"
+  },
+  "照合資料": [
+    "公式書籍 第3章 p.130–131",
+    "https://laws.e-gov.go.jp/law/347M50002000034"
+  ],
+  "画像生成": {
+    "references": [
+      "crane-app/CraneExam/Resources/images/1-4_crane_types_style26.png"
+    ],
+    "cableSystems": {
+      "scope": "第3章・給電方式",
+      "prompt": "Use case: style-transfer / scientific-educational. Edit reference image 1 as a professional Japanese crane exam textbook figure. Preserve the depicted technical objects, topology and distinctions. White background, clean CAD-realistic 3D steel, restrained dark navy painted metal, silver metal, small red functional accents. Soft neutral studio light, very faint contact shadows. No dirt, rust, scenery, sketch outlines, cartoons, ornate framing or gradients on background. Uniform navy Japanese sans-serif, medium bold, title about 3.2% canvas width, panel labels 2.5%, callouts >=2.3%. Reader can zoom on phone; avoid giant bold headlines and fine unreadable paragraphs. About 6% outer margin, generous breathing room between components and labels. No tiny instructions, prompt text, brand, watermark, repetitive footer or decorative box. Reference image 2 establishes the clean realistic 3D finish and restrained overall layout, not its objects. Output one finished figure, landscape 3:2.\nDeliver the art layer only: NO writing, letters, numbers, arrows or leaders, labels will be typeset by the original program afterwards. Four individual full assemblies, 2x2 evenly positioned on pure white and completely separated with wide gutters at x=50% and y=50%. Preserve original diagram as a reference for the cable routing. Upper left: insulated continuous festoon cable hanging in three open U loops on sliding trolleys under a rail, both ends secured. Upper right: moving cable drum with multiple turns and one paid-out straight cable to a fixed bracket. Lower left: articulated U shaped drag chain, visible insulated cord inside its hollow links. Lower right: authentic cable carrier for a Japanese travelling crane: a long horizontal travelling carriage on small rail wheels, one grooved vertical-plane cable sheave at EACH end of the carriage, the two grooved sheaves sit side by side horizontally, joined by the same rigid chassis. Insulated cable guided around sheaves without being wound up in layers. Distinguish from the single wound reel at upper right and from the hinged chain at lower left. Restrained red cable accent, navy steel chassis, no freehand drawings. White ground, 1536x1024. No titles or text at this stage.",
+      "generated": "exec-444da4d6-e7fd-4438-83fd-b41984860a78.png",
+      "correctedCarrier": "exec-99d7a971-7e7d-463d-9398-2a7f7d9382f3.png",
+      "correction": "両端のケーブルホイールを裸の正面像にして、2個の端子とケーブルを組版で加えた。"
+    },
+    "trolley": {
+      "scope": "第3章・露出トロリと絶縁トロリダクト",
+      "prompt": "Use case: style-transfer / scientific-educational. Edit reference image 1 as a professional Japanese crane exam textbook figure. Preserve the depicted technical objects, topology and distinctions. White background, clean CAD-realistic 3D steel, restrained dark navy painted metal, silver metal, small red functional accents. Soft neutral studio light, very faint contact shadows. No dirt, rust, scenery, sketch outlines, cartoons, ornate framing or gradients on background. Uniform navy Japanese sans-serif, medium bold, title about 3.2% canvas width, panel labels 2.5%, callouts >=2.3%. Reader can zoom on phone; avoid giant bold headlines and fine unreadable paragraphs. About 6% outer margin, generous breathing room between components and labels. No tiny instructions, prompt text, brand, watermark, repetitive footer or decorative box. Reference image 2 establishes the clean realistic 3D finish and restrained overall layout, not its objects. Output one finished figure, landscape 3:2.\nArt layer only, omit ALL printed text, labels, arrows, lines and dots. Faithfully redraw the same two clean isolated cutaway mechanical specimens from image 1. Left: an exposed horizontal copper conductor bar supported OFF the metal support by a visibly distinct ribbed porcelain insulator; spring-loaded sliding collector shoe touches underside of bare copper bar. Right: insulated horizontal trolley duct with open cross-section exposing parallel copper conductors separated by insulators and a moving collector contacting one conductor inside the insulating cover. Preserve the original topology; illustrate a representative section, do not join the two examples. Center one specimen in each half, give both equal size, completely within frame. White background. Keep only mechanically necessary details. Leave generous clean margins between. No headings, typography, callouts, border or markings; labels are added accurately by the standard layout program.",
+      "generated": "exec-1057c8c7-c81b-4115-b3c3-9f13392dfef8.png"
+    }
+  },
+  "教材掲載図数": {
+    "2": 16,
+    "3": 56
+  },
+  "確認した表示幅": [
+    320,
+    390,
+    1150
+  ],
+  "模試からの教材参照数": 714,
+  "差し替え": [
+    {
+      "章": 2,
+      "節": 2,
+      "ブロック": "2-1-d7376d2c9b3f",
+      "旧": "2-1_clearance_elevation.svg",
+      "新": "ch2_plate_02_20261129.png",
+      "理由": "元の3D図で測る両端を示し、基準値は各図の真上にまとめた。"
+    },
+    {
+      "章": 2,
+      "節": 2,
+      "ブロック": "2-1-d060caab0c8d",
+      "旧": "2-1_clearance_plan.svg",
+      "新": "ch2_plate_03_20261129.png",
+      "理由": "元の3D図で測る両端を示し、基準値は各図の真上にまとめた。"
+    },
+    {
+      "章": 2,
+      "節": 3,
+      "ブロック": "2-2-7f3dc9d073bf",
+      "旧": "2-2_overwind_gap.svg",
+      "新": "ch2_plate_04_20261129.png",
+      "理由": "元の3D図で測る両端を示し、基準値は各図の真上にまとめた。"
+    },
+    {
+      "章": 2,
+      "節": 3,
+      "ブロック": "2-2-90a4aadde09f",
+      "旧": "2-2_no_entry_patterns.svg",
+      "新": "ch2_plate_05_20261129.png",
+      "理由": "6つの3D原画を2列に配置し、例外と禁止範囲を該当する絵の直下に置いた。"
+    },
+    {
+      "章": 2,
+      "節": 3,
+      "ブロック": "2-2-rev26-inner-angle",
+      "旧": "2-2_inner_angle_20261106.svg",
+      "新": "ch2_plate_06_20261129.svg",
+      "理由": "シーブとの接触位置を描き、危険のある内角側を面と矢印で示した。"
+    },
+    {
+      "章": 2,
+      "節": 4,
+      "ブロック": "2-3-rev26-annual-exception",
+      "旧": "2-3_annual_exception_20261106.svg",
+      "新": "ch2_plate_08_20261129.svg",
+      "理由": "2本に分かれていた時間軸を1本にし、試験日と満了日を左右に対応させた。"
+    },
+    {
+      "章": 2,
+      "節": 4,
+      "ブロック": "2-3-2ce0795b6403",
+      "旧": "2-3_storm_concept21.png",
+      "新": "ch2_plate_09_20261129.png",
+      "理由": "風と地震の条件・対象範囲を、それぞれの絵の下に配置した。"
+    },
+    {
+      "章": 2,
+      "節": 6,
+      "ブロック": "2-5-1ad141e4d4c0",
+      "旧": "2-6_safety_concept21.png",
+      "新": "ch2_plate_10_20261129.svg",
+      "理由": "同じ尺度で1個と6個の長さを比べ、切断荷重を使用時の最大荷重で割る例を示した。"
+    },
+    {
+      "章": 2,
+      "節": 6,
+      "ブロック": "2-5-82052de1679b",
+      "旧": "2-6_wire_reject.svg",
+      "新": "ch2_plate_11_20261129.png",
+      "理由": "数値で判定する2項目と、形で判定する3項目を分けた。"
+    },
+    {
+      "章": 2,
+      "節": 6,
+      "ブロック": "2-5-04b937d68d00",
+      "旧": "1-7_supplement_f14_20261023.png",
+      "新": "ch2_plate_12_20261129.svg",
+      "理由": "細いフィラ線を断面のすき間に示し、1よりを1本のストランドの1周で示した。"
+    },
+    {
+      "章": 2,
+      "節": 6,
+      "ブロック": "2-5-63b3dfa05c36",
+      "旧": "2-6_chain_reject.svg",
+      "新": "ch2_plate_14_20261129.png",
+      "理由": "伸び、リンク材の直径、き裂を各3D原画に対応させた。"
+    },
+    {
+      "章": 3,
+      "節": 2,
+      "ブロック": "3-1-13a38df60121",
+      "旧": "3-1_dc_ac_devices_daily.png",
+      "新": "ch3_plate_04_20261129.svg",
+      "理由": "電池とコンセントの例を保ち、交流の逆向きの矢印を別の時刻に分けた。"
+    },
+    {
+      "章": 3,
+      "節": 2,
+      "ブロック": "3-1-45654c8de316",
+      "旧": "3-1_dc_ac_schematic.png",
+      "新": "ch3_plate_05_20261129.svg",
+      "理由": "波形のゼロ線と時間軸をそろえ、変わる量を波の隣に記した。"
+    },
+    {
+      "章": 3,
+      "節": 2,
+      "ブロック": "3-1-rev26-rectify-smooth",
+      "旧": "3-1_rectify_smooth_20261106.svg",
+      "新": "ch3_plate_06_20261129.svg",
+      "理由": "波形のゼロ線と時間軸をそろえ、変わる量を波の隣に記した。"
+    },
+    {
+      "章": 3,
+      "節": 2,
+      "ブロック": "3-1-b89dac4e10c7",
+      "旧": "3-1_three_phase_schematic.png",
+      "新": "ch3_plate_08_20261129.svg",
+      "理由": "同じ時間軸に3本の波を正確に120°ずつずらして描いた。"
+    },
+    {
+      "章": 3,
+      "節": 2,
+      "ブロック": "3-1-cc879cee25bd",
+      "旧": "3-1_frequency_schematic.png",
+      "新": "ch3_plate_10_20261129.svg",
+      "理由": "同じ1秒を同じ長さで示し、2周期と3周期を比較した。"
+    },
+    {
+      "章": 3,
+      "節": 3,
+      "ブロック": "3-2-c642879a977a",
+      "旧": "3-2_series_formula_steps.png",
+      "新": "ch3_plate_12_20261129.svg",
+      "理由": "抵抗の値を回路記号のそばに置き、同じ電流が通る道と公式の対応を示した。"
+    },
+    {
+      "章": 3,
+      "節": 3,
+      "ブロック": "3-2-060defb159c2",
+      "旧": "3-2_parallel_branches_20261126.png",
+      "新": "ch3_plate_13_20261129.svg",
+      "理由": "両端の電圧、枝電流、2抵抗の公式を実際の数値で結び付けた。"
+    },
+    {
+      "章": 3,
+      "節": 3,
+      "ブロック": "3-2-9106b45ef6df",
+      "旧": "3-2_mixed_reduce_steps.png",
+      "新": "ch3_plate_14_20261129.svg",
+      "理由": "合成する前後を同じ位置に並べ、並列部分が20 Ωになることを示した。"
+    },
+    {
+      "章": 3,
+      "節": 3,
+      "ブロック": "3-2-3156387a7836",
+      "旧": "3-2_mixed_concept.png",
+      "新": "ch3_plate_15_20261129.svg",
+      "理由": "2本の枝の抵抗・電流と、共通にかかる電圧を整理した。"
+    },
+    {
+      "章": 3,
+      "節": 4,
+      "ブロック": "3-3-rev26-motor-efficiency",
+      "旧": "3-3_motor_efficiency_20261106.svg",
+      "新": "ch3_plate_20_20261129.svg",
+      "理由": "8 kWの内訳を同じ尺度の帯で示し、6対2の比を長さに反映した。"
+    },
+    {
+      "章": 3,
+      "節": 4,
+      "ブロック": "3-3-cc5fcce11282",
+      "旧": "3-2_rotor_compare_panel21_1.png",
+      "新": "ch3_plate_24_20261129.png",
+      "理由": "元の3D原画を拡大し、部品に接する引出線と日本語の部品名を外に配置した。"
+    },
+    {
+      "章": 3,
+      "節": 4,
+      "ブロック": "3-3-b02a8c0c5480",
+      "旧": "3-2_rotor_compare_panel21_2.png",
+      "新": "ch3_plate_25_20261129.png",
+      "理由": "元の3D原画を拡大し、部品に接する引出線と日本語の部品名を外に配置した。"
+    },
+    {
+      "章": 3,
+      "節": 5,
+      "ブロック": "3-4-2969c6c6cedd",
+      "旧": "3-4_contactor_motion_daily.png",
+      "新": "ch3_plate_30_20261129.svg",
+      "理由": "固定接点と可動接点のすき間をそろえ、通電時の接触が見えるようにした。"
+    },
+    {
+      "章": 3,
+      "節": 5,
+      "ブロック": "3-4-rev26-coasting",
+      "旧": "3-4_coasting_20261106.svg",
+      "新": "ch3_plate_33_20261129.svg",
+      "理由": "電動機とブレーキを同じ行で追い、ノッチごとの違いを比較できるようにした。"
+    },
+    {
+      "章": 3,
+      "節": 6,
+      "ブロック": "3-5-8a681115e198",
+      "旧": "3-5_supplement_f41_20261023.png",
+      "新": "ch3_plate_37_20261129.png",
+      "理由": "2方式の導体と集電子を同じ大きさの3D断面で示し、指示先を明確にした。"
+    },
+    {
+      "章": 3,
+      "節": 6,
+      "ブロック": "3-5-12b0c6d203d9",
+      "旧": "3-5_supplement_f42_20261023.png",
+      "新": "ch3_plate_38_20261129.png",
+      "理由": "3Dの機器を残し、巻取ドラムと両端にホイールがあるケーブルキャリアを区別した。"
+    },
+    {
+      "章": 3,
+      "節": 6,
+      "ブロック": "3-5-e1447cf7c88a",
+      "旧": "3-4_panel21_2.png",
+      "新": "ch3_plate_39_20261129.png",
+      "理由": "元の3D原画を拡大し、部品に接する引出線と日本語の部品名を外に配置した。"
+    },
+    {
+      "章": 3,
+      "節": 6,
+      "ブロック": "3-5-754e2fac3566",
+      "旧": "3-4_panel21_3.png",
+      "新": "ch3_plate_40_20261129.png",
+      "理由": "元の3D原画を拡大し、部品に接する引出線と日本語の部品名を外に配置した。"
+    },
+    {
+      "章": 3,
+      "節": 7,
+      "ブロック": "3-6-aebd12599f97",
+      "旧": "3-6_supplement_f43_20261023.svg",
+      "新": "ch3_plate_43_20261129.svg",
+      "理由": "交差を白抜きで示し、電源側と電動機側の端子名を対応させた。"
+    },
+    {
+      "章": 3,
+      "節": 7,
+      "ブロック": "3-6-afe8102eafa2",
+      "旧": "3-5_star_delta.svg",
+      "新": "ch3_plate_44_20261129.svg",
+      "理由": "巻線記号を3本ずつ配置し、Yの共通点とΔの3接点を明確にした。"
+    },
+    {
+      "章": 3,
+      "節": 7,
+      "ブロック": "3-6-0f85084f64ef",
+      "旧": "3-6_inverter_concept.png",
+      "新": "ch3_plate_45_20261129.svg",
+      "理由": "電力変換の順序と、4極での周波数と同期速度の対応を整理した。"
+    },
+    {
+      "章": 3,
+      "節": 7,
+      "ブロック": "3-6-1153e2d8ceb1",
+      "旧": "3-6_supplement_f40_20261023.svg",
+      "新": "ch3_plate_46_20261129.svg",
+      "理由": "固定子への電源と回転子側の3経路を描き分け、各抵抗の迂回路を結線した。"
+    },
+    {
+      "章": 3,
+      "節": 7,
+      "ブロック": "3-6-4262c95e67a7",
+      "旧": "3-6_supplement_f45_20261023.svg",
+      "新": "ch3_plate_48_20261129.svg",
+      "理由": "機械的につながる回転軸を二重線で示し、電気の流れと区別した。"
+    },
+    {
+      "章": 3,
+      "節": 8,
+      "ブロック": "3-7-639674ad2656",
+      "旧": "3-7_supplement_f47_20261023.svg",
+      "新": "ch3_plate_53_20261129.svg",
+      "理由": "安全と危険の境界線のように見えた斜線を除き、条件を一つずつ比較した。"
+    },
+    {
+      "章": 3,
+      "節": 8,
+      "ブロック": "3-7-777dba8fbd77",
+      "旧": "3-7_meters_concept.png",
+      "新": "ch3_plate_55_20261129.svg",
+      "理由": "1つの閉回路に2台の計器を配置し、測定する2点を接続点で示した。"
+    },
+    {
+      "章": 3,
+      "節": 8,
+      "ブロック": "3-7-36dea314d839",
+      "旧": "3-7_faults_concept.png",
+      "新": "ch3_plate_56_20261129.svg",
+      "理由": "同じ電源・負荷で切れ目と短絡の分岐を比較し、回路が閉じるかを示した。"
+    }
+  ]
+}

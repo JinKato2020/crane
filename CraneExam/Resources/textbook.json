@@ -5777,18 +5777,18 @@
               "id": "2-1-2fe4dea20552"
             },
             {
-              "type": "svg",
-              "file": "2-1_clearance_elevation.svg",
+              "type": "img",
               "caption": "頭上の間隔。0.4mと1.8mは、測り始める位置が違う。",
               "id": "2-1-d7376d2c9b3f",
-              "style": "figure"
+              "style": "figure",
+              "asset": "ch2_plate_02_20261129"
             },
             {
-              "type": "svg",
-              "file": "2-1_clearance_plan.svg",
+              "type": "img",
               "caption": "歩道幅は0.6m以上、乗り移る所のすき間は0.3m以下。例外は表で確認。",
               "id": "2-1-d060caab0c8d",
-              "style": "figure"
+              "style": "figure",
+              "asset": "ch2_plate_03_20261129"
             },
             {
               "id": "2-1-d88042194658",
@@ -5923,11 +5923,11 @@
               "id": "2-2-89d1a995dea1"
             },
             {
-              "type": "svg",
-              "file": "2-2_overwind_gap.svg",
+              "type": "img",
               "caption": "フック側の上面と、接触しそうな上部の物の下面との間隔を見る。縮尺は一定ではない。",
               "id": "2-2-7f3dc9d073bf",
-              "style": "figure"
+              "style": "figure",
+              "asset": "ch2_plate_04_20261129"
             },
             {
               "type": "p",
@@ -6152,11 +6152,11 @@
               ]
             },
             {
-              "type": "svg",
-              "file": "2-2_no_entry_patterns.svg",
+              "type": "img",
               "caption": "玉掛け方法と、立入りを禁止する条件を対応させる。",
               "id": "2-2-90a4aadde09f",
-              "style": "figure"
+              "style": "figure",
+              "asset": "ch2_plate_05_20261129"
             },
             {
               "type": "p",
@@ -6169,7 +6169,7 @@
             {
               "id": "2-2-rev26-inner-angle",
               "type": "svg",
-              "file": "2-2_inner_angle_20261106.svg",
+              "file": "ch2_plate_06_20261129.svg",
               "caption": "上から見た概念図。シーブで折れ曲がるロープの、角の内側を見る。",
               "style": "figure"
             },
@@ -6393,7 +6393,7 @@
             {
               "id": "2-3-rev26-annual-exception",
               "type": "svg",
-              "file": "2-3_annual_exception_20261106.svg",
+              "file": "ch2_plate_08_20261129.svg",
               "caption": "前は「性能検査の荷重試験」、後は「検査証の満了日」。どちらかに当てはまれば、年次の荷重試験を省略できる。",
               "style": "figure"
             },
@@ -6504,7 +6504,7 @@
             },
             {
               "type": "img",
-              "asset": "2-3_storm_concept21",
+              "asset": "ch2_plate_09_20261129",
               "caption": "暴風・地震の後は、作業を再開する前に各部分の異常を確かめる。",
               "id": "2-3-2ce0795b6403",
               "style": "figure"
@@ -6757,11 +6757,11 @@
               "id": "2-5-048bfe8fc88f"
             },
             {
-              "type": "img",
-              "asset": "2-6_safety_concept21",
+              "type": "svg",
               "caption": "使用時の最大の力を1とすると、切断荷重が6なら安全係数6。",
               "id": "2-5-1ad141e4d4c0",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch2_plate_10_20261129.svg"
             },
             {
               "type": "p",
@@ -6898,20 +6898,20 @@
               ]
             },
             {
-              "type": "svg",
-              "file": "2-6_wire_reject.svg",
+              "type": "img",
               "caption": "断線は10％以上、直径減少は7％超。フィラ線は断線率の計算に含めない。",
               "id": "2-5-82052de1679b",
-              "style": "figure"
+              "style": "figure",
+              "asset": "ch2_plate_11_20261129"
             },
             {
-              "type": "img",
-              "asset": "1-7_supplement_f14_20261023",
+              "type": "svg",
               "labels": [],
               "legend": [],
               "caption": "赤い細線がフィラ線。右の赤いストランドが1回転して、同じ側に戻るまでの長さが「1より」。断線率ではフィラ線を除く。",
               "id": "2-5-04b937d68d00",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch2_plate_12_20261129.svg"
             },
             {
               "type": "p",
@@ -6969,11 +6969,11 @@
               ]
             },
             {
-              "type": "svg",
-              "file": "2-6_chain_reject.svg",
+              "type": "img",
               "caption": "伸びは長さの5％超、摩耗はリンクを作る金属の直径の10％超。",
               "id": "2-5-63b3dfa05c36",
-              "style": "figure"
+              "style": "figure",
+              "asset": "ch2_plate_14_20261129"
             },
             {
               "type": "p",
@@ -8870,11 +8870,11 @@
               "id": "3-1-85937840267d"
             },
             {
-              "type": "img",
-              "asset": "3-1_dc_ac_devices_daily",
+              "type": "svg",
               "caption": "電池は直流、家庭のコンセントは交流の例。交流の反対向きの矢印は、別々の瞬間の向きを示す。",
               "id": "3-1-13a38df60121",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_04_20261129.svg"
             },
             {
               "type": "p",
@@ -8886,11 +8886,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-1_dc_ac_schematic",
+              "type": "svg",
               "caption": "縦は電流、横は時間。0線の上下で、流れる向きが反対になる。",
               "id": "3-1-45654c8de316",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_05_20261129.svg"
             },
             {
               "type": "p",
@@ -8941,7 +8941,7 @@
             {
               "id": "3-1-rev26-rectify-smooth",
               "type": "svg",
-              "file": "3-1_rectify_smooth_20261106.svg",
+              "file": "ch3_plate_06_20261129.svg",
               "caption": "交流 → 整流 → 平滑化。横軸は時間、縦軸は電圧。形の違いを見る模式図。",
               "style": "figure"
             },
@@ -8994,11 +8994,11 @@
               "id": "3-1-f5940dac987b"
             },
             {
-              "type": "img",
-              "asset": "3-1_three_phase_schematic",
+              "type": "svg",
               "caption": "左は1つの波、右は同じ振幅・周波数で1/3周期ずつずれた3つの波。",
               "id": "3-1-b89dac4e10c7",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_08_20261129.svg"
             },
             {
               "type": "p",
@@ -9035,11 +9035,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-1_frequency_schematic",
+              "type": "svg",
               "caption": "山と谷で1組。図では、同じ1秒間に2回・3回くり返す波を比較している。",
               "id": "3-1-cc879cee25bd",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_10_20261129.svg"
             },
             {
               "type": "p",
@@ -9161,11 +9161,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-2_series_formula_steps",
+              "type": "svg",
               "caption": "直列の公式と例題2。一本道の抵抗を足して、20Ω＋30Ω＝50Ω。",
               "id": "3-2-c642879a977a",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_12_20261129.svg"
             },
             {
               "id": "3-2-f5c4af03b6d0",
@@ -9189,11 +9189,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-2_parallel_branches_20261126",
+              "type": "svg",
               "caption": "例題3　30Ωと60Ωの枝を同じ60Vにつなぐ。電流は入口で分かれ、出口で合流する。",
               "id": "3-2-060defb159c2",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_13_20261129.svg"
             },
             {
               "type": "table",
@@ -9282,11 +9282,11 @@
               "id": "3-2-6e22d770fa6b"
             },
             {
-              "type": "img",
-              "asset": "3-2_mixed_reduce_steps",
+              "type": "svg",
               "caption": "例題4の前半。上の並列部分だけを20Ωに置き換えると、10Ωと20Ωの直列になる。",
               "id": "3-2-9106b45ef6df",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_14_20261129.svg"
             },
             {
               "type": "p",
@@ -9335,11 +9335,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-2_mixed_concept",
+              "type": "svg",
               "caption": "例題4の電流と電圧。分岐の手前3Aが、30Ω側2A・60Ω側1Aに分かれる。",
               "id": "3-2-3156387a7836",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_15_20261129.svg"
             },
             {
               "id": "3-2-rev26-practice-circuit",
@@ -9575,7 +9575,7 @@
             {
               "id": "3-3-rev26-motor-efficiency",
               "type": "svg",
-              "file": "3-3_motor_efficiency_20261106.svg",
+              "file": "ch3_plate_20_20261129.svg",
               "caption": "入る8kWのうち、軸の仕事は6kW、熱などの損失は2kW。効率は6÷8＝75％。",
               "style": "figure"
             },
@@ -9833,14 +9833,14 @@
             },
             {
               "type": "img",
-              "asset": "3-2_rotor_compare_panel21_1",
+              "asset": "ch3_plate_24_20261129",
               "caption": "かご形回転子：導体バーの両端を短絡環で接続。ブラシ・スリップリングは使わない。",
               "id": "3-3-cc5fcce11282",
               "style": "figure"
             },
             {
               "type": "img",
-              "asset": "3-2_rotor_compare_panel21_2",
+              "asset": "ch3_plate_25_20261129",
               "caption": "巻線形回転子：巻線をスリップリング・ブラシ経由で外部抵抗へ接続。交流電流は一定方向に流れ続けない。",
               "id": "3-3-b02a8c0c5480",
               "style": "figure"
@@ -10076,11 +10076,11 @@
               "id": "3-4-6579fecf776d"
             },
             {
-              "type": "img",
-              "asset": "3-4_contactor_motion_daily",
+              "type": "svg",
               "caption": "電磁接触器の動きの模式図。電流を流してコイルを電磁石にすると鉄片が引かれ、接点が閉じる。主回路と操作回路の配線は省略。",
               "id": "3-4-2969c6c6cedd",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_30_20261129.svg"
             },
             {
               "type": "img",
@@ -10203,7 +10203,7 @@
             {
               "id": "3-4-rev26-coasting",
               "type": "svg",
-              "file": "3-4_coasting_20261106.svg",
+              "file": "ch3_plate_33_20261129.svg",
               "caption": "コースチングノッチを備えた横行・走行の停止操作。モーターとブレーキを分けて見る。",
               "style": "figure"
             },
@@ -10477,7 +10477,7 @@
             },
             {
               "type": "img",
-              "asset": "3-5_supplement_f41_20261023",
+              "asset": "ch3_plate_37_20261129",
               "labels": [],
               "legend": [],
               "caption": "固定した導体に、動く集電子を接触させる。がいし・絶縁物で導体と支持構造を分離する。右はダクト内部を見せた切欠き図。",
@@ -10571,7 +10571,7 @@
             },
             {
               "type": "img",
-              "asset": "3-5_supplement_f42_20261023",
+              "asset": "ch3_plate_38_20261129",
               "labels": [],
               "legend": [],
               "caption": "ケーブルの余りに注目。カーテン式はたるみをつるし、巻取式はドラムに巻く。特殊チェーン式とケーブルキャリア式は、ケーブルを支える部分が折り返して追従する。",
@@ -10580,7 +10580,7 @@
             },
             {
               "type": "img",
-              "asset": "3-4_panel21_2",
+              "asset": "ch3_plate_39_20261129",
               "caption": "ケーブルリール：移動に合わせてケーブルを巻き取り・繰り出す。",
               "id": "3-5-e1447cf7c88a",
               "style": "figure"
@@ -10612,7 +10612,7 @@
             },
             {
               "type": "img",
-              "asset": "3-4_panel21_3",
+              "asset": "ch3_plate_40_20261129",
               "caption": "スリップリング・ブラシ：固定側のブラシが回転側のリングに接触。各相のリングを互いに絶縁する。",
               "id": "3-5-754e2fac3566",
               "style": "figure"
@@ -10667,7 +10667,7 @@
             },
             {
               "type": "svg",
-              "file": "3-6_supplement_f43_20261023.svg",
+              "file": "ch3_plate_43_20261129.svg",
               "caption": "三相のうち2本を入れ替えると、回転方向が変わる。",
               "id": "3-6-aebd12599f97",
               "style": "figure"
@@ -10741,7 +10741,7 @@
             },
             {
               "type": "svg",
-              "file": "3-5_star_delta.svg",
+              "file": "ch3_plate_44_20261129.svg",
               "caption": "左のYは3本の巻線の端が1か所に集まる。右のΔは、巻線の終わりを次の巻線の始まりにつなぎ、一周する。",
               "id": "3-6-afe8102eafa2",
               "style": "figure"
@@ -10794,11 +10794,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-6_inverter_concept",
+              "type": "svg",
               "caption": "上は電気の変換、下は周波数の比較。波は周波数を説明する模式図で、実際のPWM出力波形ではない。",
               "id": "3-6-0f85084f64ef",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_45_20261129.svg"
             },
             {
               "type": "p",
@@ -10873,7 +10873,7 @@
             },
             {
               "type": "svg",
-              "file": "3-6_supplement_f40_20261023.svg",
+              "file": "ch3_plate_46_20261129.svg",
               "caption": "巻線形の二次抵抗制御。回転子の巻線を3個のスリップリング経由で外部抵抗へつなぐ。接点は抵抗を迂回する道を作る。",
               "id": "3-6-1153e2d8ceb1",
               "style": "figure"
@@ -11013,7 +11013,7 @@
             },
             {
               "type": "svg",
-              "file": "3-6_supplement_f45_20261023.svg",
+              "file": "ch3_plate_48_20261129.svg",
               "caption": "直流電動機へ送る電圧を変える装置が違う。",
               "id": "3-6-4262c95e67a7",
               "style": "figure"
@@ -11275,7 +11275,7 @@
             },
             {
               "type": "svg",
-              "file": "3-7_supplement_f47_20261023.svg",
+              "file": "ch3_plate_53_20261129.svg",
               "caption": "電流の大きさと通電時間の関係を示す模式図。電流の経路・電源の種類などでも影響は変わる。",
               "id": "3-7-639674ad2656",
               "style": "figure"
@@ -11365,11 +11365,11 @@
               ]
             },
             {
-              "type": "img",
-              "asset": "3-7_meters_concept",
+              "type": "svg",
               "caption": "Aは電流計、Vは電圧計。抵抗の両端の電位差をVで測り、その道の電流をAで測る。",
               "id": "3-7-777dba8fbd77",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_55_20261129.svg"
             },
             {
               "type": "p",
@@ -11388,11 +11388,11 @@
               "id": "3-7-d1c1a9017e22"
             },
             {
-              "type": "img",
-              "asset": "3-7_faults_concept",
+              "type": "svg",
               "caption": "断線と短絡を、電流の通り道で見分ける。",
               "id": "3-7-36dea314d839",
-              "style": "figure"
+              "style": "figure",
+              "file": "ch3_plate_56_20261129.svg"
             },
             {
               "type": "p",
