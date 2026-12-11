@@ -20,7 +20,8 @@ from datetime import datetime, timezone
 # ---- CONFIG -------------------------------------------------------------
 APP_ID = "crane"
 RES_DIR = os.path.join("CraneExam", "Resources")      # Resources の場所
-CONTENT_FILES = ["exams.json", "textbook.json", "home_heroes.json"]
+CONTENT_FILES = ["exams.json", "textbook.json", "home_heroes.json",
+                 *(f"chapter_practice_{n}.json" for n in range(1, 5))]
 MANIFEST_OUT = os.path.join(RES_DIR, "_manifest.json")  # 同梱baseline兼配信ファイル
 # ------------------------------------------------------------------------
 
@@ -62,7 +63,7 @@ def main():
     }
     out_path = os.path.join(root, MANIFEST_OUT)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         f.write("\n")
 

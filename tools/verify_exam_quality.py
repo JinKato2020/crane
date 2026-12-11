@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 from fractions import Fraction
-import json,re,math,hashlib
+import json,re,math,hashlib,unicodedata
 
 ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'CraneExam/Resources'
 exams=json.loads((RES/'exams.json').read_text(encoding='utf-8'))
@@ -60,7 +60,7 @@ assert qs['10-38']['choices'][qs['10-38']['answer']-1]=='A、C、B'
 scalar_cases={
  '1-31':math.hypot(6,8),'1-32':12*2/6,'1-36':3.14*.2**2*.5*7800,'1-37':math.hypot(.8,.6)*10,
  '2-21':800*9.8/2,'2-23':100*3/(300+100),'2-24':400*9.8,'2-25':14.7*2/1.41/9.8,'2-27':2*.5*.5*7.8,
- '3-28':2/(.5**2),'3-31':math.sqrt(13**2-5**2),'3-32':600*2/3,'3-38':2*.5*.1*7800,
+ '3-22':2**2*10*30,'3-28':2/(.5**2),'3-31':math.sqrt(13**2-5**2),'3-32':600*2/3,'3-38':2*.5*.1*7800,
  '4-19':50/2000*1000,'4-21':300*2/3,'4-23':1.41/1.16,'4-25':(2*1-1*.4)*.05*7800,'4-26':2000*9.8*.3/1000,
  '5-22':600/200,'5-23':(400+80)*9.8/4,'5-25':(2*1-.4*.5)*.05*7800,'5-27':2/1.16,'5-29':500*9.8*.3,
  '6-21':math.hypot(12,5),'6-22':500*1.2/300,'6-24':2*9.8/2,'6-29':(.4*.3-.2*.1)*2*7800,
@@ -98,15 +98,60 @@ prose_pairs={
  '6-13': (120*50/4,120*60/4),
  '7-14': (synchronous,(synchronous-1164)/synchronous*100),
  '5-13': (100,round(100*math.sqrt(2))),
+ '7-29': (2.7*2.0,round(2.7*2.0*9.8,1)),
 }
 for key,expected in prose_pairs.items():
  q=qs[key]
  assert numbers(q['choices'][q['answer']-1])==list(expected),(key,expected)
+
+# Heat or returned electrical energy must be graded together with its destination.
+q=qs['5-20']
+valid=[i+1 for i,s in enumerate(q['choices']) if '制動用抵抗器' in s and numbers(s)==[6*10]]
+assert valid==[q['answer']]
+# For each friction statement compare the proposed force to the force in that state.
+q=qs['11-36']
+forces=[30,50,.4*200,40,.3*200]
+valid=[i+1 for i,(s,f) in enumerate(zip(q['choices'],forces)) if numbers(s)[-1]==f]
+assert valid==[q['answer']] and '逆' in q['choices'][q['answer']-1]
+
+# Count only characters presented to the learner. Table options display their
+# cells, not the fallback string. Split a tie evenly among the tied options.
+def length_only_score(questions, extreme):
+ total=0.0
+ for q in questions:
+  options=[''.join(row) for row in q['choiceRows']] if q.get('choiceRows') else q['choices']
+  lengths=[len(re.sub(r'\s+', '', unicodedata.normalize('NFKC',s))) for s in options]
+  target=extreme(lengths)
+  if lengths[q['answer']-1]==target:
+   total+=1/lengths.count(target)
+ return total/len(questions)
+
+for group in [list(qs.values())]+[[q for q in qs.values() if q['subject']==s] for s in order]:
+ # A coarse regression alarm, allowing three standard errors above chance.
+ # A difficulty estimate would require actual learner responses.
+ upper=.2+3*math.sqrt(.2*.8/len(group))
+ for extreme in (max,min):
+  score=length_only_score(group,extreme)
+  assert score<=upper,(group[0]['subject'],extreme.__name__,score,upper)
+print('PASS: length-only strategies across all questions and each subject; longest {:.1%}, shortest {:.1%}'.format(
+ length_only_score(list(qs.values()),max),length_only_score(list(qs.values()),min)))
 before=RES/'exams.json.bak_pre_quality_20261101'
 if before.exists():
  old={f"{e['round']}-{q['no']}":q for e in json.loads(before.read_text(encoding='utf-8')) for q in e['questions']}
  assert set(old)==set(qs)
  for key in [f'4-{i}' for i in range(31,41)]:
+  if key in {'4-34','4-38','4-40'}:
+   # December revisions replaced the wind-inspection, chain-diameter and
+   # wind-stoppage cases. Keep checking every untouched option against the snapshot.
+   unchanged_count,answer_fragment,rule_fragment={
+    '4-34':(4,'直前の月次自主検査','30m/sを超える'),
+    '4-38':(3,'20%超','10%を超えて'),
+    '4-40':(4,'作業中止も瞬間風速30m/s超','危険が予想されれば作業を中止'),
+   }[key]
+   q=qs[key]
+   assert len(set(old[key]['choices']) & set(q['choices']))==unchanged_count,key
+   assert answer_fragment in q['choices'][q['answer']-1] and rule_fragment in q['explanation'],key
+   continue
   if key=='4-35':
    # The exception for a railway telpher is now phrased as a 6 t case.
    chosen=qs[key]['choices'][qs[key]['answer']-1]

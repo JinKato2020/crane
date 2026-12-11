@@ -15,6 +15,7 @@
 - **GitHub Actions（macOS ランナー）** で自動ビルド → **TestFlight 内部テスト**へアップロード
 
 ## 問題データ
+- [章別問題の追加・OTA配信手順](docs/chapter-practice-ota.md)
 - `CraneExam/Resources/exams.json`（320問）は**すべてオリジナルの作問**です。
 - 市販教科書の全文テキスト等の著作物はこのリポジトリに**含めていません**。
 

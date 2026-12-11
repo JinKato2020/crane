@@ -1,11 +1,12 @@
 import SwiftUI
 
-enum QuizMode { case full }
+enum QuizMode { case full, chapter }
 
 struct QuizView: View {
     let exam: Exam
     var mode: QuizMode = .full
     var timeLimitEnabled = true
+    var retryPractice: ([Question]) -> Void = { _ in }
 
     @EnvironmentObject var store: ExamStore
     @Environment(\.dismiss) private var dismiss
@@ -31,7 +32,13 @@ struct QuizView: View {
     var body: some View {
         Group {
             if finished, let r = result {
-                ResultView(exam: exam, result: r)
+                if mode == .chapter {
+                    ChapterPracticeResultView(exam: exam, correct: r.correct,
+                        mistakes: exam.questions.filter { submittedAnswers[$0.no] != $0.answer - 1 },
+                        retry: retryPractice)
+                } else {
+                    ResultView(exam: exam, result: r)
+                }
             } else {
                 quiz
             }
@@ -39,7 +46,9 @@ struct QuizView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
         .onAppear {
-            store.rememberStudy(StudyPlace(kind: .exam, title: "模擬試験 第\(exam.round)回", examRound: exam.round))
+            if mode == .full {
+                store.rememberStudy(StudyPlace(kind: .exam, title: "模擬試験 第\(exam.round)回", examRound: exam.round))
+            }
             if clock == nil { clock = MockExamClock(limited: timeLimitEnabled, startedAt: Date()) }
             updateClock()
         }
@@ -64,7 +73,8 @@ struct QuizView: View {
                         Label("中断", systemImage: "chevron.left").font(.system(size: 13, weight: .bold))
                     }.foregroundColor(Theme.muted)
                     Spacer()
-                    Text("第\(exam.round)回 模擬試験").font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
+                    Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : "第\(exam.round)回 模擬試験")
+                        .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
                     Spacer()
                     HStack(spacing: 5) {
                         Image(systemName: "clock")
@@ -83,60 +93,70 @@ struct QuizView: View {
             .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 10)
             .background(Theme.bg)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    HStack(spacing: 9) {
-                        Text(q.subject)
-                            .font(.system(size: 11, weight: .bold))
-                            .padding(.horizontal, 10).padding(.vertical, 4)
-                            .background(Theme.raise).foregroundColor(Theme.accent2).clipShape(Capsule())
-                        Text("第\(index + 1)問 / \(count)").font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
-                        Spacer()
-                        Button { store.toggleBookmark(bmId) } label: {
-                            Image(systemName: store.isBookmarked(bmId) ? "bookmark.fill" : "bookmark")
-                                .foregroundColor(store.isBookmarked(bmId) ? Theme.accent : Theme.muted)
-                        }
-                    }
-
-                    Text(q.text)
-                        .font(.system(size: 16, weight: .bold)).foregroundColor(Theme.fg)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .lineSpacing(5)
-
-                    if let fig = q.figImg, !fig.isEmpty {
-                        FigureImageView(assetName: fig, thumbMaxHeight: 230)
-                    } else if let fig = q.figure, !fig.isEmpty {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            Text(fig)
-                                .font(.system(size: 11, design: .monospaced))
-                                .foregroundColor(Theme.muted)
-                                .padding(12)
-                        }
-                        .background(Theme.card2).clipShape(RoundedRectangle(cornerRadius: 10))
-                    }
-
-                    if let headers = q.choiceHeaders {
-                        HStack(spacing: 12) {
-                            Color.clear.frame(width: 26, height: 1)
-                            ForEach(headers.indices, id: \.self) { column in
-                                Text(headers[column])
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundColor(Theme.muted)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .fixedSize(horizontal: false, vertical: true)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack(spacing: 9) {
+                            Text(q.subject)
+                                .font(.system(size: 11, weight: .bold))
+                                .padding(.horizontal, 10).padding(.vertical, 4)
+                                .background(Theme.raise).foregroundColor(Theme.accent2).clipShape(Capsule())
+                            Text("第\(index + 1)問 / \(count)").font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
+                            Spacer()
+                            if mode == .full {
+                                Button { store.toggleBookmark(bmId) } label: {
+                                    Image(systemName: store.isBookmarked(bmId) ? "bookmark.fill" : "bookmark")
+                                        .foregroundColor(store.isBookmarked(bmId) ? Theme.accent : Theme.muted)
+                                }
                             }
                         }
-                        .padding(.horizontal, 13)
-                    }
-                    ForEach(Array(q.choices.enumerated()), id: \.offset) { i, c in
-                        choiceButton(i, c)
-                    }
 
-                    if answered && !timeLimitEnabled {
-                        explanationBox
+                        Text(q.text)
+                            .font(.system(size: 16, weight: .bold)).foregroundColor(Theme.fg)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(5)
+
+                        if let fig = q.figImg, !fig.isEmpty {
+                            FigureImageView(assetName: fig, thumbMaxHeight: 230)
+                        } else if let fig = q.figure, !fig.isEmpty {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                Text(fig)
+                                    .font(.system(size: 11, design: .monospaced))
+                                    .foregroundColor(Theme.muted)
+                                    .padding(12)
+                            }
+                            .background(Theme.card2).clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+
+                        if let headers = q.choiceHeaders {
+                            HStack(spacing: 12) {
+                                Color.clear.frame(width: 26, height: 1)
+                                ForEach(headers.indices, id: \.self) { column in
+                                    Text(headers[column])
+                                        .font(.system(size: 11, weight: .bold))
+                                        .foregroundColor(Theme.muted)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            .padding(.horizontal, 13)
+                        }
+                        ForEach(Array(q.choices.enumerated()), id: \.offset) { i, c in
+                            choiceButton(i, c)
+                        }
+
+                        if answered && !timeLimitEnabled {
+                            explanationBox.id("explanation")
+                        }
+                    }
+                    .padding(16)
+                }
+                .id(mode == .chapter ? q.no : 0)
+                .onChange(of: answered) { revealed in
+                    if mode == .chapter && revealed {
+                        withAnimation { proxy.scrollTo("explanation", anchor: .top) }
                     }
                 }
-                .padding(16)
             }
 
             // 下部アクション
@@ -267,7 +287,12 @@ struct QuizView: View {
         let isFirstSubmission = submittedAnswers[q.no] == nil
         submittedAnswers[q.no] = sel
         answered = true
-        if isFirstSubmission { store.recordAnswers(1) }
+        if isFirstSubmission {
+            store.recordAnswers(1)
+            if mode == .chapter {
+                store.recordPracticeAnswer(chapter: exam.round, question: q.no, correct: sel == q.answer - 1)
+            }
+        }
     }
 
     private func restoreAnswer() {
@@ -293,7 +318,7 @@ struct QuizView: View {
         // 時間切れ直前に選択していた解答も採点対象にする。
         if timeLimitEnabled || !answered { submitCurrentAnswer() }
         let score = MockExamScore(exam: exam, answers: submittedAnswers, elapsed: elapsed)
-        store.saveResult(score.result, wrongRefs: score.wrongRefs)
+        if mode == .full { store.saveResult(score.result, wrongRefs: score.wrongRefs) }
         result = score.result
         selectedRef = nil
         showTimeExpiredAlert = timedOut

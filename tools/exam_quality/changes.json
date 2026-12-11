@@ -1,15 +1,16 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-12-01",
   "changes": [
     {
       "id": "1-1",
       "displayNo": 1,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "703a41ce1a8aafaab9f63d812cdc92bba3b495232871b3da448818848a1805d2",
-      "afterSHA256": "7717b34744ba7adfacf6d3a2a8467a6980cef8edf73f006e3d8868416acfff14"
+      "afterSHA256": "f1707e551f5814153be8468f9b5fd5ca8ead7db1a394dc3d619f2a95db629346"
     },
     {
       "id": "1-2",
@@ -97,21 +98,23 @@
       "id": "1-8",
       "displayNo": 8,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "5eca17b70e93524b1738b982cce9de3e66b0cb890ee23eadebf1ad4d615f4fa1",
-      "afterSHA256": "b7e4053c65968bf4915ebac70e900d291f4f0cf3764502f27e1e37ae746ec716"
+      "afterSHA256": "fbd6e1e14f756401a910e72210a73288ecd4e4624d9bc068c932ee0b84ab9ac5"
     },
     {
       "id": "1-9",
       "displayNo": 9,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "e06a51d41380e6f833ef6a014444d2fba648c17dac5e13b536a0f0638459afc8",
-      "afterSHA256": "ea2a9ca1e5aa755c1e2bbb8dd4094b6dd9ed444c313e7decc7ad5c30e95a782c"
+      "afterSHA256": "e004a17ab1187a15f4a260f39c93d0d0af9167362f532c094a9eb2122124ff78"
     },
     {
       "id": "1-10",
@@ -127,11 +130,14 @@
       "id": "1-11",
       "displayNo": 11,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b927f125ccef5d000b08545c45e6a74d21224450a08a0377aba21e12ecf08227",
-      "afterSHA256": "b5361185e50bd76601acb774ce3e5cc04b82971eb94efb3cc8a85d8955bbab89"
+      "afterSHA256": "8002abbb8002f7e490bff919fcf2b126fe9472cbe154f4763ff4b7e6b982b773"
     },
     {
       "id": "1-12",
@@ -183,31 +189,34 @@
       "id": "1-16",
       "displayNo": 16,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "01115098803e7e4a51dbc7000b324b98eee48c7b6efba85d9366213a0b33a6c0",
-      "afterSHA256": "eeac0ce4d1411e135e2d3fa0413b56c4b84c0a96422625cd20036309200ec1e2"
+      "afterSHA256": "cafdd75acd4742d0ed453f0ddc0a3a315e1068aaca5af4f9677951ebd7aa7919"
     },
     {
       "id": "1-17",
       "displayNo": 17,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "e9f7321b9b838307130e47acca5c2354f5cc287fb78db742775fe23e5de643fd",
-      "afterSHA256": "087a8a347e290647fa47206073cd60fa86fd55152a139ddf26028d4054934e07"
+      "afterSHA256": "a4b22e71ac4d54caf7ab340f8c0ef0014fb66bdad5f0cc68b11175e6e306b976"
     },
     {
       "id": "1-18",
       "displayNo": 18,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "424b3694b4e05500043330f3f1190114fd1fe54852bef0c4fe721798ec94ecd4",
-      "afterSHA256": "d77c470702848a9ad84163a1f22f9a23805c83b8027385571285b310c5d3849d"
+      "afterSHA256": "6dc7f619e5313a93ce03f7960547a1244fabcded0365a06cc3550828d69d43ce"
     },
     {
       "id": "1-19",
@@ -246,11 +255,12 @@
       "id": "1-22",
       "displayNo": 22,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "d36995174df5e698e34eeaa4b9e41f148659d566c479644bb207252a2efd1153",
-      "afterSHA256": "50c6001429cd1b81272917e7b281a44eda0585372eb97a95aa3395b47d26f86d"
+      "afterSHA256": "75a19edb3876c0f31aa96302ae11d3eb59fd0a0afb7c7bece83956d4b80383f9"
     },
     {
       "id": "1-23",
@@ -263,9 +273,9 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "593499456b33c471a2fc1cc625c5a3587dcab21f025b2063780728fe5be8d129",
-      "afterSHA256": "f95bcda49d935ba5e4ec0d8996439c79761a50afe6512bbe6c46e5861193a02f"
+      "afterSHA256": "cf1b6f5e9db127c26cfe10831f98ab157f286edaaaf67759960700bfcd392e2e"
     },
     {
       "id": "1-24",
@@ -294,11 +304,13 @@
       "id": "1-26",
       "displayNo": 26,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b54985aa933de81e3da051198a141aea94e3c5c43b7edf14f3348bcf27ad2982",
-      "afterSHA256": "7be47bfdd6bfa854177ae33725aed8e600cbabd2f30d7afcf9ff0ec70fcee49e"
+      "afterSHA256": "06b0b5a77cc00cc035e6c599a35a221f2efbbd467037c7d19a0f304ff4302ee1"
     },
     {
       "id": "1-27",
@@ -337,11 +349,12 @@
       "id": "1-30",
       "displayNo": 30,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "76dd67a3229add5fbdb16de1b74a4c55ab5ddb90615cac2ee384b41b94fbfd45",
-      "afterSHA256": "b0b611cb68e6adc835b7ca4105f22c1568938e65ec569ba5f7e7a84b7be735b1"
+      "afterSHA256": "6d127339b10694bd3f626a3f4c2daf11cc6d001237309e4ed9b51b2fc1c84050"
     },
     {
       "id": "1-31",
@@ -475,11 +488,12 @@
       "id": "1-40",
       "displayNo": 40,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "0788b32051de7fc6b3e5dbcd018a319dd67211a0c078f42ab39e1b7b51bb15ad",
-      "afterSHA256": "387894e231882803abd2f61521ab71dffa73f4631b3abcf6b2d63cf046d54584"
+      "afterSHA256": "234a48367b85545a447c49d481317fcba90d435f7ec6f8bc5595d443b302028a"
     },
     {
       "id": "2-1",
@@ -525,11 +539,12 @@
       "id": "2-4",
       "displayNo": 4,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "938552a90f7b611085271685b921a6a576b1bb44b58054fc69ff612b7cc10d43",
-      "afterSHA256": "a510be996ca622b6c51f167c5d0ceb37f14208a14b18766832442bc46a9f66f1"
+      "afterSHA256": "1ae62b94e9c825c9bef5a0da7eab959b53685f787bc9aa128558e85a754154bd"
     },
     {
       "id": "2-5",
@@ -544,9 +559,9 @@
         "refs",
         "text"
       ],
-      "reason": "端末形状の識別を必要とする図問題を補う",
+      "reason": "端末形状の識別を必要とする図問題を補う 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "e0c939697271215e9123957fdcf6b6770beca50995de79b46874961f51d1c0f5",
-      "afterSHA256": "60b19b0a59437a359db416eaee64babefb0c4ce3d5b26770341114c622004748"
+      "afterSHA256": "0724f55262f848f6eb9e517ba9703d4cf50184915ad08ba03ca5a92ffa922cb7"
     },
     {
       "id": "2-6",
@@ -650,11 +665,12 @@
       "id": "2-13",
       "displayNo": 23,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "1839554cc62c9dcd54ace319cc018d8514a1e3e6e04e8e46033d0d62b69de93f",
-      "afterSHA256": "a2e378e3685b7c76113b6d6f2ba2f846016458532f6be9f59309101324621fc5"
+      "afterSHA256": "f8809ddaaa95817d7f8842dae17439b1e95bd76d585c53068852d7de870fc5d2"
     },
     {
       "id": "2-14",
@@ -667,9 +683,9 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "8f666662004be005afe016f4debd40049526333f876f174da7c181383b31dd09",
-      "afterSHA256": "6ed1d15ca2f39836c4b9fa74bf5991f47c1e05aff83e504752f0900e33c8ed79"
+      "afterSHA256": "d2de69403860a6f735811edcdc89bb3741587e94e03f23e9de145e2babaf7104"
     },
     {
       "id": "2-15",
@@ -683,9 +699,9 @@
         "refs",
         "text"
       ],
-      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
+      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "0899b8b3c9d1b85abb412e27fb4cecae0ef936162709c845b17889439ca9fedc",
-      "afterSHA256": "9143e847ce646fdea664686ca51e94963a77508094d0eb81d866da4eabe448ba"
+      "afterSHA256": "9a8e9deb50c59427ae5a83441cca54fbbdd4806475db24de3b2615869f74a9ad"
     },
     {
       "id": "2-16",
@@ -727,11 +743,16 @@
       "id": "2-19",
       "displayNo": 29,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "ref",
+        "refs",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "4965f98f16d119df2ac1c95966f0ad695fa353b84b99fdec834620db4361edb2",
-      "afterSHA256": "e5e59a7c9972785e18bd615957594384d227b1e9542c8e958a497893f3bd6709"
+      "afterSHA256": "2baee553a582e5d8c8680c78a75bb14a0fbe841bd4bb2952ea085bc583f99b5c"
     },
     {
       "id": "2-20",
@@ -743,21 +764,23 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "fbe3fac5aa07eeaae37da4978a798c4fe3772fcd7e63f26cf582aa8b8fc38a0f",
-      "afterSHA256": "ca7c0caa3e51054dc7ee0b3b7c5f0e2e9c62a76fe9b187d7c4f54fe0d7b0df69"
+      "afterSHA256": "2e4350b5116ebb96aef3061e6811d7d7149678967f6863bd5c29d41d13cd4641"
     },
     {
       "id": "2-21",
       "displayNo": 31,
       "fields": [
+        "choices",
         "displayNo",
+        "explanation",
         "figImg",
         "figImgExp"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "f88a5bc4a2aef94735bba36e7f4c9f758d2b41972ef4d6460cdd7912cc8c123e",
-      "afterSHA256": "9f7358301030d3551ca92a3455575589375f2df75ede4d930ca4d8b21cfa8ef3",
+      "afterSHA256": "8da2e048dc2a65be373f7f5387a7b96ae2a8518ce95005934fcf1df66d40e4c2",
       "followup20261103": "図の文字・線・余白・日本語注記を教材規格に統一"
     },
     {
@@ -923,21 +946,23 @@
       "id": "2-34",
       "displayNo": 14,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "9153cc17f8a2a92540bb1cac28115612515c8707e91a1c93841840fde878a533",
-      "afterSHA256": "6ff181159ac9889b23897276b09e86a1e107d4804493e54d590df5c1e626dc30"
+      "afterSHA256": "eec41480bc6f842057a3f8388e07e6db288b636a722ff66fba07059deebdbe67"
     },
     {
       "id": "2-35",
       "displayNo": 15,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "8b9edc860293d08ba33158c51698eb1302b23e94f87156da8d420107b171681e",
-      "afterSHA256": "edc9bc3dae5d5ac3479ae846567faf6c11cdd0155bf03897630c9de0c7766734"
+      "afterSHA256": "ddec9cc75886b67ff780b66b4d6a3b6587fb6a1b725988d8a9c1a41f5c9fa776"
     },
     {
       "id": "2-36",
@@ -953,21 +978,23 @@
       "id": "2-37",
       "displayNo": 17,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "fe8ba444a0a5efd7f313914fbfb5183d7d7e98244f34ab8424ac310c00d0fc7d",
-      "afterSHA256": "149c138867556180e1759d32d862370c52c89c240cde3686847bffeb98941f49"
+      "afterSHA256": "e41109940dcbc75a1a7ba594e309e5363f53b62feee2012e76af755a5e98dc56"
     },
     {
       "id": "2-38",
       "displayNo": 18,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "385db8c86aae302d471991d8445d0178f9539cbae49db63e28a08f53c9101bb4",
-      "afterSHA256": "eb469e0d0798e0a40e606131393d018ba0098477ec3e45bb63da01d9c5f2d74c"
+      "afterSHA256": "34afa83b3bf82a77383cad5c0a8e67a0401634362ab962872bc1325d32a9d77c"
     },
     {
       "id": "2-39",
@@ -1047,11 +1074,13 @@
       "id": "3-5",
       "displayNo": 5,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "5052ba069ea0d5867722a8b7d5ac523ef0f5f8a9c16c7bb6829a6d6a54da3ad7",
-      "afterSHA256": "f10fdc3679ffb14c2e0695ef96b1ce63f14ce9481d06e101d8387c244c4f7721"
+      "afterSHA256": "a5a6167479bf08e888d29ebd640e3b714b16679f4e0c0bb0395ed006910704c8"
     },
     {
       "id": "3-6",
@@ -1079,11 +1108,14 @@
       "id": "3-8",
       "displayNo": 8,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b4e84df6d61ff71964e41343c5b97140c6d303464f3d771a399e301c4bce40af",
-      "afterSHA256": "f0b6ba3a04ba9e079989d1aff6b9549104986c4b8cea4972b1018a68d88d7630"
+      "afterSHA256": "10f30e069821482dc3e9466a816e248ed10be99c946c0a1a6081341895509c91"
     },
     {
       "id": "3-9",
@@ -1262,9 +1294,9 @@
         "refs",
         "text"
       ],
-      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "176b90e8cdb40ae54fc10a2744bbf72a3b4c65e88a4380817e8ec6997f9696bc",
-      "afterSHA256": "d6b2963aa6b0d4dc250acb06f609d5f8759fe20036fb4ec54545e79b118dec8c"
+      "afterSHA256": "6d0745b3ee9962ab36efc1659f3722406906044ff919ea3bc6add265238ace69"
     },
     {
       "id": "3-23",
@@ -1298,9 +1330,9 @@
         "refs",
         "text"
       ],
-      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
+      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "10f29ab181e3d4f1f8a5e5613c4523651c70929af1fdeede358e817c7c8d1722",
-      "afterSHA256": "56cf177d22e3c224cabdfd1ef6a44f96232895761c6618c61cb8da04d41c26f0",
+      "afterSHA256": "ab35b3ac1a2d46d2873e64c38d09a32e037be3184988a27ab4c82b85d963db4b",
       "followupFullBook20261103": "誤答の誘導作用を直接説明"
     },
     {
@@ -1366,23 +1398,25 @@
         "refs",
         "text"
       ],
-      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
+      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b299436431d3672d6ee309613a7db45ca1f67f4bdf89c2289a57093079ce8852",
-      "afterSHA256": "9891b80e56d7e6dad4f589a8a87e65a31b8e8acf6d5f9863e0d7a22667a651df",
+      "afterSHA256": "285d612c43dcbe779b09788b775933bc473f7bfd91cd048fb0852cc3853c29b8",
       "followup20261103": "時間を問う誤答に対して時間の比例関係を説明"
     },
     {
       "id": "3-31",
       "displayNo": 31,
       "fields": [
+        "choices",
         "displayNo",
+        "explanation",
         "figImg",
         "figImgExp",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "ef27caee82386e785eea6fd1546c470e290715449a5b0a9712a762dd4ff877ec",
-      "afterSHA256": "fbfc79bc7412fd5e664cddbce157a1e642fee7b4ecc7c51848ea002978c4f623",
+      "afterSHA256": "fbbf1b8029d158ade58e8ac1e46ff4f1c63c9f78453572f57612ab0208e76f59",
       "followup20261103": "矢印を数値の比で描き直したため旧注記を除去／図の文字・線・余白・日本語注記を教材規格に統一"
     },
     {
@@ -1704,19 +1738,23 @@
         "refs",
         "text"
       ],
-      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
+      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "fc77b0e7d5c17f2ae26fd3a8e70f4c2095bf7664272774a3051a0bfb0b760e1e",
-      "afterSHA256": "3cd083e3da5a3ed4e3b4b1b7c026dfa9456d8afa78207a768e9749b4ba6a6bf2"
+      "afterSHA256": "1fcde17ff2452b45058dbe5340f3fd7d1f50fa4362baeb4ed3055778bc5db2e4"
     },
     {
       "id": "4-16",
       "displayNo": 26,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "ref",
+        "refs"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "48ded62d92e45dd2b994ab4f30b9a945188bb9a12091cbe24dc50cc268cc691d",
-      "afterSHA256": "b16721148d82b25e379cee717f385230290dc3b9134769be3a8e69e2e5df71cb"
+      "afterSHA256": "4c75c20641657fc74171e694adba750671c6069b1d05555b270ae3ae80833445"
     },
     {
       "id": "4-17",
@@ -1727,9 +1765,9 @@
         "explanation",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "c7f819e56dbcf7ccec21840224e8d220e6101c3eaab7abaa51bf88fb5ebb51da",
-      "afterSHA256": "88d8d98b6e1c7bc419cbcb9d2f6cb833d8b4fe649f3634beaa59c5344e6fead5"
+      "afterSHA256": "c86c59a1312951f2ba1bf5bfa5084ba795c009d4b02e8e970fdc1bd18ecf027b"
     },
     {
       "id": "4-18",
@@ -1756,12 +1794,14 @@
       "id": "4-20",
       "displayNo": 30,
       "fields": [
+        "choices",
         "displayNo",
+        "explanation",
         "figImgExp"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "32b20bb41aaa732608617eeee51b3280df1b3663aacf1745d1c3f8b7d406dcc5",
-      "afterSHA256": "d20f85d8d1f99aaa0fe415afba111d8a1ee1aeb3f004301eb99d7bd92c95ac25",
+      "afterSHA256": "ef43b11ed13c17f94c821ba59d5e129f015b20d1bd01be60ce8dc14f664fc237",
       "followup20261103": "図の文字・線・余白・日本語注記を教材規格に統一"
     },
     {
@@ -1951,9 +1991,9 @@
         "displayNo",
         "explanation"
       ],
-      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消",
+      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cb11e305a9e23c124fa2b996c9cf35046b9351b18eb124e281eb38860e3be077",
-      "afterSHA256": "85799a0b7ffaec75b4e9bd817d8850fe890c00b0965fcf7598b185d792462e97",
+      "afterSHA256": "b2a0a412f109eb433ba20e4e0066359005ca31789f5d64e1e7f8b029c916f30e",
       "followupFullBook20261103": "正しい選択肢の範囲を修正"
     },
     {
@@ -1965,9 +2005,9 @@
         "displayNo",
         "explanation"
       ],
-      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "8afa9f55012e69c255077a6d0df28595b21669bb52286cbba69b7780d76bf514",
-      "afterSHA256": "7d43fe52555aa11dfab9d5fe9687c92fa392c8e4307b151a59bb5155bdd1098d"
+      "afterSHA256": "4f0a7017e1bdf938b6c14eafbcbd91901ae0ce36f9b984c03c897f1579a1f439"
     },
     {
       "id": "4-36",
@@ -2001,9 +2041,9 @@
         "choices",
         "displayNo"
       ],
-      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消",
+      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cfd09ade0a4decd7344e19a92a8fd78e8bd82dcff666dc5bdbd694715d0b33cc",
-      "afterSHA256": "898a358eb4961ecf0964fa8c92542b4b989166d3eda9a3822c07be9be39f4d6d"
+      "afterSHA256": "383011d19ceb779358422ff1ce3369e96a47be7c59575dfd748081e2123de053"
     },
     {
       "id": "4-39",
@@ -2026,9 +2066,9 @@
         "displayNo",
         "explanation"
       ],
-      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消",
+      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "8ca9304716b7b85d6449244eecdbd4499d65000c23144998fdc17460140eb51f",
-      "afterSHA256": "8c831476801c8c1c3fd708a372c4e9054bb87eb70edbbbe038405d1361804dad",
+      "afterSHA256": "267b93b86f6fb4301764d328a1d117c76d3fe76283b7bf3729ba93ef7758255a",
       "followupFullBook20261103": "選択肢入替後に残った逆順の範囲を修正"
     },
     {
@@ -2084,11 +2124,12 @@
       "id": "5-4",
       "displayNo": 4,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "812b77734c7b8408880fd53b790528b92e434fd1cc1b55adf2e5ca7a4a2cb367",
-      "afterSHA256": "24ca86262b2fbade40f2fb3c483c541240e2248e78309aca7063151c591cba8c"
+      "afterSHA256": "3ce899611813ec6ac660db35771579a8c4fd33a656c90c439df6c38807a9a86b"
     },
     {
       "id": "5-5",
@@ -2164,11 +2205,12 @@
       "id": "5-10",
       "displayNo": 10,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "6a785b3aa4e9696282bf78b1e4bbb7f9ce778bd9c1dadd687f6630a9348fe753",
-      "afterSHA256": "aecc536f631ce79311d6769835e562073772721536addf78303a30b72979ee32"
+      "afterSHA256": "d23ec73202998ea31aef777fdb5ef5c66ff6d70af905c28ade965b696d9f6b11"
     },
     {
       "id": "5-11",
@@ -2252,31 +2294,39 @@
       "id": "5-16",
       "displayNo": 26,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "ref",
+        "refs",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "326c08434a514b037027a82cbe5d6716e897c2daa50cbc48730e482bf79773a8",
-      "afterSHA256": "880573fe0b5700ac96ae091f465ac365ea265c1fdf906af353a8124435ad078f"
+      "afterSHA256": "2e6059f6e070721c02f0cbe133ee402d99b5c78b611f75aeae8779ae83d7b27c"
     },
     {
       "id": "5-17",
       "displayNo": 27,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "7c9826c45594e25e1125d8fd40736c1fb488a68dcc098e3e0d923e1e9b649c19",
-      "afterSHA256": "afa87da05d5c7fe2057930e963d4b74ab50426e678caabbc3985adbf05f45d2c"
+      "afterSHA256": "ee497f0bbf2ea05ad0840b86314dd5b0cbca2756f5b75106f3c4fcccc723b1e7"
     },
     {
       "id": "5-18",
       "displayNo": 28,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "47ef124f2f8bcc8ca3bcc10e1f9208233e7b14b786fbfc415deb217bffcd3a19",
-      "afterSHA256": "b9d476ebb7baf26e18349d78d90cf9c06a003a94d85069ebefa5bcc20a1aadfa"
+      "afterSHA256": "079756a8b0f52660fe27984ad71b4cc127b1fed6369b422779a7257ad72bee43"
     },
     {
       "id": "5-19",
@@ -2296,11 +2346,12 @@
         "choices",
         "displayNo",
         "explanation",
+        "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "3a4f3202fa17eb1a7be0babc42553d2507603032085428b1e360f5ba46604d3c",
-      "afterSHA256": "8646282a8e86f7cede9cabdf3208671bfee63233978caed045e7b0ef35e1a55f"
+      "afterSHA256": "bc55e270e65f05d5db16b79c2019b6658a4d7019510ea8efc7745606bba8e125"
     },
     {
       "id": "5-21",
@@ -2481,11 +2532,14 @@
       "id": "5-34",
       "displayNo": 14,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "77a89338a814f4350b2461b43212ab80e4c413ba5bcb12510150fcf2cfb36fcb",
-      "afterSHA256": "0f283fdff474705e7f3e35a044867121cf9465ca3ee37df48a2ce26d9bb91b2c"
+      "afterSHA256": "3c8ffb7ca217c7da9aa36ac5ecc8bca57b748969008bc8be016fa3e277c9a7fd"
     },
     {
       "id": "5-35",
@@ -2501,11 +2555,14 @@
       "id": "5-36",
       "displayNo": 16,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "9d91729d3d17c284fbdf845d9c4a5e12e00be64ded77af2e8653af76f846b365",
-      "afterSHA256": "caeb531119e24cdc88ca0e77eeaf1de92a194e1ff36e470e24ba1541de223650"
+      "afterSHA256": "00e440bef4c2d283e20fa0974eac5bdcd9b797465fda88379594645772b5b8d4"
     },
     {
       "id": "5-37",
@@ -2549,11 +2606,12 @@
       "id": "5-40",
       "displayNo": 20,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "08ef4035c77a2abc2cb2e646d5f6b9068435131a61fa48237980a4fef4410104",
-      "afterSHA256": "a63966d88c298987237018467198236ca6e94d776855894cc8d6bf7fe511636c"
+      "afterSHA256": "4cb31e04a958ade0b4ea8b34eb3fb40b2cb5b85207bc00ab2cc4d70d934ca238"
     },
     {
       "id": "6-1",
@@ -2585,11 +2643,13 @@
       "id": "6-3",
       "displayNo": 3,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b7afb5026f2447c6521e4e34211ff3fb7edf5a31f5b72fed9a4f9bdf4bce92e1",
-      "afterSHA256": "e76abea517baac0a15a8f92a7897fa6aa87418ca643b727a924874aa3618cfe9"
+      "afterSHA256": "542bc8692cfce60c195eaa2412c985084afe1e66ff5ce67bfe139276ada2aff1"
     },
     {
       "id": "6-4",
@@ -2654,11 +2714,12 @@
       "id": "6-9",
       "displayNo": 9,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "72d7827fd0a4b625d70abf2705b367bacdd7747a09dfc8a8d404c16843366eb5",
-      "afterSHA256": "f4f728a447887b6e12e33e5376539b44224c04d8f976b162f01258b3ec02292e"
+      "afterSHA256": "f217e01252d3c9f977f488a40898dfb4a6122ad1c5e096eeaa591ff1a6334ab5"
     },
     {
       "id": "6-10",
@@ -2756,11 +2817,13 @@
       "id": "6-16",
       "displayNo": 26,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "3928cddbbc51d1489cce4d29c1f3d86f870e3f23f55de78a38ae9800c03a21d6",
-      "afterSHA256": "e9cbdf570332d9d751e94c27540e8be108a3df0f41f566342239d8c4bd5f5cc8"
+      "afterSHA256": "118ea28ae5a1c56a70f5d35031b9cb6f27a3075f75dfc5b94d80ae0b60f81a38"
     },
     {
       "id": "6-17",
@@ -2781,21 +2844,23 @@
       "id": "6-18",
       "displayNo": 28,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "7f25ccfac8e75fd16a1aa3d2fa066dadc0be4b994fb82f53e91c68f4b1d06e71",
-      "afterSHA256": "8f96832bad1497a79890e88fbaf0a4f7d30b82037669e21dd8f65d6ad8305516"
+      "afterSHA256": "f524ffe4e0b9a6711922b3d3e222e12aa998c284db76cd33f648c49e5ca91b9e"
     },
     {
       "id": "6-19",
       "displayNo": 29,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "427d1ee3abac009af54568cf0fcea190f79d02e1b3e47da7c26123c209017830",
-      "afterSHA256": "1a944588ed947eb087b5810de185df136a9df3950505df2c6270cece077ad5ce"
+      "afterSHA256": "f9e33485bd8b1ae571655fa03aea2e342e3fb3bfbc909a588dbf100967f752bb"
     },
     {
       "id": "6-20",
@@ -2949,11 +3014,12 @@
       "id": "6-31",
       "displayNo": 11,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "0a1f007a3fbb763106442ae4087026871d040f38cc718c09f75c4facf50ed20c",
-      "afterSHA256": "1d9cda29c44fb0298f47ec887490fffe3b63cbd0c3e2e876011128e41d7ee427"
+      "afterSHA256": "02e7869946435bbdfad87a2998999dad26a4d3755558099af19c8fe9402d93a9"
     },
     {
       "id": "6-32",
@@ -2979,11 +3045,12 @@
       "id": "6-34",
       "displayNo": 14,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "481a6d349ad79a53a3382a17f9f51298ae05b95c811d485a8c095c5516e3ab9f",
-      "afterSHA256": "b8f97b840d9f1f647a8950dde4e99c8afb2327d3b440b08a280ec13890840d54"
+      "afterSHA256": "6fbf86fa12333a5adfbc1135c263d2b7b9840c6a3be72fc7a567f0236125e4f0"
     },
     {
       "id": "6-35",
@@ -3023,9 +3090,9 @@
         "refs",
         "text"
       ],
-      "reason": "単一寸法の算数を、材質・欠陥・しきい値の使い分けへ変更",
+      "reason": "単一寸法の算数を、材質・欠陥・しきい値の使い分けへ変更 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "5f252d481d8f82c33ce34a300db1b5bea010030f82dd75bdb0a7a8da3e5ee3ad",
-      "afterSHA256": "245dc49df3001ba5e95c78926bc880417e75441ef516558f5e5a99614dd0fe96"
+      "afterSHA256": "0678ef9738011b73db45fbe6b7037d4f56fd848e3c793811b406b7331e27cd44"
     },
     {
       "id": "6-38",
@@ -3118,12 +3185,13 @@
       "id": "7-5",
       "displayNo": 5,
       "fields": [
+        "choices",
         "displayNo",
         "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "678d0531e4e193b435d858889274b20025e4d19104ea52a00527ccb2670f204d",
-      "afterSHA256": "d591886ea6011e81b0b307784690086f91014a86aa78c90e82e8032bf8b38871",
+      "afterSHA256": "8c92636cf92a51c7d770a82f6e4f3d99812cd5c4673d5d1d7877fd42d493c4d6",
       "followupFullBook20261103": "設問の電磁式に説明を絞る"
     },
     {
@@ -3179,11 +3247,12 @@
       "id": "7-10",
       "displayNo": 10,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "a6e41525a60883f9bdc6fb1cb9ca7b0553a216d64c04643be1bc387fb1d4c0cf",
-      "afterSHA256": "ddfb2ccb98b07bfb83488499bf4fa101fe57c4b76c20d2c83e1691547fe23cbe"
+      "afterSHA256": "204cf7b316645cdbd470a4bbf2032aca6921819c295a78ddc0a0d2e8268c5874"
     },
     {
       "id": "7-11",
@@ -3276,11 +3345,14 @@
       "id": "7-17",
       "displayNo": 27,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "11546ce7606d7e0f4a3726a92eabe9a270d91ee1576b100bd16fc9103094070a",
-      "afterSHA256": "88547319f41f8a90a04b42ac22b6f1a61b50ce58a07f8974cd316cd330d7f4f5"
+      "afterSHA256": "e02bb488f613d3f54feb4e116a08e70dd94d006dc0cf687976c313db6421eca5"
     },
     {
       "id": "7-18",
@@ -3293,9 +3365,9 @@
         "refs",
         "text"
       ],
-      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "計算偏重を、条件・対象・比例関係の判定へ調整 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "8cf99813167441892a2d3e7e1710d6b6de9ecd2cbda45861e7e579373b9ef7b9",
-      "afterSHA256": "f61179cd69ddc167cc91fa4dc184e5a26f243ac71bb7d6b7b32bbc101990e703"
+      "afterSHA256": "0002d69c88a55a866a32a49e60712b8acf7718f607e631e5b93154b71d11de16"
     },
     {
       "id": "7-19",
@@ -3440,11 +3512,12 @@
       "fields": [
         "choices",
         "displayNo",
-        "explanation"
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "a2b6f36353bd487bd7d0549bde004b7a34f96323eea057a3d6c3ad541ead8c4b",
-      "afterSHA256": "51cf4e2768d14ec462e6290461b7e91b616160198642ce668ef413239caf2714",
+      "afterSHA256": "104bd081481d419413da3f2ad57f39400b89c196e71cb3335f5b89242f50b08d",
       "followupFullBook20261103": "公式書籍p156の比重の基準を明示"
     },
     {
@@ -3466,12 +3539,13 @@
       "id": "7-31",
       "displayNo": 11,
       "fields": [
+        "choices",
         "displayNo",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "612d03b73eec83a49d7702759c3f3882fdb0bb1f8b4b5f16781df13007286877",
-      "afterSHA256": "431019a614e65e9bf112fb746832ee20eb7ed6a4da56ee23b9f6fbcce9cb9d67",
+      "afterSHA256": "ea746308ea976fa9c25bcf34f7d609fca41c3d46dc84353a68fe3173da9540da",
       "followupFullBook20261103": "転倒のおそれのないクレーンの安定度試験の扱いと条件文を整合"
     },
     {
@@ -3483,19 +3557,22 @@
         "explanation",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "9527c7b6dba60f86a9e48743fdd03777dcf00815bd14010e9a23fa5a24380db3",
-      "afterSHA256": "49bfafd991d3cca3212ade3d9f814140ebe70dda435e9489b1edf5af4c4ef2ad"
+      "afterSHA256": "9e14020379e474952cccd65b48a75bb4305432ef05ab5a50d8b94ddea9cf1e5c"
     },
     {
       "id": "7-33",
       "displayNo": 13,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "38aaf43fdfd0370f7b1328ab1783cae3a11dc06e8fae65ef22317d7fc23ecd6e",
-      "afterSHA256": "2a7f2d15ee3dc4407f4fb7114bf5d2cffd94fa5984f7d42935f636f9d8a19ba9"
+      "afterSHA256": "a2a492c0b7b252ec9488269248a55828573190b5ef489f7d8d75bbc8a0c5c4b8"
     },
     {
       "id": "7-34",
@@ -3599,11 +3676,13 @@
       "id": "8-2",
       "displayNo": 2,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "04d3667051c05afdd3144882b92408265f93eeb2a2d7387b21fbb7732552254e",
-      "afterSHA256": "4c78db71efd8ff8ddfc7a53215feddfc6489790b43a5884fd5e314d845030eca"
+      "afterSHA256": "e9e6bc26571e72f0bf43bff9538ba06886811bbdd9899d67a11f7e394728e545"
     },
     {
       "id": "8-3",
@@ -3621,11 +3700,14 @@
       "id": "8-4",
       "displayNo": 4,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "28bd2a27d281aa3c3dca881b6ffe609deb29895da6b5aa322ad591f59890c6ae",
-      "afterSHA256": "1c6978a790eee1f2e2713dc90fdb47469b3bc78289f9b841c9e1ebd3dd2c3185"
+      "afterSHA256": "b425ecf6b08f63e5657dfdbc1b58cb374e895b2e8bd4124ddb3e585b3cd76c40"
     },
     {
       "id": "8-5",
@@ -3643,11 +3725,12 @@
       "id": "8-6",
       "displayNo": 6,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "2ed36b2af181263fc1aef8df544199bf017e664658f27cea7480de063329118c",
-      "afterSHA256": "cd7a76950a7bfe9230993a84e1bf26283549a9ca407b1888169cfaa1a0afe98f"
+      "afterSHA256": "9176fa1a347cb289486b61fdad56cbb137a9ff4625fb9f42eada6c4ffc64324f"
     },
     {
       "id": "8-7",
@@ -3663,11 +3746,12 @@
       "id": "8-8",
       "displayNo": 8,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "29e40745b5bba4cb29e62c21e922aef3dfc45622f3d427be468e7b54bd9429b5",
-      "afterSHA256": "128f6ca8b76bede107b4a660e4a74adf4c0bf41744fe9aac8d558308214b191f"
+      "afterSHA256": "0cf834861c3f6912f1604df165f50f553dea66da50196ea624201308289dfb7a"
     },
     {
       "id": "8-9",
@@ -3693,9 +3777,9 @@
         "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b47b5560a72b161ae42d8ce495fe8243a179d1703059a92fffedcbf534f1a063",
-      "afterSHA256": "6daf26ee6121659a623ec0b0a8f0493b9002c3a6531f4565ecb8b09a9ef0d94c"
+      "afterSHA256": "c79abca8594a25996cfb484982f9c02e9710240dd38a030674f7b77fd807c562"
     },
     {
       "id": "8-11",
@@ -3792,21 +3876,24 @@
       "id": "8-17",
       "displayNo": 27,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b42df8f666b9d5d80c93b3d52b34d0b508b5071cff70f25ce2e64674c0ac3e52",
-      "afterSHA256": "7bb716f8ac9b6601d4b65d233718743a049f5bb277d1cc822b8310e947ba037e"
+      "afterSHA256": "724fbeab171a18794c2ffe70bd1ed3c2d55dcdf10d64b06bc1742669205b14fb"
     },
     {
       "id": "8-18",
       "displayNo": 28,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "c6a9a78169de127ec50219a16ee1f682141f94272163c9ad8521cac2ad99ffd5",
-      "afterSHA256": "9bafe789cca3484654a776ef7d4433302f8a61137e96768259d86aad28e678d9"
+      "afterSHA256": "3ee8f1d47a4a98077ed3510f140fb8c322218d838b8ab0a48c50ac14433b24f4"
     },
     {
       "id": "8-19",
@@ -3818,9 +3905,9 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "109dbe94a34fd2cebb6bde89c949ee046a28ceaeb749031268d907792baa8aca",
-      "afterSHA256": "88192f111c7397a1ca75dac4445677156f228c3ba5da12cb7707b148d8fc826f"
+      "afterSHA256": "b16778080829daffb0ee2cbbceeec43974369badf5610aedcba7e8d50f749b06"
     },
     {
       "id": "8-20",
@@ -4017,12 +4104,13 @@
       "id": "8-34",
       "displayNo": 14,
       "fields": [
+        "choices",
         "displayNo",
         "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "26de6795fbb031e5c3460001f035f4b06fc67e140ced22c888663ab879542f14",
-      "afterSHA256": "02d534d1ca37405f4b5d7190db1d662dfe5d70433f2a664a5bf946280f13def5",
+      "afterSHA256": "7c426a4cf1aa3e40baa56876816a32a790db3875bc6a83de704b316c8ffca7cd",
       "followupFullBook20261103": "設問にない警報装置の説明を点検の解説に置換"
     },
     {
@@ -4062,9 +4150,9 @@
         "refs",
         "text"
       ],
-      "reason": "単一寸法の算数を、境界値と複数用具の欠陥の判定へ変更",
+      "reason": "単一寸法の算数を、境界値と複数用具の欠陥の判定へ変更 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "25b49472c577102f1f382e246b159f86ffa6e524b54dc72c8c2156f26406099f",
-      "afterSHA256": "369817488213316390c6e676b537e3c75856a327df5c4bbd1b2d9e4a5f140f80"
+      "afterSHA256": "cd4523a1d2b0c63e9282cdfccfae6207eb3f71df0911ddd1ce6d5f2a7735c178"
     },
     {
       "id": "8-38",
@@ -4193,31 +4281,34 @@
       "id": "9-8",
       "displayNo": 8,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "d61227d22f4f358c2a128f71a12047915b0a0a7e4f5f2d71722c5a2db6d3ffba",
-      "afterSHA256": "26bb90beb1af15ab1014fe2bcfb0262776fa5cfc92b271e4568bfad246e4dcf9"
+      "afterSHA256": "dc1dbcc00894d17f76131662e3536dcb36a55d2ddd16458b9e9b69305fb81a40"
     },
     {
       "id": "9-9",
       "displayNo": 9,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cfa77b8f1714fd76ed04323c1a826d7ca7801350c6ebedf95003af28f996d333",
-      "afterSHA256": "83c955b3e10cc3958932d2d4754875f218d01f45f45b9fb159a6ac8b1190f729"
+      "afterSHA256": "9d705f26540fbb863ba0d4269e3cfdaeefaaa9d31aa7cee78288782a9da1e29e"
     },
     {
       "id": "9-10",
       "displayNo": 10,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "f83e480d0642c1ab1287a90997af40219ba2f73f82c72b5ccf15aa52e57a7012",
-      "afterSHA256": "8e3b20d15e12b5a793e0cc5682c4c605e07637305ec03cac37a798aa969e3ffe"
+      "afterSHA256": "0ffd165b6cf41ec537ff64899aa354996b8d44e2d5617fcb2bfb2d6f4b859839"
     },
     {
       "id": "9-11",
@@ -4289,11 +4380,12 @@
       "id": "9-17",
       "displayNo": 17,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "fc43507cb32e9f153b946c4965a493767781597a208826eda4167ba4801f7b02",
-      "afterSHA256": "3b75f3f078b83a9ec12bbe50f772026df51376bda2756ad1c0529dee6995fa75"
+      "afterSHA256": "fa850daac087ec7ec453bd2fe9bfc375d3cfc76c44eff5d2709b1b78f92351ad"
     },
     {
       "id": "9-18",
@@ -4377,31 +4469,35 @@
       "id": "9-24",
       "displayNo": 24,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "d52f1f476bdf781979b495aa39291555b44af1b296282d8259b9894475c71508",
-      "afterSHA256": "6661c53b6f5ce4c47f88f0977ac63a73bf614b8c2cce876e508612d707bbf3b1"
+      "afterSHA256": "c750b7dfcc5d4a333fa670660fa23ee28743d9b65e998a0fd6f14c048e027100"
     },
     {
       "id": "9-25",
       "displayNo": 25,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "815e496ee93c3c314444a81a33aa075928f75a458dd6be6c025e5cba76498666",
-      "afterSHA256": "2037842bdbaad995a86daa62984d27552547f6e91ad89d0e4af0b50314916802"
+      "afterSHA256": "10f1b470bdb20c1c4ba4977230ef21c353350308ab92854b37abc26b592c6759"
     },
     {
       "id": "9-26",
       "displayNo": 26,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b34f5b13dc840857eb73f3e3b37953cee5fd0a77fee89ce2a6f5f1beeb85d157",
-      "afterSHA256": "12a0c5de2207c48f3287b843ebd9b661f65a9e696935b36cf5974d349ef51a36"
+      "afterSHA256": "1ea04651cf35addf7730f25bbe10e6513ed3b6366f9a38c7c48426afb09e8e21"
     },
     {
       "id": "9-27",
@@ -4447,11 +4543,12 @@
       "id": "9-30",
       "displayNo": 30,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "6dd71affd37a01307b90fdbee5dd9273e06f482d5ce57bacc2614adb3b038709",
-      "afterSHA256": "4f3623185c0eb7305efc99b2b864ea090f2920ca5c50394f0550b6657bbf24d6"
+      "afterSHA256": "21e48897a9bd1c39140f3b0b7bca6fb8dd40597e238d89aca998c2cd24cca6ef"
     },
     {
       "id": "9-31",
@@ -4461,9 +4558,9 @@
         "displayNo",
         "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "8951470dac64def11f2a23ec21aa7115678557e0a0a7cfb515356e8c4339c8ed",
-      "afterSHA256": "da17a81deb52e89be295461227ca2ba539615cc57500cab45d805258e716b27e"
+      "afterSHA256": "ea230c26a0e4260186fe31b3ac5719fec69fc0b6dd241c110260922c367a3a2e"
     },
     {
       "id": "9-32",
@@ -4605,9 +4702,9 @@
         "displayNo",
         "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "1d360fecefb3e39a5e25be04d861c085a7089d0235c20956959bde300912a114",
-      "afterSHA256": "6f08e3c94c122b20ec3d595b8379f8bb7f962664137a4e06602d638624b38a0b"
+      "afterSHA256": "db79f8380d60f3fbad9ff9ac4316b17e5a2336f2ddd78c69330d25fafc62cf0d"
     },
     {
       "id": "10-3",
@@ -4652,11 +4749,12 @@
       "id": "10-6",
       "displayNo": 6,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cadb36a7830931a4996b98d135af0a3541347b37b0d254791881c140e13717ce",
-      "afterSHA256": "be074e22894a05fa89ce6febed36522b1fa0b10deda3cbbce3d3ccdd67996679"
+      "afterSHA256": "fdb332a21bb12e9e14f198936e58d4d4252d8de16413f36ea57ce82694e2a222"
     },
     {
       "id": "10-7",
@@ -4666,29 +4764,33 @@
         "displayNo",
         "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "e3f332db9db4be88fa6d57018f839a127cd7d81c477cae299bb87888de8c5cb0",
-      "afterSHA256": "797c3d7618a5c670f7613589fdfda5d0c877399a675984955b482a41f7c0b6a9"
+      "afterSHA256": "d35760995b65fe642069fc3f07559fed103d45ff86c262411e49eb4fcf2b548d"
     },
     {
       "id": "10-8",
       "displayNo": 8,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "217a4c1060c6705094ceaed4f40b8107f7c0e8804e1a15782067af2ac06b6ede",
-      "afterSHA256": "605e40964ee7a3ad78b68c2360e021416d58a52d77b4096958ab2619bb87da8d"
+      "afterSHA256": "d5fb18c01371dbd5427697fd5ab6034499882e307cd5851014a364dff3d72b07"
     },
     {
       "id": "10-9",
       "displayNo": 9,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cb06621e0671fc3132d5860ca5daf55a397f1751c607f656056c98e46d95f130",
-      "afterSHA256": "c365d6d45e50bee86d5b364d1f741d8a95502fd0b2bf289ebefbf4fdb532f513"
+      "afterSHA256": "4d4425aa9133a40d4370eecb9d51ee6ca49cb2430c2198842c80df4c1cd6e05e"
     },
     {
       "id": "10-10",
@@ -4753,9 +4855,9 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 現場条件から義務・例外・基準点を読み分ける法令問題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 現場条件から義務・例外・基準点を読み分ける法令問題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "5b6aeb7389d29718576405f39ff2cfa4c4da25eb8384323ef14324a7ba09ed5e",
-      "afterSHA256": "c8187c22d3765da3324f64688f3eaf945af1bc2f12781c6f0598f874fc90fcc5"
+      "afterSHA256": "cf4e1ba7f4b0840cb69a584c66ebbf7a427be0e643270f0c526c84de6bb489e4"
     },
     {
       "id": "10-16",
@@ -4851,19 +4953,20 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "7df213d320652c8087269f0219f716bd92f02660c672331a5bdb6047b25497e6",
-      "afterSHA256": "2fb5f872828abc271cd0dc4a0eb602624dcda34a237df60ff7fc0c6f62341b17"
+      "afterSHA256": "dbaf72838f64e66000eee59d8e39a2eb90eb6ad245de9715e5a0251fae5d4748"
     },
     {
       "id": "10-24",
       "displayNo": 24,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "27db84886428766adff122da96cd993289f64c731e5da277752625c71915445f",
-      "afterSHA256": "583e3dce3fb93fce6944367954c20637bf644045765667bbb0821e5817bb3eb7"
+      "afterSHA256": "9ce7871ab6778b17f1c49f9bba3def63f7b7ea954ac76aa43fc9161ebed4fe65"
     },
     {
       "id": "10-25",
@@ -4883,21 +4986,25 @@
       "id": "10-26",
       "displayNo": 26,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "1bf595007fc94e9e0f7c8ef351111bc1fb7085d8641f90e6c63d2d6f374f3743",
-      "afterSHA256": "7c15dd60433426da79aeb678261bfa040f3e6f6542255666faa3ae22ea6efeab"
+      "afterSHA256": "c72d5badeb0208589c29dd86a3e2a1bafbc2de7815f3bc365c209a0f8557fb39"
     },
     {
       "id": "10-27",
       "displayNo": 27,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "f78628328cedd9327308bd4b8890d12d90370c08e2be476ac6f99d1a96222c5c",
-      "afterSHA256": "edb30c5b48b1b38ae71f1e30bdb06cbafa95a7ce876d745bc39fa848498d6bed"
+      "afterSHA256": "42e0c1cd809162c44aef55d033e39f5cb22648cf2305735e266d8529decbdd5e"
     },
     {
       "id": "10-28",
@@ -4913,11 +5020,13 @@
       "id": "10-29",
       "displayNo": 29,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "beb9bc10166e489f569b67094bfb34259a243d9b99735b94f17fbe7d5c7218fb",
-      "afterSHA256": "87ee3c3dcd335d89de50612e372800d7db313c44e1a8ef87a0e8485711753021"
+      "afterSHA256": "46b347aaf5decb354f2051d9a6a7126cad745ba4786e3b2ea7f7e0adfec75b9b"
     },
     {
       "id": "10-30",
@@ -5008,11 +5117,13 @@
       "id": "10-37",
       "displayNo": 37,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "63acc8c1867a0dc6447ecf0997f9f08af3e717a2819015afa2bebd613693ebb8",
-      "afterSHA256": "61c632deff46b5f2dfbd0ab864e44c2c0bd85c6f2e8720a6c21354aa19b5606a"
+      "afterSHA256": "3c46e4f4d9f7dd3dc3182e153ae950e738263459d8d7d2c542aff13b3939b01f"
     },
     {
       "id": "10-38",
@@ -5073,11 +5184,13 @@
       "id": "11-2",
       "displayNo": 2,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "24006ca0f54f67a1f059339d7ccb274ccedf2a5b9094e06cc803b8de390e92df",
-      "afterSHA256": "46191259467f216fca7ed9268cf59f6e7b515208688d5e8930102c058d991d8a"
+      "afterSHA256": "8491df5d5ef894e596f7301da1a59ad43b71ade35c9c963ace4b803ebe8bd7f9"
     },
     {
       "id": "11-3",
@@ -5159,9 +5272,9 @@
         "ref",
         "refs"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "baf6427797e8fab0ff1eb1cf6be365ae18441585500bd6ca383a7ce0887c437b",
-      "afterSHA256": "482d809409ba7e52a4f0608afb5884e73c35a9fa28342aad205a652467cd02ca"
+      "afterSHA256": "2457f7acc59474aa37df261eaa3cca17f35002f6c7c397a0bee5c2cd0ceadc4a"
     },
     {
       "id": "11-10",
@@ -5189,11 +5302,12 @@
       "id": "11-12",
       "displayNo": 12,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "ba0015c015db63f9e55dcfc90d04cbb4a667cd81a700a768a74d91c90c2b2f57",
-      "afterSHA256": "47b214e816daf0b805a031935e7ac19d7a8c18fd19dfb0cada24674f000008f2"
+      "afterSHA256": "40790d59303c78c1b2296f1a465ba5322d071c88aef6caf05cec7db403e70dc5"
     },
     {
       "id": "11-13",
@@ -5220,12 +5334,13 @@
       "id": "11-15",
       "displayNo": 15,
       "fields": [
+        "choices",
         "displayNo",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "3c30cbe496aaa7314f906e6cb40393bdaa0a6116fdca1597a46328126a327e30",
-      "afterSHA256": "fc20ddada2606d043d776a055e7f2d754df479906b0982bb81b7484a0a702cc6",
+      "afterSHA256": "efcdbb8a365a9a9ce200ec1575c98bf756bca997ca7b635c6ce53620f2522a11",
       "followupFullBook20261103": "転倒のおそれのないクレーンの安定度試験の扱いと条件文を整合"
     },
     {
@@ -5242,11 +5357,14 @@
       "id": "11-17",
       "displayNo": 17,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "eb0a717287f026dfb70f14f52a3758eafa1af8b9ebc24f574243a416c35ea319",
-      "afterSHA256": "8a4b550ca51d8531101e359379630b9529f32491f78af8755b82ed883bba5a06"
+      "afterSHA256": "14dcaf1ac3e6fe0f28bca645b09d171857dc3b5377c8ac783ba2f4b2d3c07cbe"
     },
     {
       "id": "11-18",
@@ -5326,21 +5444,26 @@
       "id": "11-24",
       "displayNo": 24,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "a045712424c24ff2c765faf5941fa9f8afac9f09a263aa22e4819d335564ad7d",
-      "afterSHA256": "5116043dad983951a1721808de06a03114435106527b16430293034dede89a19"
+      "afterSHA256": "dae3c23e223511053640daa0522b0e5f78fae9dfbb09dee5f9758b9752361753"
     },
     {
       "id": "11-25",
       "displayNo": 25,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "ea74711fb5769fd57b8aad57638fc8155278cae617e542266b8c5df92c805594",
-      "afterSHA256": "f3736518ed3b3caf3f1158785962f35b122c9b516d98e8d82a5d0513f198f8a5"
+      "afterSHA256": "4280d798825cd0f39123f65213306ca6404e4474ccba192fd88cf94fbcd0fcba"
     },
     {
       "id": "11-26",
@@ -5353,9 +5476,9 @@
         "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "c71fe55ceac3a16371bc0c1ddbc50841199534c3b1211d9d7df7fd7e122119db",
-      "afterSHA256": "7491a2a21401d018cc7a3f4a3d2b560c4273490e420ecaa5976bd99de38fe939"
+      "afterSHA256": "ee969fd3e0b4898ba1e8605603c2b5c8ad9593fc6ed7c540b4aa5b7983e21b38"
     },
     {
       "id": "11-27",
@@ -5376,19 +5499,21 @@
         "explanation",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 肯定形で機器・条件を識別させ、誤答の根拠を解説 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "72914e6aa6e41b3edfbbd9e642190714cb894373b9641a3ac8d201c1b01989d6",
-      "afterSHA256": "1d50e939e359cdad2f5ad3d1935ddbbd5ae3db03155fc58f9b0f6b6db58267f9"
+      "afterSHA256": "885629a9fee409582528a2a18eec1f8eaac1b0f3f53b47ad46127f51d6e28b4c"
     },
     {
       "id": "11-29",
       "displayNo": 29,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "702fc7870b8487ea693b881e85ab0dec4a29eb416282e729e484cf4afbe748ae",
-      "afterSHA256": "425ae64297be105a1a52373f9c9a19471bad99960dc201f2a9c224dc07e4432f"
+      "afterSHA256": "bd7dd14317e8bd0dbba920cbbf00705d56f73efad9c390541c573bc055d093bf"
     },
     {
       "id": "11-30",
@@ -5469,11 +5594,14 @@
       "id": "11-36",
       "displayNo": 36,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "1f675a4ad1b36a8a2ddf90212a89e4149c2e1cff6f5b8ed6187f0bd2a7d09047",
-      "afterSHA256": "beaa877671bc9074b092fbf0ff7fded768005448ce10b672dcac3eb4dbec0c98"
+      "afterSHA256": "174cf179def73af44cc87ded0e1e3b514076cc75e7aeae48c8cafd7e6b1029d5"
     },
     {
       "id": "11-37",
@@ -5545,11 +5673,13 @@
       "id": "12-2",
       "displayNo": 2,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "01ec7bc1f6b358ed44bb3f461716487be3883181a28407203d07554741adca29",
-      "afterSHA256": "d6b7e873aae70fc0ff64568b0a3143eca2d3db052b85d73b036ad802525d4930"
+      "afterSHA256": "da5956edd752a05bd783f9515b3b39cb21c60b2292d56db00ba9b6c0ae782124"
     },
     {
       "id": "12-3",
@@ -5597,11 +5727,12 @@
       "id": "12-6",
       "displayNo": 6,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "50d8750fa60baa46d7a0a955553de20b8875098b04544d6921aaa56741f528de",
-      "afterSHA256": "e965f8514b32a6a4d3f3a7ea810cc0963edbf476892ba85d6064861c875bed5b"
+      "afterSHA256": "594d147aa0357d8bb3f25d35dac953983684527c9c4f505aed92ab1e4c888a4e"
     },
     {
       "id": "12-7",
@@ -5613,39 +5744,45 @@
         "ref",
         "refs"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "1203f24bdc5fd428997472758490b90dbbd60d21b37f7048c28040337b1b9e0a",
-      "afterSHA256": "0cd172b79681c7b11f11e1e702256db63ab5020d2a7c50488ac566c3989d5288"
+      "afterSHA256": "c78df3effaffac0421151ce77f3358602e49fefe636720775ee5773c07efc0a9"
     },
     {
       "id": "12-8",
       "displayNo": 8,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "054b082795ea0a6d9a61c28663f64d8f043a5aa083923a0c8cbdf589fdb2119b",
-      "afterSHA256": "0472d1e87dacd51ca0e33c613b5e4b08dc3c706ab1cb9231320a8901e9602e7a"
+      "afterSHA256": "253f1ce83e9d78bddbb064da02b67ea7141a88c64e2eb9c37934da2f7e913cdb"
     },
     {
       "id": "12-9",
       "displayNo": 9,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "44703bb0b372b63eb9815c840126f7721b66ce5e4b40b3d49665331511b3ad95",
-      "afterSHA256": "fa81f3adc79e82c93a6ab774e23d8d79bb13c1c10b8abf9652d32b20fe12f655"
+      "afterSHA256": "5c6b02fce24f557935a2b7d7834544145a6ab6f2cb100a2476b1d75cb804261f"
     },
     {
       "id": "12-10",
       "displayNo": 10,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "0438df8986c99bf9d5dcae4a64b8d2939b68ee50f7d3c0265ee19edc79973c6c",
-      "afterSHA256": "7602fce701a025b0565850f73b602fff48b1973af3d93a15726fd4065211cee8"
+      "afterSHA256": "f0ead7ff5b763b1f53d7c5ae56db5bbd4dab64be8137e5679c4f0c338d5b5e47"
     },
     {
       "id": "12-11",
@@ -5661,21 +5798,25 @@
       "id": "12-12",
       "displayNo": 12,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "d5693125ac9fae214b2d5f162f3442f3fc64658aac444952c30f41d4462d6e55",
-      "afterSHA256": "8967664d7cd5d00561274e1cdbf905da275e6398e66a87fb29946378851a6d28"
+      "afterSHA256": "306e53f12a94d65f4186c861f34226690e2b216fb2ed364e57953977bad76d66"
     },
     {
       "id": "12-13",
       "displayNo": 13,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "60416f6c00c17a92714727cf9bc56af2d6e8e30369b0a433da98595f84806852",
-      "afterSHA256": "79f1f860881eeb8ca4993febeaf26161bca0907ceb1c07103ac557c036af3a51"
+      "afterSHA256": "76667438999f0026b87e471df82236f13d46e31fe64aedb7074bf6cf454adc38"
     },
     {
       "id": "12-14",
@@ -5692,21 +5833,25 @@
       "id": "12-15",
       "displayNo": 15,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "a22c6689f883b2c9c63d9aba44b2e770f4728a6a3ea207a3dd0080971d2a74bb",
-      "afterSHA256": "a0368d3c7e376eecc8d0743e90bf4b9339f084d78ddf0b314ccc7a0abb90dce2"
+      "afterSHA256": "e8633a45945767b52d559b8ca0d5d00e47060c1fadfa3ea913760e813a20bb5d"
     },
     {
       "id": "12-16",
       "displayNo": 16,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "3b2114c3f6bb539c8db705c6f1a854e854d73f598a2bf8bc4c4e7971b6fd0b87",
-      "afterSHA256": "dad013d7fa33dec432c0f0d6fff5f47a2bd2492399e9f2ecc6e9e8ba2f6f71f9"
+      "afterSHA256": "119151928e7cbfcd5fce262e5314539760dcf1d55a865348d19851851cad9a53"
     },
     {
       "id": "12-17",
@@ -5723,11 +5868,12 @@
       "id": "12-18",
       "displayNo": 18,
       "fields": [
+        "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cd12dbfa9def2c69e85397e65d025c805c1d941fbd06bc6f4c254435f862df29",
-      "afterSHA256": "3f64d4f74c094f32c71b620d7265fabb5f13e009dc6b8bcc001cae5bcb5e46ea"
+      "afterSHA256": "60d90dee0a5a32f648151eb95098c8556711cca772568e16fa9229097038cac9"
     },
     {
       "id": "12-19",
@@ -5735,11 +5881,13 @@
       "fields": [
         "choices",
         "displayNo",
+        "explanation",
+        "refs",
         "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 合図者の指名と過負荷特例の条件を区別",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 合図者の指名と過負荷特例の条件を区別 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "4b5c4bbf07b9adc0cf2f11b91705b803045593cbc50a22df71d05dd987092e08",
-      "afterSHA256": "081b61a19ce97cfa4df08e9f5f419af3332877cff62caa1e8a895a7271ae2043"
+      "afterSHA256": "061336b31232054fa827ea04d35ad7957c41f0c5633ac39968ae9661a79e4664"
     },
     {
       "id": "12-20",
@@ -5813,31 +5961,37 @@
       "id": "12-25",
       "displayNo": 25,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "a4115622164dd4d3e1b28e7fdb4cd0a5395f4519907469f8c30417c303fc507b",
-      "afterSHA256": "5f7d84d6692634d1bf39e6c45c3708ace98dd9e7d0a08a1b882f77d94df4cdb1"
+      "afterSHA256": "385d45c11937f0e40996df9c403b201ba066df70f8ea1efd4588c4d8cdea73ea"
     },
     {
       "id": "12-26",
       "displayNo": 26,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "ab5a8b0a0daa444a8d057863df9151ec85709e09a02578c8b57d373e06cc0ce1",
-      "afterSHA256": "2b28023b36f3703e967745c4c800b1b74ae39c3c6750c52353f8638ddd8a1a19"
+      "afterSHA256": "dfff6d9747eae7d9779612dafda805c4b2c31196d63bcee5df6cd879c481fce4"
     },
     {
       "id": "12-27",
       "displayNo": 27,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "636f3520ed7c3d8fdc38e41dea0f49d46579ac80fb1628019fef8fcc7eec2523",
-      "afterSHA256": "f8b4c7eafdc9e6e5f2e0b18ccc58078adcaf03fb5bb8bb9e5081dd92b501bd62"
+      "afterSHA256": "299ee53fe98945add77fff67d624e5f95628d93bf668d60da719ad3212edf9f5"
     },
     {
       "id": "12-28",
@@ -5880,9 +6034,9 @@
         "choices",
         "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "9e441d8989d4f9971244ccd87bc630f785093aa5a30f627f58b33eecdfe744cb",
-      "afterSHA256": "9631e444031c4a1d183eb42d7e81d25718886f1102b51a588d1a78d98dbabcd0"
+      "afterSHA256": "c01847e676e98bc0a9b0c3e77f4cb0f8355a6aaaac2df7173f6f4a7e1c72db1e"
     },
     {
       "id": "12-32",
@@ -5916,11 +6070,14 @@
       "id": "12-34",
       "displayNo": 34,
       "fields": [
-        "displayNo"
+        "choices",
+        "displayNo",
+        "explanation",
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "c55baae404fbeb99e14c1791baf08c3535a59b2be188e7167ce0a0c04560dfb5",
-      "afterSHA256": "60027b6abe8dd9b3722beff5faaa72a8305bf32777d38e57eff6cb7721fd95c1"
+      "afterSHA256": "1f217a1b2d52779e52ae3989c3b5e4b1db984dde28c62b7dcbc14d7f5420a48e"
     },
     {
       "id": "12-35",
@@ -5955,12 +6112,13 @@
       "id": "12-37",
       "displayNo": 37,
       "fields": [
+        "choices",
         "displayNo",
         "explanation"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "644fa34162e0897cec75dfb8b6da0daf6976dd0a9cd279fde39d47d71da06230",
-      "afterSHA256": "cfbc17b294e50fe253b16579920ae9b485b555e4634a9a3e4236f8f930227c49",
+      "afterSHA256": "30c4abb58f1bc56b8d756035fbaafbf252b6990af190ce32d58f4f2dad79f099",
       "followupFullBook20261103": "書籍p171どおり片振りを向き一定・大きさ変化と説明"
     },
     {
@@ -6331,7 +6489,7 @@
       ],
       "statements": [
         "通常の電動機運転では、回転子の回転速度は回転磁界の同期速度より少し遅い。",
-        "通常の電動機運転におけるすべりは、回転子の回転速度と同期速度との差を、回転子の回転速度で除した値である。",
+        "すべりは、同期速度と回転子速度の差を回転子速度で割った値である。",
         "巻線形三相誘導電動機では、回転子回路に外部抵抗を接続して始動特性や速度を調整する方法がある。",
         "三相誘導電動機の同期速度は、電源の周波数が同じであれば極数が少ないほど大きい。",
         "極数を変えずに周波数を高くすると、回転磁界の同期速度は大きくなる。"
@@ -6347,7 +6505,7 @@
         "同じ周波数で運転する4極と6極の誘導電動機では、4極の方が回転磁界の同期速度が大きい。",
         "一定の周波数・極数で生じる回転磁界の速度は、負荷に応じて変わる回転子の実際の回転速度と区別する。",
         "通常の電動機運転において、回転子の速度が同期速度に近づくと、すべりは小さくなる。",
-        "通常の電動機運転において、回転子の速度が同期速度と完全に一致すると、負荷を駆動するのに必要な誘導作用が最も大きくなる。",
+        "回転子が同期速度に達したとき、負荷を駆動するための誘導電流が最大になる。",
         "通常の電動機運転では、回転子と回転磁界との相対運動により回転子に電流が誘導され、トルクが生じる。"
       ],
       "combination": false,
@@ -6360,8 +6518,8 @@
       "statements": [
         "一定の極数の誘導電動機では、電源周波数を変えることにより回転磁界の同期速度を変えられる。",
         "極数切換えは、極数を切り換えることにより、同期速度を段階的に変える速度制御方式である。",
-        "インバーター制御では周波数などを変えて速度を調整するため、電源の商用周波数と常に同じ周波数でしか運転できないわけではない。",
-        "同じ周波数のまま極数を増やすと、同期速度は増加する。",
+        "インバーターでは、商用電源を受けて、電動機に加える交流の周波数を調整できる。",
+        "電源周波数が等しい場合、6極機の同期速度は4極機の1.5倍になる。",
         "実際の回転速度を求める場合は、同期速度だけでなく、運転時のすべりも考える。"
       ],
       "combination": false,
@@ -6389,11 +6547,11 @@
         5
       ],
       "statements": [
-        "電流を2倍にすると熱量は2倍になり、発熱線の両端の電圧は変わらない。",
-        "電圧を半分にすると流れる電流も半分になり、熱量はもとの半分になる。",
-        "発熱線で使った電力量の単位はWで、使用時間は換算に含めない。",
-        "電流を2倍にすると発生する熱量は4倍になる。",
-        "熱量をJで出すときは、電力の値に使用時間を時間単位で掛ける。"
+        "40J",
+        "600J",
+        "120J",
+        "1200J",
+        "300J"
       ],
       "combination": false,
       "asksFalse": false
@@ -6406,8 +6564,8 @@
         "抵抗に電流が流れて発生するジュール熱は、電熱器では利用されるが、電動機の巻線では損失の原因にもなる。",
         "同じ電流を同じ時間だけ流すとき、抵抗が大きいほど、発生するジュール熱は大きい。",
         "抵抗と通電時間を一定にして電流を2倍にすると、発生するジュール熱は4倍になる。",
-        "同じ電流を同じ抵抗に流す場合、通電時間を2倍にすると、発生するジュール熱は半分になる。",
-        "ジュール熱を求める際、時間の単位を秒から分に変えるときは、単位の換算を考慮する必要がある。"
+        "電流を半分にし、通電時間を2倍にすると、同じ抵抗に発生する熱量は元と等しくなる。",
+        "電力をワットで表したとき、その値に通電時間を秒で掛けると、熱に変わった電力量をジュールで表せる。"
       ],
       "combination": false,
       "asksFalse": true
@@ -6465,9 +6623,9 @@
       "statements": [
         "電源の遮断を確認できれば、接続した電子回路の耐電圧は測定条件から除ける。",
         "直流の試験電圧は交流機器を傷めないので、計器の最高レンジから測る。",
-        "機器の仕様を確かめ、試験電圧の影響を受ける電子回路を切り離すなど、対象に合った条件で測る。",
-        "低圧回路では、絶縁抵抗計の代わりにクランプ電流計を停止中の電線に掛けて抵抗を読む。",
-        "金属製の外箱は電気が流れない部分なので、巻線と外箱の間は測定対象から除く。"
+        "接続機器の耐電圧を確認し、指定された回路を切り離して測定する。",
+        "停止中の電動機では、低抵抗を測る導通試験の値を巻線と外箱の絶縁抵抗として採用する。",
+        "巻線と外箱の間の測定値を、保護接地線から大地までの接地抵抗として記録する。"
       ],
       "combination": false,
       "asksFalse": false
@@ -6868,7 +7026,7 @@
       ],
       "statements": [
         "かご形では固定子の導体棒を両端の環で短絡し、回転子の三相巻線へ給電する。",
-        "かご形も巻線形も固定子の巻線が回転磁界をつくる。両者で作りが異なるのは回転子である。",
+        "どちらも固定子に三相巻線を備え、かご形と巻線形の違いは回転子側にある。",
         "巻線形では固定子側のスリップリングを通じ、一次巻線に始動抵抗を入れる。",
         "かご形の回転子には、整流子とブラシで外部から直流を供給する。",
         "巻線形の回転子電流は、固定子と回転子の電気的な接触によって生じる。"
@@ -6918,7 +7076,7 @@
         "回転子と回転磁界が同じ速さのとき、回転子に生じる誘導電流が最も大きい。",
         "回転子が回転磁界を追い越すことで、電源から受ける電力が軸の出力に変わる。",
         "軸に加わる負荷が増すと、電源周波数と極数が同じでも同期速度が低くなる。",
-        "回転子は回転磁界より少し遅く回り、両者の速度差が回転子に電流を誘導する。",
+        "回転子は回転磁界より遅く回り、その速度差によって回転子に電流が誘導される。",
         "すべりとは、電動機に入る電力のうち熱として失われる割合を表す。"
       ],
       "combination": false,
@@ -6932,11 +7090,11 @@
         4
       ],
       "statements": [
-        "ハンドルの接点に電動機の主電流を通し、接触器には位置の表示だけを行わせる。",
-        "接触器のコイルと電動機を直列につなぎ、コイルの電圧降下で速度を調整する。",
-        "主幹制御器は過電流を検出して溶断し、接触器がハンドルの操作位置を保持する。",
-        "間接制御ではハンドル側の接点を大型にし、主回路側の接点に操作回路電流を流す。",
-        "主幹制御器は接触器のコイルに指令を出し、接触器の主接点が電動機の主回路を開閉する。"
+        "押しボタンと接触器の主接点を主回路に直列につなぎ、どちらにも電動機の全負荷電流を流す。",
+        "接触器の励磁コイルを電動機の一相と直列につなぎ、電動機の負荷電流で主接点を保持する。",
+        "電動機の主回路は補助接点で開閉し、自己保持回路の操作電流を主接点に流す。",
+        "電動機を大容量化するときは、操作ハンドルの接点の定格を電動機の全負荷電流に合わせる。",
+        "主幹制御器はコイルに指令を出し、接触器の主接点で電動機の主回路を開閉する。"
       ],
       "combination": false,
       "asksFalse": false
@@ -7017,11 +7175,11 @@
         5
       ],
       "statements": [
-        "鉄心が十分に吸い付かず、接点のばたつきや異常音が生じることがある。",
-        "吸引力が弱いと鉄心の空隙が小さくなり、主接点の接触圧は通常より高くなる。",
-        "コイルの端子電圧が低下しても、主回路が定格電圧ならば鉄心は定格時と同じ力で吸引される。",
-        "制御回路の電圧低下で生じる症状は電動機の回転速度低下だけで、接触器の主接点は安定して閉じる。",
-        "点検時に見るのは主回路側の電圧であり、接触器のコイル端子で電圧を確認する必要はない。"
+        "投入操作中、接触器のコイルの両端に加わる電圧を測定する。",
+        "投入操作前、開いている主接点の電源側で線間電圧を測定する。",
+        "投入操作中、閉じた操作押しボタンの両端の電圧をコイル電圧として読む。",
+        "投入操作前、電源を切り離したコイルの直流抵抗から運転時の端子電圧を求める。",
+        "投入操作中、電動機端子の線間電圧を操作コイルに加わる電圧として読む。"
       ],
       "combination": false,
       "asksFalse": false
@@ -7085,11 +7243,11 @@
         5
       ],
       "statements": [
-        "制動用の回路と抵抗を備える構成では、抵抗に電流を流して熱として消費する。",
-        "制動抵抗は回生電力を交流に変換し、商用電源へ送り返す役目を持つ。",
-        "減速機の歯数比を変え、発生した電気エネルギーを巻上げ側の電源へ戻す。",
-        "同期速度を下げた分だけ発生電力は消失するので、エネルギーの行き先を考えずに済む。",
-        "機械ブレーキのコイルが接地線に電流を流し、回生電力を大地へ逃がす。"
+        "制動用抵抗器で60kJの熱になる。",
+        "交流電源に60kJの電気エネルギーが戻る。",
+        "制動用抵抗器で6kJの熱になる。",
+        "直流部の平滑コンデンサに60kJが追加で蓄えられる。",
+        "交流電源に6kJの電気エネルギーが戻る。"
       ],
       "combination": false,
       "asksFalse": false
@@ -7223,8 +7381,8 @@
       "statements": [
         "保護接地が漏電を検出して主回路を開き、漏電遮断器は外箱と大地を導線で結ぶ。",
         "接地線の抵抗を大きくすると、漏電時の外箱の対地電圧を低く保ちやすい。",
-        "保護接地は故障時の外箱の対地電圧を抑える働きがあり、漏電遮断器は漏れを検出して回路を遮断する。",
-        "外箱の接地は正常時の負荷電流を大地へ戻すために設ける。",
+        "保護接地は外箱の電位上昇を抑え、漏電遮断器は電流の不平衡を検出して遮断する。",
+        "電動機を正常に運転するとき、保護接地線は三相のうち一相の負荷電流の戻り道になる。",
         "漏電遮断器の主な目的は、線間の負荷電流の大きさから外箱の絶縁抵抗を表示することである。"
       ],
       "combination": false,
@@ -7306,7 +7464,7 @@
         "ガーダは構造部分に当たるので、変更に際して所定の変更届を提出する。",
         "この条件でガーダに変更を加えた後は、所轄労働基準監督署長の変更検査を受ける。",
         "今回とは別に検査証の有効期間を更新しようとする場合は、原則として登録性能検査機関による性能検査を受ける。",
-        "定格荷重を増やさずガーダを変更する場合は、年次自主検査における荷重試験を行えば、今回の変更検査をそれに代えることができる。",
+        "定格荷重が同じなら、年次自主検査の荷重試験でガーダ変更後の変更検査を代替できる。",
         "検査証の有効期間を超えて使用を休止したクレーンを再び使う場合には、使用再開検査を受ける。"
       ],
       "combination": false,
@@ -7322,7 +7480,7 @@
       "statements": [
         "電機子は外枠に固定して磁界をつくる部分で、界磁が回転して軸を駆動する。",
         "界磁は磁界をつくり、電機子巻線に流れる電流と磁界の作用で回転力が生じる。",
-        "ブラシは回転する整流子とともに回り、固定した電源線を巻き取る。",
+        "ブラシは、整流子とともに軸に固定され、回転する導体片どうしをつなぐ部品である。",
         "整流子は連続した一つの導体環でできており、回転しても電機子巻線の接続は変わらない。",
         "電機子巻線には外部から給電せず、固定子との速さの差により電流を誘導する。"
       ],
@@ -7354,11 +7512,11 @@
         4
       ],
       "statements": [
-        "運転指令で主電流を操作器へ流し、操作器が電動機へ送り出した後に接触器が電流を測る。",
-        "接触器の主接点を人が動かし、操作器の接点が電磁力で追従する。",
-        "制御回路に電流が流れると、主回路の電圧は制御回路の電圧と同じ値にそろう。",
-        "操作器が出す指令の電流が、そのまま電動機の固定子巻線を流れる。",
-        "操作器の操作で制御回路に指令が入り、接触器のコイルが励磁されると主接点が動く。"
+        "接触器のコイルには、三相電動機の一相分の負荷電流が流れる。",
+        "電動機の起動ボタンは、接触器の主接点と直列に負荷電流を開閉する。",
+        "制御用変圧器の二次巻線を通って、電動機の三相の始動電流が供給される。",
+        "電磁接触器の補助接点が負荷電流を開閉し、主接点が自己保持回路をつくる。",
+        "操作回路でコイルを励磁すると、主接点が閉じて電動機に負荷電流が流れる。"
       ],
       "combination": false,
       "asksFalse": false
@@ -7371,11 +7529,11 @@
         5
       ],
       "statements": [
-        "水に塩を溶かすと自由に動く電荷が減り、純水より抵抗が高くなる。",
+        "食塩水を流れる電流は金属線と同様に自由電子が運び、溶けたイオンは移動しない。",
         "塩水はイオンが電荷を運ぶため、一般に純水よりも電流が流れやすい。",
-        "黒鉛は金属光沢をもつが電気を通しにくいため、接触器の絶縁台に適する。",
-        "乾いた磁器は電気をよく通すため、トロリ線の集電子に用いられる。",
-        "銅とニクロムは電流が流れると発熱するので、導体と絶縁体の区別では後者に分類する。"
+        "黒鉛をブラシに使う主な理由は、しゅう動面で導体と巻線の間を電気的に絶縁できるためである。",
+        "磁器製のがいしは、支持した給電線から金属製の支持物へ負荷電流を通す役目を持つ。",
+        "ニクロム線は銅線より抵抗率が高いため、導体と絶縁体に分けると絶縁体に分類される。"
       ],
       "combination": false,
       "asksFalse": false
@@ -7413,6 +7571,579 @@
       ],
       "combination": false,
       "asksFalse": false
+    },
+    "1-11": {
+      "falseIndices": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "statements": [
+        "工事開始の30日前まで ― 所轄都道府県労働局長",
+        "工事開始の10日前まで ― 所轄労働基準監督署長",
+        "工事開始の30日前まで ― 所轄労働基準監督署長",
+        "使用開始の30日前まで ― 所轄労働基準監督署長",
+        "使用開始の10日前まで ― 所轄都道府県労働局長"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "2-19": {
+      "falseIndices": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "statements": [
+        "磁石をコイルの奥で静止させると、差し込む途中よりも大きな起電力が持続する。",
+        "磁石とコイルの向きと間隔を保って一緒に運ぶと、速く運ぶほど起電力が大きくなる。",
+        "同じ磁束の変化をより短い時間で起こすと、その間の平均の誘導起電力は大きくなる。",
+        "同じ磁極を同じ側から近づけるときと遠ざけるときでは、誘導起電力の向きは同じになる。",
+        "磁束の変化の仕方が同じなら、コイルの巻数を半分にすると誘導起電力は2倍になる。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "5-34": {
+      "falseIndices": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "月次自主検査は、前回の検査日から3月以内ごとに1回行う。",
+        "年次の荷重試験では、定格荷重相当の荷で各作動を定格速度で行う。",
+        "年次の荷重試験でつる荷の質量は、定格荷重の1.25倍を基準とする。",
+        "年次と月次の自主検査の結果は、それぞれ検査日から1年間保存する。",
+        "年次の荷重試験に代えて、定格荷重による月次のブレーキ機能の検査を行える。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "5-36": {
+      "falseIndices": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "statements": [
+        "つり上げ荷重5t未満のクレーンの運転業務に係る特別教育を修了した者",
+        "つり上げ荷重1t以上のクレーンの玉掛けに係る技能講習を修了した者",
+        "床上操作式クレーン運転技能講習を修了した者",
+        "小型移動式クレーン運転技能講習を修了した者",
+        "移動式クレーン運転士免許を受けた者"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "5-16": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "過負荷時には、継電器の接点がコイル回路を開き、接触器の主接点が開く。",
+        "電動機の負荷電流は接触器の励磁コイルを経て、固定子の巻線に供給される。",
+        "始動時には、操作用押しボタンの接点が電動機の三相の負荷電流を開閉する。",
+        "熱動形過負荷継電器の整定電流は、保護する電動機の始動電流に合わせる。",
+        "熱動形過負荷継電器は、温度の上昇に先だって短絡電流を瞬時に遮断する。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "6-3": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "普通より(Zより・Sより)は、ストランドのよりの方向と素線のよりの方向が逆である。",
+        "ラングよりでは、外側に現れる素線の方向がロープの軸にほぼ平行になる。",
+        "外径と構成条件が同程度なら、太い素線を少数使ったロープの方が曲げやすい。",
+        "ロープ径をノギスで測るときは、向かい合うストランドの谷と谷に測定面を当てる。",
+        "麻心(繊維心)入りは、鋼心入りより耐熱性に優れ、高温の場所に適する。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "6-16": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "ケーブルリール方式は、走行距離に応じてケーブルを巻き取り、繰り出す。",
+        "トロリ線方式は、クレーンの走行に合わせてトロリ線をリールから繰り出す。",
+        "ケーブルカーテン方式では、ケーブルの自重と移動時の張力を芯線で受けるのが基本である。",
+        "旋回部のスリップリングでは、回転角だけ固定側のケーブルを軸に巻き付けて給電する。",
+        "絶縁トロリ線では、集電子が絶縁被覆の外面に接することで負荷電流を取り出す。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "7-33": {
+      "falseIndices": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "1月前の月次自主検査で行った巻過防止装置とブレーキの検査",
+        "2月以内に行った性能検査での法定の荷重試験",
+        "3月前の性能検査で定格荷重相当の荷を用いて行った荷重試験",
+        "前日の作業開始前に荷をつって行った巻上げ・巻下げの作動確認",
+        "1月前に減速機を整備した際、事業者が定格荷重で行った試運転"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "7-17": {
+      "falseIndices": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "配線用遮断器は、過電流で引き外した後、バイメタルが冷えると自動で再投入される。",
+        "配線用遮断器は過電流で引き外し、原因を除いてから手動で復帰させる。",
+        "漏電専用の遮断器は、三相に等しく流れる過負荷電流を各相の電流の和から検出する。",
+        "ヒューズの定格電流は、エレメントがその値に達した瞬間に溶断する電流を表す。",
+        "熱動形過負荷継電器では、コイル回路の開閉用接点が短絡時の主電流を遮断する。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "7-29": {
+      "falseIndices": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "statements": [
+        "質量2.7t、重量約26.5kN",
+        "質量5.4t、重量約26.5kN",
+        "質量2.7t、重量約52.9kN",
+        "質量5.4t、重量約52.9kN",
+        "質量5.4t、重量約5.4kN"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "10-9": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "トップランニング形のトロリは、レールの上方から走行車輪で支持される。",
+        "マントロリでは、運転室をガーダの端に固定し、巻上装置を載せた台車だけが横行する。",
+        "補巻は、主巻より大きな荷を低速で巻き上げるために付加する装置である。",
+        "サスペンション形ホイストは、上フランジの上に設けた横行レールで支持する。",
+        "走行車輪のうち、走行電動機から駆動力を伝えられる車輪を従動車輪という。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "10-26": {
+      "falseIndices": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "statements": [
+        "半間接制御では、一次側を制御器で直接開閉し、二次側を電磁接触器で開閉する。",
+        "間接制御では、一次側を電磁接触器で、二次側を手動制御器の主接点で開閉する。",
+        "直接制御では、一次側も二次側も、手動制御器の指令を受けた接触器で開閉する。",
+        "半間接制御では、一次側を電磁接触器で開閉し、二次側を制御器の接点で直接開閉する。",
+        "半間接制御で外部抵抗を接続する箇所は、回転子回路ではなく固定子回路である。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "10-37": {
+      "falseIndices": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "荷をつった直線状のロープには、ロープ軸に沿う圧縮荷重が作用する。",
+        "部材の断面を互いにずらすように作用する荷重は、せん断荷重である。",
+        "丸軸を介して歯車に回転力を伝えるとき、トルクによって生じる変形を曲げと呼ぶ。",
+        "荷重がゼロと同じ向きの最大値との間で繰り返す場合は、両振り荷重である。",
+        "絶対値が一定でも、引張りと圧縮が交互に作用する荷重は静荷重に分類される。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "11-2": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "ボックスガーダは、閉断面を構成することで、ねじりに対する剛性を得やすい。",
+        "プレートガーダでは、上下のフランジが主にせん断を、ウェブが主に曲げによる軸力を受ける。",
+        "ガーダのキャンバは、定格荷重をつったときに生じる下向きのたわみそのものを指す。",
+        "橋形クレーンでガーダと脚の間に角度変化を許す役目を持つのは、揺脚より剛脚の方である。",
+        "天井クレーンのサドルに設ける車輪は、ガーダ上の横行レールに沿って移動する。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "11-17": {
+      "falseIndices": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "statements": [
+        "作業開始前の法定点検と月次自主検査の結果",
+        "年次自主検査と事業場独自の週末の清掃点検の結果",
+        "月次自主検査と暴風後の法定点検の結果",
+        "作業開始前の法定点検と中震以上の地震後の法定点検の結果",
+        "暴風後の法定点検と事業場独自の終業時点検の結果"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "11-25": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "ケーブルリール方式 ― 巻取り・繰出しの際にケーブルに加わる張力",
+        "絶縁トロリ線方式 ― 走行に合わせて移動するケーブルハンガーの車輪",
+        "ケーブルカーテン方式 ― 全走行距離分のケーブルを巻き取るリールの胴",
+        "裸トロリ線方式 ― 集電子が通過する絶縁ケースのスリットとその摩耗",
+        "旋回用スリップリング方式 ― 走行路に沿う直線状の導体の継ぎ目と段差"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "11-29": {
+      "falseIndices": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "statements": [
+        "可動コイル形電流計の測定範囲を広げる分流器は、計器に直列につなぐ。",
+        "電圧計の測定範囲を広げる倍率器は、計器に並列につなぐ。",
+        "一次100A・二次5Aの変流器で、二次電流が3Aなら一次電流は0.15Aである。",
+        "電圧計を回路に接続するときは、測定する区間の両端に並列につなぐ。",
+        "クランプ電流計で単相2線式の負荷電流を測るときは、往復の2本を一緒に挟む。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "11-36": {
+      "falseIndices": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "statements": [
+        "30Nで押して静止しているとき、床から受ける摩擦力の大きさは60Nである。",
+        "50Nで押して静止しているとき、床から受ける摩擦力の大きさは80Nである。",
+        "滑り出す直前に床から受ける摩擦力の大きさは60Nである。",
+        "40Nで押して静止しているとき、摩擦力は押す向きと逆に40N働く。",
+        "90Nで押して滑っているとき、床から受ける摩擦力の大きさは90Nである。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "12-9": {
+      "falseIndices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "statements": [
+        "主巻と補巻を備えたトロリでは、小荷重を高速で扱う側を主巻と呼ぶ。",
+        "荷を保持した状態で電源を切ると、保持ブレーキはばねで開放される。",
+        "巻上げ用減速機は、電動機側よりドラム側の回転数を高くして巻上げトルクを得る。",
+        "ドラムに残す捨巻きは、ロープ端末の取付部に張力を集中させるためのものである。",
+        "巻上げ用シーブはロープを案内し、動シーブに掛けたロープは荷を分担して支える。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "12-12": {
+      "falseIndices": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "statements": [
+        "立入禁止は、雇用関係のある労働者だけを対象とし、他の作業従事者には適用しない。",
+        "立入禁止の対象は玉掛けを担当する者に限られ、荷を受け取る作業の担当者は含まれない。",
+        "禁止の旨の見やすい表示などにより、作業従事者の立入りを禁止する。",
+        "荷が一時停止していれば、磁力で吸着した荷の下への立入りは認められる。",
+        "動力下降以外の方法で下降させる場合でも、荷をつっていないつり具の下は対象外である。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "12-15": {
+      "falseIndices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "statements": [
+        "初回の有効期間は原則3年で、落成検査の結果により2年に短縮できる。",
+        "初回の有効期間は原則2年で、落成検査の結果により3年まで延長できる。",
+        "性能検査の結果による期間の短縮は、初回交付時だけに認められる。",
+        "性能検査に代えて年次自主検査で期間を更新する場合は、更新期間は1年である。",
+        "性能検査の結果により、2年を超え3年以内の期間で更新できる。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "12-26": {
+      "falseIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "間接制御では、操作器が接触器に指令を出し、主接点が負荷電流を開閉する。",
+        "直接制御では、操作ハンドルの接点は操作回路に入り、主電流の開閉は接触器に任せる。",
+        "正転から逆転に切り換える操作では、先に両接触器を重ねて投入してから正転側を開く。",
+        "シーケンサーの出力端子には、接触器のコイル電流に代えて三相の電動機電流を流す。",
+        "ゼロノッチインターロックは、停電前の運転ノッチを記憶して復電後に再現する機能である。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "12-34": {
+      "falseIndices": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "statements": [
+        "断面が一定の直線状の棒は、つり点を端へ移すと棒の中の重心も端へ移る。",
+        "穴が中心にある一様な円環の重心は、材料のない穴の中心にある。",
+        "左右対称の板の左半分だけを厚くすると、重心は薄い側へ移る。",
+        "厚さが一様な三角形の板の重心は、三本の辺の垂直二等分線の交点にある。",
+        "同じ重さの二つの部品を間隔をあけて固定すると、全体の重心はどちらかの部品の重心と一致する。"
+      ],
+      "combination": false,
+      "asksFalse": false
+    },
+    "3-8": {
+      "falseIndices": [
+        3
+      ],
+      "statements": [
+        "給油管の途中からグリースが漏れていれば、その先の軸受が給脂不足になる可能性がある。",
+        "一つの分配弁の先だけ給脂されない場合は、その弁や枝管の詰まりを調べる。",
+        "ポンプ出口の圧力が規定範囲なら、各枝管の末端にも所定量が届いたと判定できる。",
+        "一部の軸受だけ温度が上昇していれば、その軸受への給脂状態も原因の候補になる。",
+        "給脂箇所で古いグリースが押し出される状態は、新しいグリースの到達を確かめる手掛かりになる。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "4-34": {
+      "falseIndices": [
+        5
+      ],
+      "statements": [
+        "その日の作業開始前に、巻過防止装置、ブレーキ、クラッチ及びコントローラの機能を点検する。",
+        "その日の作業開始前に、ワイヤロープが通っている箇所の状態を点検する。",
+        "その日の作業開始前に、ランウェイの上及びトロリが横行するレールの状態を点検する。",
+        "自主検査又は点検で異常を認めたときは、直ちに補修する。",
+        "屋外クレーンの暴風後点検は、風が吹く直前の月次自主検査で代えることができる。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "4-35": {
+      "falseIndices": [
+        3
+      ],
+      "statements": [
+        "運転に必要な免許を受けた者が、その免許を要する運転業務に就くときは、免許証を携帯する。",
+        "つり上げ荷重8tの床上操作式クレーンは、床上操作式クレーン運転技能講習修了者が運転できる。",
+        "つり上げ荷重6tの跨線テルハの運転には、特別教育の修了では足りない。",
+        "クレーン限定のクレーン・デリック運転士免許だけでは、デリックを運転できない。",
+        "床上運転式クレーン限定の免許だけでは、つり上げ荷重8tの機上運転式天井クレーンを運転できない。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "4-38": {
+      "falseIndices": [
+        4
+      ],
+      "statements": [
+        "変形している玉掛け用シャックルは、使用してはならない。",
+        "き裂がある玉掛け用フックは、使用してはならない。",
+        "製造時からの伸びが5%以下でも、リンクにき裂があるつりチェーンは使用してはならない。",
+        "リンクの断面直径の減少に対する使用禁止の境界は、製造時の直径の20%超である。",
+        "製造時の長さに対する伸びが5%を超えるつりチェーンは、使用してはならない。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "4-40": {
+      "falseIndices": [
+        5
+      ],
+      "statements": [
+        "屋外のクレーンを用いて、瞬間風速が毎秒30mを超える風が吹いた後に作業を行うときは、あらかじめ各部分の異常の有無を点検する。",
+        "強風により作業を中止した場合で、ジブが損壊するおそれがあるときは、ジブの位置を固定するなど、損壊による危険を防止する措置を講じる。",
+        "屋外の走行クレーンについて、瞬間風速が毎秒30mを超える風が吹くおそれがあるときは、逸走を防止する措置を講じる。",
+        "強風のため、クレーン作業の実施に危険が予想されるときは、作業を中止する。",
+        "屋外の走行クレーンでは、逸走防止措置と同じく、強風時の作業中止も瞬間風速30m/s超を基準に判断する。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "4-16": {
+      "falseIndices": [
+        4
+      ],
+      "statements": [
+        "ヒューズは、定格を超える過大な電流が流れると溶断して回路を遮断する。",
+        "配線用遮断器は、過電流や短絡電流が流れたとき、自動的に回路を遮断する。",
+        "漏電遮断器は、漏電を検出して自動的に回路を遮断する。",
+        "漏電遮断器は、機器の金属外箱と大地との間の抵抗値を監視して作動する。",
+        "過電流継電器は、一定以上の電流が流れたとき動作して、回路を遮断する信号を出す。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "4-20": {
+      "falseIndices": [
+        4
+      ],
+      "statements": [
+        "環状の導電部とブラシなどの摺動接触により給電する。",
+        "回転側と固定側との間で電流を受け渡すために用いられる。",
+        "接触不良は、火花や局部的な発熱の原因となる場合がある。",
+        "リングを複数の導体片に分け、回転に応じてブラシと巻線の接続先を切り換える。",
+        "点検では、ブラシの摩耗や接触状態などを確認する。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "8-4": {
+      "falseIndices": [
+        4
+      ],
+      "statements": [
+        "質量2.5tの荷をつると、フックにはビームを含めて2.7t分の荷重がかかる。",
+        "クレーンの定格荷重から求めると、このビームで扱う荷の質量の上限は2.8tである。",
+        "ビーム自体の使用荷重が2.5tなら、クレーンの定格に余裕があっても荷は2.5tまでとなる。",
+        "つりビームの使用荷重が3.2tなら、クレーンで質量3.0tの荷を扱える。",
+        "質量2.7tの荷をつるとき、フックにかかる荷重は定格荷重を0.1t下回る。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "8-34": {
+      "falseIndices": [
+        5
+      ],
+      "statements": [
+        "その日の作業開始前に、巻過防止装置、ブレーキ、クラッチ及びコントローラの機能を点検する。",
+        "その日の作業開始前に、ランウェイ上及びトロリが横行するレールの状態を点検する。",
+        "その日の作業開始前に、ワイヤロープが通っている箇所の状態を点検する。",
+        "中震以上の地震の後に作業を行うときは、屋内のクレーンも、あらかじめ各部分の異常の有無を点検する。",
+        "暴風後点検は、屋外クレーンが走行式の場合に限って、作業の再開前に行う。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "9-31": {
+      "falseIndices": [
+        4
+      ],
+      "statements": [
+        "力の三要素は、大きさ、方向及び作用点である。",
+        "剛体に作用する力は、その作用線上で作用点を移しても外部への作用は変わらない。",
+        "力のモーメントの大きさは、力と、基準点から作用線までの垂直距離との積である。",
+        "平行で作用線の異なる二力は、等大・逆向きなら回転についてもつり合う。",
+        "剛体に偶力だけが作用するとき、二力によるモーメントの和は基準点を変えても同じである。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "12-13": {
+      "falseIndices": [
+        4
+      ],
+      "statements": [
+        "ストランドが切断した繊維ロープは、玉掛用具として使用しない。",
+        "き裂があるつりチェーンは、そのき裂が小さくても使用しない。",
+        "著しい形くずれがあるワイヤロープは、玉掛用具として使用しない。",
+        "玉掛け用フックの変形による使用禁止は、開口寸法が製造時より5%を超えて増えたときに適用される。",
+        "つりクランプは、用途及び定められた使用荷重等の範囲に従って使用する。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "12-19": {
+      "falseIndices": [
+        2
+      ],
+      "statements": [
+        "一定の運転合図を定め、合図を行う者を指名する。",
+        "荷の質量がつり上げ荷重以内なら、合図者の指示で今回の荷を巻き上げられる。",
+        "指名された合図者は、作業に従事するときに定められた合図を行う。",
+        "作業に従事する労働者は、定められた合図に従う。",
+        "運転者及び玉掛け者が、定格荷重を常時知ることのできる措置を講じる。"
+      ],
+      "combination": false,
+      "asksFalse": true
+    },
+    "12-25": {
+      "falseIndices": [
+        1
+      ],
+      "statements": [
+        "同じ電流が流れる接続部では、接触抵抗が2倍になると、そこでの発熱電力は半分になる。",
+        "ケーブルの損傷は、屈曲部や固定部にも注意して確認する。",
+        "トロリ線の変形や緩みは、集電状態に影響することがある。",
+        "トロリ線の継ぎ目に段差があると、通過する集電子が跳ねて火花を生じることがある。",
+        "集電子の摩耗や取付け状態は、接触不良に関係する。"
+      ],
+      "combination": false,
+      "asksFalse": true
     }
   },
   "circuitFixtures": {

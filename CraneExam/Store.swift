@@ -31,6 +31,8 @@ final class ExamStore: ObservableObject {
         feedbackOpportunityAt = date
     }
     @Published private(set) var exams: [Exam] = []
+    @Published private(set) var practiceChapters: [Exam] = []
+    @Published private(set) var practiceProgress = ChapterPracticeProgress()
     @Published private(set) var textbook: Textbook? = nil
     @Published private(set) var isSyncingContent = false
     @Published private(set) var contentSyncMessage = "起動時に更新を確認します"
@@ -52,9 +54,11 @@ final class ExamStore: ObservableObject {
     private let kWrongs = "cr_wrongs"
     private let kFavTerms = "cr_fav_terms"
     private let kDaily = "cr_daily_answers"
+    private let kPractice = "cr_chapter_practice_progress"
 
     init() {
         loadExams()
+        loadPracticeChapters()
         loadTextbook()
         loadHomeHeroes()
         load()
@@ -81,6 +85,7 @@ final class ExamStore: ObservableObject {
         }
         if result.updated > 0 {
             loadExams()
+            loadPracticeChapters()
             loadTextbook()
             loadHomeHeroes()
             contentRevision += 1
@@ -135,8 +140,26 @@ final class ExamStore: ObservableObject {
         exams = decoded.sorted { $0.round < $1.round }
     }
 
+    private func loadPracticeChapters() {
+        practiceChapters = ChapterPracticeBank.chapterNumbers.compactMap { chapter in
+            let name = ChapterPracticeBank.resource(chapter)
+            if let data = ContentOTA.contentData(key: "content/\(name).json", bundledResource: name),
+               let bank = ChapterPracticeBank.decode(data, chapter: chapter) { return bank }
+            guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
+                  let bundled = try? Data(contentsOf: url) else { return nil }
+            return ChapterPracticeBank.decode(bundled, chapter: chapter)
+        }
+    }
+
+    func recordPracticeAnswer(chapter: Int, question: Int, correct: Bool) {
+        practiceProgress.record(chapter: chapter, question: question, correct: correct)
+        UserDefaults.standard.set(try? JSONEncoder().encode(practiceProgress), forKey: kPractice)
+    }
+
     private func load() {
         let d = UserDefaults.standard
+        if let data = d.data(forKey: kPractice),
+           let saved = try? JSONDecoder().decode(ChapterPracticeProgress.self, from: data) { practiceProgress = saved }
         if let data = d.data(forKey: "cr_study_activity"),
            let value = try? JSONDecoder().decode(StudyActivityLog.self, from: data) { studyActivity = value }
         if let data = d.data(forKey: "cr_last_study_place"),

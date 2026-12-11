@@ -17,9 +17,12 @@ enum ContentOTA {
         ("content/exams.json", "exams"),
         ("content/textbook.json", "textbook"),
         ("content/home_heroes.json", "home_heroes"),
-    ]
+    ] + ChapterPracticeBank.chapterNumbers.map {
+        let name = ChapterPracticeBank.resource($0)
+        return ("content/\(name).json", name)
+    }
 
-    struct Entry: Decodable { let sha256: String; let size: Int? }
+    struct Entry: Decodable { let sha256: String; let size: Int?; let publishedAt: String? }
     struct Manifest: Decodable {
         let files: [String: Entry]
         let generatedAt: String?
@@ -150,17 +153,18 @@ enum ContentOTA {
         // 新しいアプリの教材を、まだ更新されていない棚の古い教材へ戻さない。
         // 配信日時のない従来形式では、これまで通りshaによる同期を行う。
         let dateFormatter = ISO8601DateFormatter()
-        if let bundledDateString = bundledManifest()?.generatedAt,
-           let remoteDateString = remote.generatedAt,
-           let bundledDate = dateFormatter.date(from: bundledDateString),
-           let remoteDate = dateFormatter.date(from: remoteDateString),
-           remoteDate < bundledDate {
-            return SyncResult(updated: 0, failed: 0, message: nil)
-        }
+        let bundledDate = bundledManifest()?.generatedAt.flatMap { dateFormatter.date(from: $0) }
+        let remoteDate = remote.generatedAt.flatMap { dateFormatter.date(from: $0) }
 
         var cached = storedBundleTag() == bundleTag() ? readShas() : [:]
         let have = effectiveShas(cached)
-        let pending = remote.files.filter { isOtaTarget($0.key) && have[$0.key] != $0.value.sha256 }
+        let pending = remote.files.filter { key, entry in
+            guard isOtaTarget(key), have[key] != entry.sha256 else { return false }
+            // 章別配信では更新対象だけに日時が付く。ほかの教材の更新日時を進めない。
+            let released = entry.publishedAt.flatMap { dateFormatter.date(from: $0) } ?? remoteDate
+            if let released, let bundledDate { return released >= bundledDate }
+            return true
+        }
             .sorted {
                 // Fetch image dependencies before switching any catalog that refers to them.
                 let leftImage = $0.key.hasPrefix("content/images/")
@@ -172,7 +176,8 @@ enum ContentOTA {
         if let onProgress { await onProgress(0, pending.count) }
         for (index, item) in pending.enumerated() {
             let (key, entry) = item
-            if ["content/textbook.json", "content/home_heroes.json"].contains(key), failed > 0 {
+            let practiceChapter = ChapterPracticeBank.chapter(forKey: key)
+            if (practiceChapter != nil || ["content/textbook.json", "content/home_heroes.json"].contains(key)), failed > 0 {
                 failed += 1
                 if let onProgress { await onProgress(index + 1, pending.count) }
                 continue
@@ -190,6 +195,11 @@ enum ContentOTA {
                entry.size.map({ $0 == fdata.count }) ?? true,
                SHA256.hash(data: fdata).map({ String(format: "%02x", $0) }).joined() == entry.sha256 {
                 if key == "content/home_heroes.json", HomeHeroCatalog.decode(fdata) == nil {
+                    failed += 1
+                    if let onProgress { await onProgress(index + 1, pending.count) }
+                    continue
+                }
+                if let practiceChapter, ChapterPracticeBank.decode(fdata, chapter: practiceChapter) == nil {
                     failed += 1
                     if let onProgress { await onProgress(index + 1, pending.count) }
                     continue

@@ -6,6 +6,7 @@ struct HomeView: View {
     @EnvironmentObject var purchases: PurchaseStore
     @EnvironmentObject var router: Router
     @State private var showGuide = false
+    @State private var showChapterPractice = false
     @State private var showRelationMap = false
     @State private var showBookmarks = false
     @State private var showFavTerms = false
@@ -30,6 +31,7 @@ struct HomeView: View {
         .ignoresSafeArea(.container, edges: .top)
         .background(Theme.bg.ignoresSafeArea())
         .sheet(isPresented: $showGuide) { ExamGuideView() }
+        .sheet(isPresented: $showChapterPractice) { ChapterPracticeView().environmentObject(store) }
         .sheet(isPresented: $showRelationMap) { ChapterRelationMapView().environmentObject(store).environmentObject(purchases) }
         .sheet(isPresented: $showBookmarks) { BookmarkView().environmentObject(store) }
         .sheet(isPresented: $showFavTerms) { FavoriteTermsScreen().environmentObject(store).trackStudyCompletion(kind: .glossary) }
@@ -310,7 +312,7 @@ struct HomeView: View {
         return LazyVGrid(columns: cols, spacing: 11) {
             homeCard("book.fill", "教材で学ぶ", "全4章の解説・図表") { router.tab = 1 }
             homeCard("character.book.closed.fill", "用語集", "全4章の重要用語") { router.tab = 3 }
-            homeCard("doc.text.fill", "模擬試験", "本番形式で力試し") { router.tab = 2 }
+            homeCard("scope", "章ごとの問題", "苦手分野の集中トレーニング") { showChapterPractice = true }
             homeCard("point.3.connected.trianglepath.dotted", "相関図", "第1〜4章のつながりをつかむ") { showRelationMap = true }
             homeCard("heart.fill", "お気に入りの用語", "ハートを付けた用語を見直す") { showFavTerms = true }
             homeCard("bookmark.fill", "ブックマーク", "あとで見返す問題") { showBookmarks = true }

@@ -33,6 +33,8 @@ jobs:
         run: |
           python3 tools/verify_textbook_links.py
           python3 tools/verify_exam_quality.py
+          python3 tools/publish_chapter_practice.py
+          python3 tools/test_chapter_practice_ota.py
           python3 tools/verify_home_heroes.py
           python3 tools/verify_current_learning_data.py
           swiftc CraneExam/HomeExperience.swift tools/verify_home_experience.swift -o "$RUNNER_TEMP/verify-home"
@@ -43,6 +45,8 @@ jobs:
           "$RUNNER_TEMP/verify-study-quiz" "$GITHUB_WORKSPACE/CraneExam/Resources"
           swiftc CraneExam/Models.swift tools/verify_mock_exam.swift -o "$RUNNER_TEMP/verify-mock-exam"
           "$RUNNER_TEMP/verify-mock-exam" "$GITHUB_WORKSPACE/CraneExam/Resources"
+          swiftc CraneExam/Models.swift CraneExam/Textbook.swift CraneExam/ChapterPractice.swift tools/verify_chapter_practice.swift -o "$RUNNER_TEMP/verify-chapter-practice"
+          "$RUNNER_TEMP/verify-chapter-practice" "$GITHUB_WORKSPACE/CraneExam/Resources"
           swiftc CraneExam/PromotionPolicy.swift tools/verify_promotion.swift -o "$RUNNER_TEMP/verify-promotion"
           "$RUNNER_TEMP/verify-promotion"
 
