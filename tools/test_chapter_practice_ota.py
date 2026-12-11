@@ -33,6 +33,10 @@ class ChapterOTATests(unittest.TestCase):
         (self.res / "images").mkdir()
         self.path = self.res / ota.bank_name(2)
         self.bank = json.loads((ota.RES / self.path.name).read_bytes())
+        # Start with one published text-only question. The new image below is
+        # the only new dependency, regardless of the production bank's artwork.
+        first = self.bank["questions"][0]
+        self.bank["questions"] = [{k: v for k, v in first.items() if k not in ("figImg", "figImgExp")}]
         self.path.write_bytes(ota.encode(self.bank))
         self.key = "content/" + self.path.name
         self.book = (ota.RES / "textbook.json").read_bytes()

@@ -47,6 +47,10 @@ enum Theme {
     static let accent2 = dyn(0xFFCB5B, 0xB97B08)
     static let good    = dyn(0x3EC27A, 0x1E9E57)
     static let warn    = dyn(0xFF6A52, 0xDE432A)
+    static let practiceCorrectText   = dyn(0x92DAB1, 0x126445)
+    static let practiceCorrectFill   = dyn(0x213E33, 0xE3F2E9)
+    static let practiceIncorrectText = dyn(0xFFB29C, 0x993E26)
+    static let practiceIncorrectFill = dyn(0x452F2A, 0xFBEAE4)
     /// 教材の重要語句。白背景でも読める青、暗い背景では明るい青。
     static let studyKey = dyn(0x8CC9FF, 0x185A92)
 

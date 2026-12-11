@@ -17,6 +17,7 @@ enum ContentOTA {
         ("content/exams.json", "exams"),
         ("content/textbook.json", "textbook"),
         ("content/home_heroes.json", "home_heroes"),
+        (AnnouncementCatalog.key, AnnouncementCatalog.resource),
     ] + ChapterPracticeBank.chapterNumbers.map {
         let name = ChapterPracticeBank.resource($0)
         return ("content/\(name).json", name)
@@ -195,6 +196,11 @@ enum ContentOTA {
                entry.size.map({ $0 == fdata.count }) ?? true,
                SHA256.hash(data: fdata).map({ String(format: "%02x", $0) }).joined() == entry.sha256 {
                 if key == "content/home_heroes.json", HomeHeroCatalog.decode(fdata) == nil {
+                    failed += 1
+                    if let onProgress { await onProgress(index + 1, pending.count) }
+                    continue
+                }
+                if key == AnnouncementCatalog.key, AnnouncementCatalog.decode(fdata) == nil {
                     failed += 1
                     if let onProgress { await onProgress(index + 1, pending.count) }
                     continue

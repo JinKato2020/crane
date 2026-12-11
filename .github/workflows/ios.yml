@@ -36,6 +36,7 @@ jobs:
           python3 tools/publish_chapter_practice.py
           python3 tools/test_chapter_practice_ota.py
           python3 tools/verify_home_heroes.py
+          python3 tools/publish_announcements.py
           python3 tools/verify_current_learning_data.py
           swiftc CraneExam/HomeExperience.swift tools/verify_home_experience.swift -o "$RUNNER_TEMP/verify-home"
           "$RUNNER_TEMP/verify-home" "$GITHUB_WORKSPACE/CraneExam/Resources"

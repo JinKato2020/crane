@@ -6,6 +6,8 @@ struct HomeView: View {
     @EnvironmentObject var purchases: PurchaseStore
     @EnvironmentObject var router: Router
     @State private var showGuide = false
+    @State private var showAnnouncements = false
+    @State private var openPracticeAfterAnnouncements = false
     @State private var showChapterPractice = false
     @State private var showRelationMap = false
     @State private var showBookmarks = false
@@ -18,6 +20,9 @@ struct HomeView: View {
                 hero
                 VStack(spacing: 13) {
                     countdownCard
+                    if let latest = store.announcements.first {
+                        announcementCard(latest)
+                    }
                     growthCard
                     cardsGrid
                     guideCard
@@ -31,11 +36,62 @@ struct HomeView: View {
         .ignoresSafeArea(.container, edges: .top)
         .background(Theme.bg.ignoresSafeArea())
         .sheet(isPresented: $showGuide) { ExamGuideView() }
+        .sheet(isPresented: $showAnnouncements, onDismiss: {
+            guard openPracticeAfterAnnouncements else { return }
+            openPracticeAfterAnnouncements = false
+            showChapterPractice = true
+        }) {
+            AnnouncementsView {
+                openPracticeAfterAnnouncements = true
+                showAnnouncements = false
+            }
+            .environmentObject(store)
+        }
         .sheet(isPresented: $showChapterPractice) { ChapterPracticeView().environmentObject(store) }
         .sheet(isPresented: $showRelationMap) { ChapterRelationMapView().environmentObject(store).environmentObject(purchases) }
         .sheet(isPresented: $showBookmarks) { BookmarkView().environmentObject(store) }
         .sheet(isPresented: $showFavTerms) { FavoriteTermsScreen().environmentObject(store).trackStudyCompletion(kind: .glossary) }
         .sheet(isPresented: $showDateSheet) { ExamDateSheet(examEpoch: $examEpoch) }
+    }
+
+    private func announcementCard(_ latest: Announcement) -> some View {
+        let unreadCount = store.announcements.filter { !store.readAnnouncementIDs.contains($0.id) }.count
+        return Button { showAnnouncements = true } label: {
+            Card(padding: 13) {
+                HStack(alignment: .center, spacing: 12) {
+                    Image(systemName: "bell.fill")
+                        .foregroundColor(Theme.accent2)
+                        .frame(width: 34, height: 34)
+                        .background(Theme.selectedAnswer, in: RoundedRectangle(cornerRadius: 9))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("お知らせ")
+                            .font(.caption)
+                            .foregroundColor(Theme.muted)
+                        Text(latest.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundColor(Theme.fg)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    if unreadCount > 0 {
+                        Text("未読 \(unreadCount)")
+                            .font(.caption.weight(.semibold))
+                            .foregroundColor(Theme.fg)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 4)
+                            .background(Theme.selectedAnswer, in: Capsule())
+                            .fixedSize()
+                    }
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundColor(Theme.muted)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     // 外観別の写真とオーバーレイで、ホームの背景と文字の読みやすさをそろえる。
@@ -312,21 +368,38 @@ struct HomeView: View {
         return LazyVGrid(columns: cols, spacing: 11) {
             homeCard("book.fill", "教材で学ぶ", "全4章の解説・図表") { router.tab = 1 }
             homeCard("character.book.closed.fill", "用語集", "全4章の重要用語") { router.tab = 3 }
-            homeCard("scope", "章ごとの問題", "苦手分野の集中トレーニング") { showChapterPractice = true }
+            homeCard("scope", "章ごとの問題", "苦手分野の集中トレーニング", badge: "新機能") {
+                showChapterPractice = true
+            }
             homeCard("point.3.connected.trianglepath.dotted", "相関図", "第1〜4章のつながりをつかむ") { showRelationMap = true }
             homeCard("heart.fill", "お気に入りの用語", "ハートを付けた用語を見直す") { showFavTerms = true }
             homeCard("bookmark.fill", "ブックマーク", "あとで見返す問題") { showBookmarks = true }
         }
     }
 
-    private func homeCard(_ icon: String, _ title: String, _ sub: String, _ action: @escaping () -> Void) -> some View {
+    private func homeCard(
+        _ icon: String, _ title: String, _ sub: String, badge: String? = nil,
+        _ action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 3) {
-                Image(systemName: icon)
-                    .foregroundColor(Theme.accent)
-                    .frame(width: 36, height: 36)
-                    .background(Theme.raise).clipShape(RoundedRectangle(cornerRadius: 10))
-                    .padding(.bottom, 6)
+                HStack(spacing: 6) {
+                    Image(systemName: icon)
+                        .foregroundColor(Theme.accent)
+                        .frame(width: 36, height: 36)
+                        .background(Theme.raise).clipShape(RoundedRectangle(cornerRadius: 10))
+                    if let badge {
+                        Spacer(minLength: 0)
+                        Text(badge)
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundColor(Color(hex: 0x241703))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 4)
+                            .background(Theme.gold, in: Capsule())
+                            .fixedSize()
+                    }
+                }
+                .padding(.bottom, 6)
                 Text(title).font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
                 Text(sub).font(.system(size: 11)).foregroundColor(Theme.faint)
                     .fixedSize(horizontal: false, vertical: true)

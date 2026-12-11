@@ -14,10 +14,36 @@ struct VerifyChapterPractice {
         }
         let book = try JSONDecoder().decode(Textbook.self, from: Data(contentsOf: root.appendingPathComponent("textbook.json")))
         let mock = try JSONDecoder().decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent("exams.json")))
+        let legacy = Data(#"{"latest":{"1":{"1":false,"2":true}}}"#.utf8)
+        var migrated = try JSONDecoder().decode(ChapterPracticeProgress.self, from: legacy)
+        precondition(migrated.history(chapter: 1, question: 1) == [PracticeAttempt(correct: false, answeredAt: nil)])
+        precondition(migrated.history(chapter: 1, question: 2) == [PracticeAttempt(correct: true, answeredAt: nil)])
+        precondition(migrated.history(chapter: 2, question: 1).isEmpty)
+        let firstDate = Date(timeIntervalSince1970: 1_790_000_000)
+        let secondDate = firstDate.addingTimeInterval(60)
+        migrated.record(chapter: 1, question: 1, correct: true, at: firstDate)
+        precondition(migrated.history(chapter: 1, question: 1).map(\.answeredAt) == [firstDate, nil])
+        migrated.record(chapter: 1, question: 1, correct: false, at: secondDate)
+        let restored = try JSONDecoder().decode(ChapterPracticeProgress.self, from: JSONEncoder().encode(migrated))
+        precondition(restored.history(chapter: 1, question: 1) == [
+            PracticeAttempt(correct: false, answeredAt: secondDate),
+            PracticeAttempt(correct: true, answeredAt: firstDate)
+        ])
         var stems = Set(mock.flatMap { $0.questions.map(\.text) })
         var progress = ChapterPracticeProgress()
         for chapter in chapters {
             let sections = book.chapters.first { $0.id == chapter.round }!.sections
+            let practiceSections = ChapterPracticeBank.sections(in: chapter, textbook: book)
+            precondition(practiceSections.map(\.id) == sections.map(\.id))
+            precondition(practiceSections.compactMap(\.ordinal) == Array(1...sections.count))
+            precondition(practiceSections.flatMap(\.questions).map(\.no).sorted() == chapter.questions.map(\.no).sorted())
+            for section in practiceSections {
+                precondition(section.questions.allSatisfy { $0.textbookReferences.first?.section == section.id })
+                precondition(section.questions.map(\.no) == section.questions.map(\.no).sorted())
+            }
+            let fallback = ChapterPracticeBank.sections(in: chapter, textbook: nil)
+            precondition(fallback.count == 1 && fallback[0].ordinal == nil)
+            precondition(fallback[0].questions.count == chapter.questions.count)
             precondition(chapter.questions.count >= 10 && progress.unanswered(in: chapter).count == chapter.questions.count)
             for q in chapter.questions {
                 precondition(stems.insert(q.text).inserted && Set(q.choices).count == 5)

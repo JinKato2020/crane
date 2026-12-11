@@ -1,20 +1,58 @@
 import Foundation
 
+struct PracticeAttempt: Codable, Equatable {
+    let correct: Bool
+    let answeredAt: Date?
+}
+
 /// 問題番号は章内で固定する。章別の解答は模試の受験結果とは別に保存する。
 struct ChapterPracticeProgress: Codable {
-    private var latest: [Int: [Int: Bool]] = [:]
+    private var attempts: [Int: [Int: [PracticeAttempt]]] = [:]
 
-    mutating func record(chapter: Int, question: Int, correct: Bool) {
-        latest[chapter, default: [:]][question] = correct
+    private enum CodingKeys: String, CodingKey { case attempts, latest }
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let saved = try container.decodeIfPresent([Int: [Int: [PracticeAttempt]]].self, forKey: .attempts) {
+            attempts = saved
+        } else if let legacy = try container.decodeIfPresent([Int: [Int: Bool]].self, forKey: .latest) {
+            attempts = legacy.mapValues { chapter in
+                chapter.mapValues { [PracticeAttempt(correct: $0, answeredAt: nil)] }
+            }
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(attempts, forKey: .attempts)
+    }
+
+    func history(chapter: Int, question: Int) -> [PracticeAttempt] {
+        attempts[chapter]?[question] ?? []
+    }
+
+    mutating func record(chapter: Int, question: Int, correct: Bool, at date: Date = Date()) {
+        let attempt = PracticeAttempt(correct: correct, answeredAt: date)
+        let current = history(chapter: chapter, question: question)
+        attempts[chapter, default: [:]][question] = [attempt] + Array(current.prefix(1))
     }
 
     func unanswered(in chapter: Exam) -> [Question] {
-        chapter.questions.filter { latest[chapter.round]?[$0.no] == nil }
+        chapter.questions.filter { history(chapter: chapter.round, question: $0.no).isEmpty }
     }
 
     func mistakes(in chapter: Exam) -> [Question] {
-        chapter.questions.filter { latest[chapter.round]?[$0.no] == false }
+        chapter.questions.filter { history(chapter: chapter.round, question: $0.no).first?.correct == false }
     }
+}
+
+struct PracticeSection: Identifiable {
+    let id: String
+    let ordinal: Int?
+    let title: String
+    let questions: [Question]
 }
 
 enum ChapterPracticeBank {
@@ -24,6 +62,23 @@ enum ChapterPracticeBank {
 
     static func chapter(forKey key: String) -> Int? {
         chapterNumbers.first { key == "content/\(resource($0)).json" }
+    }
+
+    static func sections(in chapter: Exam, textbook: Textbook?) -> [PracticeSection] {
+        let sections = textbook?.chapters.first { $0.id == chapter.round }?.sections ?? []
+        let sectionIDs = Set(sections.map(\.id))
+        let unassigned = "_unassigned"
+        // The first usable link is the main topic. Secondary links stay available in the explanation.
+        let grouped = Dictionary(grouping: chapter.questions.sorted { $0.no < $1.no }) { question in
+            question.textbookReferences.first { sectionIDs.contains($0.section) }?.section ?? unassigned
+        }
+        var result = sections.enumerated().map { index, section in
+            PracticeSection(id: section.id, ordinal: index + 1, title: section.title, questions: grouped[section.id] ?? [])
+        }
+        if let questions = grouped[unassigned] {
+            result.append(PracticeSection(id: unassigned, ordinal: nil, title: "その他の問題", questions: questions))
+        }
+        return result
     }
 
     static func session(from chapter: Exam, questions: [Question]) -> Exam {

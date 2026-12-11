@@ -6,6 +6,7 @@ struct QuizView: View {
     let exam: Exam
     var mode: QuizMode = .full
     var timeLimitEnabled = true
+    var individualQuestionNumber: Int? = nil
     var retryPractice: ([Question]) -> Void = { _ in }
 
     @EnvironmentObject var store: ExamStore
@@ -70,7 +71,8 @@ struct QuizView: View {
             VStack(spacing: 9) {
                 HStack {
                     Button { dismiss() } label: {
-                        Label("中断", systemImage: "chevron.left").font(.system(size: 13, weight: .bold))
+                        Label(individualQuestionNumber == nil ? "中断" : "問題一覧", systemImage: "chevron.left")
+                            .font(.system(size: 13, weight: .bold))
                     }.foregroundColor(Theme.muted)
                     Spacer()
                     Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : "第\(exam.round)回 模擬試験")
@@ -101,7 +103,8 @@ struct QuizView: View {
                                 .font(.system(size: 11, weight: .bold))
                                 .padding(.horizontal, 10).padding(.vertical, 4)
                                 .background(Theme.raise).foregroundColor(Theme.accent2).clipShape(Capsule())
-                            Text("第\(index + 1)問 / \(count)").font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
+                            Text(individualQuestionNumber.map { "問題\($0)" } ?? "第\(index + 1)問 / \(count)")
+                                .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
                             Spacer()
                             if mode == .full {
                                 Button { store.toggleBookmark(bmId) } label: {
@@ -238,9 +241,13 @@ struct QuizView: View {
     private var explanationBox: some View {
         let ok = selected == q.answer - 1
         return VStack(alignment: .leading, spacing: 6) {
-            Text(ok ? "正解!" : "不正解")
-                .font(.system(size: 13, weight: .heavy))
-                .foregroundColor(ok ? Theme.good : Theme.warn)
+            if mode == .chapter {
+                PracticeOutcomeBadge(correct: ok)
+            } else {
+                Text(ok ? "正解!" : "不正解")
+                    .font(.system(size: 13, weight: .heavy))
+                    .foregroundColor(ok ? Theme.good : Theme.warn)
+            }
             Text("【解説】\(q.explanation)")
                 .font(.system(size: 12.5)).foregroundColor(Theme.muted).lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
@@ -260,6 +267,9 @@ struct QuizView: View {
     }
 
     private var primaryLabel: String {
+        if individualQuestionNumber != nil {
+            return answered ? "問題一覧に戻る" : "回答を確定"
+        }
         if timeLimitEnabled { return index == count - 1 ? "終了して採点" : (selected == nil ? "未回答で次へ" : "次の問題へ") }
         if !answered { return "解答する" }
         return index == count - 1 ? "結果を見る" : "次の問題へ"
@@ -276,6 +286,8 @@ struct QuizView: View {
         }
         if !answered {
             submitCurrentAnswer()
+        } else if individualQuestionNumber != nil {
+            dismiss()
         } else {
             if index == count - 1 { finish() }
             else { index += 1; restoreAnswer() }

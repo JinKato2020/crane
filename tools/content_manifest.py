@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 # ---- CONFIG -------------------------------------------------------------
 APP_ID = "crane"
 RES_DIR = os.path.join("CraneExam", "Resources")      # Resources の場所
-CONTENT_FILES = ["exams.json", "textbook.json", "home_heroes.json",
+CONTENT_FILES = ["exams.json", "textbook.json", "home_heroes.json", "announcements.json",
                  *(f"chapter_practice_{n}.json" for n in range(1, 5))]
 MANIFEST_OUT = os.path.join(RES_DIR, "_manifest.json")  # 同梱baseline兼配信ファイル
 # ------------------------------------------------------------------------

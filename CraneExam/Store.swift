@@ -33,6 +33,8 @@ final class ExamStore: ObservableObject {
     @Published private(set) var exams: [Exam] = []
     @Published private(set) var practiceChapters: [Exam] = []
     @Published private(set) var practiceProgress = ChapterPracticeProgress()
+    @Published private(set) var announcements: [Announcement] = []
+    @Published private(set) var readAnnouncementIDs: Set<String> = []
     @Published private(set) var textbook: Textbook? = nil
     @Published private(set) var isSyncingContent = false
     @Published private(set) var contentSyncMessage = "起動時に更新を確認します"
@@ -55,12 +57,14 @@ final class ExamStore: ObservableObject {
     private let kFavTerms = "cr_fav_terms"
     private let kDaily = "cr_daily_answers"
     private let kPractice = "cr_chapter_practice_progress"
+    private let kReadAnnouncements = "cr_read_announcement_ids"
 
     init() {
         loadExams()
         loadPracticeChapters()
         loadTextbook()
         loadHomeHeroes()
+        loadAnnouncements()
         load()
         // OTA: 裏で棚(R2)の最新コンテンツを取り込み、更新があれば同じ起動中に反映する。
         // 通信断などで失敗しても内蔵データで動く(壊れない)。反映は次回起動 or ここでの再読込。
@@ -88,6 +92,7 @@ final class ExamStore: ObservableObject {
             loadPracticeChapters()
             loadTextbook()
             loadHomeHeroes()
+            loadAnnouncements()
             contentRevision += 1
         }
         if let message = result.message {
@@ -116,6 +121,21 @@ final class ExamStore: ObservableObject {
                   let data = try? Data(contentsOf: url), let catalog = HomeHeroCatalog.decode(data) {
             homeHeroes = catalog
         } else { homeHeroes = .fallbackCatalog }
+    }
+
+    private func loadAnnouncements() {
+        guard let data = ContentOTA.contentData(key: AnnouncementCatalog.key, bundledResource: AnnouncementCatalog.resource),
+              let catalog = AnnouncementCatalog.decode(data) else { return }
+        announcements = catalog.announcements.sorted {
+            if $0.publishedAt != $1.publishedAt { return $0.publishedAt > $1.publishedAt }
+            return $0.id > $1.id
+        }
+    }
+
+    func markAnnouncementRead(_ id: String) {
+        guard !readAnnouncementIDs.contains(id) else { return }
+        readAnnouncementIDs.insert(id)
+        UserDefaults.standard.set(readAnnouncementIDs.sorted(), forKey: kReadAnnouncements)
     }
 
     /// 教材の全imgブロックを走査し、アセット名→ラベル/凡例/キャプションの表を作る
@@ -158,6 +178,7 @@ final class ExamStore: ObservableObject {
 
     private func load() {
         let d = UserDefaults.standard
+        readAnnouncementIDs = Set(d.stringArray(forKey: kReadAnnouncements) ?? [])
         if let data = d.data(forKey: kPractice),
            let saved = try? JSONDecoder().decode(ChapterPracticeProgress.self, from: data) { practiceProgress = saved }
         if let data = d.data(forKey: "cr_study_activity"),
