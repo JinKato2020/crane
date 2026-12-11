@@ -1,31 +1,41 @@
 import SwiftUI
 
 /// ブックマーク一覧（ホームから独立した画面として開く）。
-/// 問題画面のしおりで保存した問題をまとめて見返し、タップで問題の詳細を開く。
+/// 模試の保存済み問題を見返し、章別の保存済み問題を解き直す。
 struct BookmarkView: View {
     @EnvironmentObject var store: ExamStore
     @Environment(\.dismiss) private var dismiss
     @State private var detail: QDetail?
+    @State private var practiceSession: PracticeSession?
 
     struct QDetail: Identifiable {
         let round: Int; let q: Question
-        var id: String { "\(round)-\(q.no)" }
+        var id: String { QuestionBookmarkID.mock(round: round, question: q.no) }
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                let items = store.bookmarkedQuestions()
-                VStack(alignment: .leading, spacing: 12) {
-                    if items.isEmpty {
+                let practice = ChapterPracticeBank.bookmarkedQuestions(in: store.practiceChapters,
+                                                                       textbook: store.textbook, keys: store.bookmarks)
+                let mock = store.bookmarkedQuestions(excluding: Set(practice.map(\.id)))
+                    .map { QDetail(round: $0.0.round, q: $0.1) }
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    if practice.isEmpty && mock.isEmpty {
                         empty("bookmark", "ブックマークはありません",
                               "問題画面のしおりアイコンを押すと、ここに保存されます。")
-                    } else {
-                        ForEach(Array(items.enumerated()), id: \.offset) { _, pair in
-                            QCard(round: pair.0.round, q: pair.1,
+                    }
+                    if !practice.isEmpty {
+                        SectionHead(title: "章ごとの問題", trailing: "\(practice.count)問")
+                        ForEach(practice) { practiceRow($0) }
+                    }
+                    if !mock.isEmpty {
+                        SectionHead(title: "模試", trailing: "\(mock.count)問")
+                        ForEach(mock) { item in
+                            QCard(round: item.round, q: item.q,
                                   tagColor: Theme.accent2, tagText: "保存済",
                                   showBookmarkToggle: true) {
-                                detail = QDetail(round: pair.0.round, q: pair.1)
+                                detail = item
                             }
                         }
                     }
@@ -44,6 +54,35 @@ struct BookmarkView: View {
             }
             .sheet(item: $detail) { d in
                 QuestionDetailView(round: d.round, q: d.q).environmentObject(store)
+            }
+        }
+        .fullScreenCover(item: $practiceSession) { selection in
+            PracticeSessionView(selection: selection, returnTitle: "ブックマーク")
+        }
+    }
+
+    private func practiceRow(_ item: BookmarkedPracticeQuestion) -> some View {
+        let chapter = "第\(item.chapter.round)章"
+        let section = item.sectionOrdinal.map { " · 第\($0)節" } ?? ""
+        return Card(padding: 12) {
+            HStack(spacing: 4) {
+                Button {
+                    let exam = ChapterPracticeBank.session(from: item.chapter, questions: [item.question])
+                    practiceSession = PracticeSession(exam: exam, individualNumber: item.number)
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("\(chapter)\(section) · 問題\(item.number)")
+                            .font(.subheadline.bold()).foregroundColor(Theme.fg)
+                        Text(item.question.text)
+                            .font(.subheadline).foregroundColor(Theme.muted)
+                            .lineLimit(2)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                QuestionBookmarkButton(id: item.id)
             }
         }
     }

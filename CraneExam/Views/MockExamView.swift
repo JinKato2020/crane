@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 「模試」タブ：模擬試験(全12回)と成績を統合。
+/// 「模試」タブ：受験できる模擬試験と成績を統合。
 /// 各回カードに「試験を始める」「成績を確認する」の2ボタンを置き、受験と復習を1画面で区別する。
 /// 無料は第1回のみ。第2回以降は Pro(買い切り)で解放。
 struct MockExamView: View {
@@ -26,6 +26,7 @@ struct MockExamView: View {
                         }
                         fieldSection
                     }
+                    retiredResults
                     Text("全問オリジナル作問。本試験は40問・\(CraneExamFormat.durationLabel)。時間制限の有無を選んで練習できます。")
                         .font(.system(size: 12)).foregroundColor(Theme.faint)
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -39,6 +40,21 @@ struct MockExamView: View {
             .navigationTitle("模試・成績")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showPaywall) { PaywallView() }
+        }
+    }
+
+    @ViewBuilder
+    private var retiredResults: some View {
+        let exams = store.retiredExamsWithResults
+        if !exams.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionHead(title: "移動前の模試成績")
+                ForEach(exams) { exam in
+                    if let result = store.latestResult(round: exam.round) {
+                        reviewButton(exam: exam, result: result, title: "第\(exam.round)回の成績 · \(result.examScore)点")
+                    }
+                }
+            }
         }
     }
 
@@ -158,12 +174,12 @@ struct MockExamView: View {
 
     // 成績を確認する（未受験は押せない見た目に）
     @ViewBuilder
-    private func reviewButton(exam: Exam, result: ExamResult?) -> some View {
+    private func reviewButton(exam: Exam, result: ExamResult?, title: String = "成績を確認する") -> some View {
         if let r = result {
-            NavigationLink { ResultView(exam: exam, result: r) } label: { secondaryLabel("成績を確認する", icon: "chart.bar.fill", enabled: true) }
+            NavigationLink { ResultView(exam: exam, result: r) } label: { secondaryLabel(title, icon: "chart.bar.fill", enabled: true) }
                 .buttonStyle(.plain)
         } else {
-            secondaryLabel("成績を確認する", icon: "chart.bar.fill", enabled: false)
+            secondaryLabel(title, icon: "chart.bar.fill", enabled: false)
         }
     }
 

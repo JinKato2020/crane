@@ -9,8 +9,6 @@ struct QuestionDetailView: View {
     let q: Question
     @State private var selectedRef: TextRef?
 
-    private var bookmarkID: String { "\(round)-\(q.no)" }
-
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -19,13 +17,7 @@ struct QuestionDetailView: View {
                         Text("第\(round)回 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
                             .font(.system(size: 13, weight: .bold)).foregroundColor(Theme.muted)
                         Spacer()
-                        Button { store.toggleBookmark(bookmarkID) } label: {
-                            Image(systemName: store.isBookmarked(bookmarkID) ? "bookmark.fill" : "bookmark")
-                                .font(.system(size: 17, weight: .semibold))
-                                .foregroundColor(store.isBookmarked(bookmarkID) ? Theme.accent2 : Theme.muted)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(store.isBookmarked(bookmarkID) ? "ブックマーク解除" : "ブックマークに追加")
+                        QuestionBookmarkButton(id: QuestionBookmarkID.mock(round: round, question: q.no))
                     }
 
                     Text(q.text)

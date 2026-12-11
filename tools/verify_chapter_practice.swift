@@ -14,6 +14,30 @@ struct VerifyChapterPractice {
         }
         let book = try JSONDecoder().decode(Textbook.self, from: Data(contentsOf: root.appendingPathComponent("textbook.json")))
         let mock = try JSONDecoder().decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent("exams.json")))
+        let retired = try JSONDecoder().decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent("retired_exams.json")))
+        let allPracticeIDs = chapters.flatMap { chapter in
+            chapter.questions.map { QuestionBookmarkID.practice(chapter: chapter.round, question: $0) }
+        }
+        let activeMockIDs = mock.flatMap { exam in
+            exam.questions.map { QuestionBookmarkID.mock(round: exam.round, question: $0.no) }
+        }
+        let retiredMockIDs = retired.flatMap { exam in
+            exam.questions.map { QuestionBookmarkID.mock(round: exam.round, question: $0.no) }
+        }
+        let practiceIDSet = Set(allPracticeIDs)
+        precondition(practiceIDSet.count == allPracticeIDs.count)
+        precondition(practiceIDSet.isDisjoint(with: activeMockIDs))
+        precondition(practiceIDSet.isSuperset(of: retiredMockIDs))
+        let oldKey = QuestionBookmarkID.mock(round: 11, question: 10)
+        let practiceKey = QuestionBookmarkID.practice(chapter: 1, question: chapters[0].questions[0])
+        let marked = ChapterPracticeBank.bookmarkedQuestions(in: chapters, textbook: book, keys: [oldKey, practiceKey])
+        precondition(Set(marked.map(\.id)) == [oldKey, practiceKey])
+        precondition(marked.first { $0.id == oldKey }?.chapter.round == 1)
+        for item in marked {
+            let sections = ChapterPracticeBank.sections(in: item.chapter, textbook: book)
+            let section = sections.first { $0.ordinal == item.sectionOrdinal }
+            precondition(section?.questions[item.number - 1].no == item.question.no)
+        }
         let legacy = Data(#"{"latest":{"1":{"1":false,"2":true}}}"#.utf8)
         var migrated = try JSONDecoder().decode(ChapterPracticeProgress.self, from: legacy)
         precondition(migrated.history(chapter: 1, question: 1) == [PracticeAttempt(correct: false, answeredAt: nil)])
@@ -29,6 +53,26 @@ struct VerifyChapterPractice {
             PracticeAttempt(correct: false, answeredAt: secondDate),
             PracticeAttempt(correct: true, answeredAt: firstDate)
         ])
+        precondition(restored.answerCounts()[1] == PracticeAnswerCount(correct: 2, total: 4))
+        precondition(restored.answerCounts(through: firstDate)[1] == PracticeAnswerCount(correct: 1, total: 2))
+
+        var radarProgress = ChapterPracticeProgress()
+        let earlyDay = Date(timeIntervalSince1970: 1_790_000_000)
+        let laterDay = earlyDay.addingTimeInterval(172_800)
+        radarProgress.record(chapter: 2, question: 1, correct: false, at: earlyDay)
+        radarProgress.record(chapter: 2, question: 1, correct: true, at: laterDay)
+        radarProgress.record(chapter: 2, question: 1, correct: true, at: laterDay)
+        precondition(radarProgress.history(chapter: 2, question: 1).count == 2)
+        precondition(radarProgress.answerCounts()[2] == PracticeAnswerCount(correct: 2, total: 3))
+        let practiceOnly = LearningAccuracy.series(mocks: [], practiceByChapter: radarProgress.answerCounts())
+        precondition(practiceOnly?.count == 4 && practiceOnly?.compactMap { $0.pct } == [67])
+        let earlier = LearningAccuracy.series(mocks: [], practiceByChapter: radarProgress.answerCounts(through: earlyDay))
+        precondition(earlier?.compactMap { $0.pct } == [0])
+        let mockResult = ExamResult(round: 1, date: laterDay, correct: 3, total: 7,
+                                    perSubject: ["関係法令": [3, 7]], elapsed: 60)
+        let combined = LearningAccuracy.series(mocks: [mockResult], practiceByChapter: radarProgress.answerCounts())
+        precondition(combined?.compactMap { $0.pct } == [50])
+        precondition(LearningAccuracy.series(mocks: [], practiceByChapter: [:]) == nil)
         var stems = Set(mock.flatMap { $0.questions.map(\.text) })
         var progress = ChapterPracticeProgress()
         for chapter in chapters {
@@ -48,8 +92,9 @@ struct VerifyChapterPractice {
             for q in chapter.questions {
                 precondition(stems.insert(q.text).inserted && Set(q.choices).count == 5)
                 precondition(!q.explanation.isEmpty && !q.textbookReferences.isEmpty)
+                precondition(sections.contains { $0.id == q.textbookReferences.first?.section })
                 for ref in q.textbookReferences {
-                    precondition(sections.contains { section in
+                    precondition(book.chapters.flatMap(\.sections).contains { section in
                         section.id == ref.section && section.blocks.contains { $0.id == ref.blockID }
                     })
                 }
@@ -59,6 +104,9 @@ struct VerifyChapterPractice {
                 for (q, original) in zip(session.questions, chapter.questions) {
                     precondition(q.no == original.no && Set(q.choices) == Set(original.choices))
                     precondition(q.choices[q.answer - 1] == original.choices[original.answer - 1])
+                    if original.sourceMock != nil {
+                        precondition(q.choices == original.choices && q.answer == original.answer)
+                    }
                     if let rows = q.choiceRows {
                         for (cell, text) in zip(rows, q.choices) {
                             precondition(cell == original.choiceRows![original.choices.firstIndex(of: text)!])

@@ -7,6 +7,7 @@ struct MockExamVerification {
         let root = URL(fileURLWithPath: CommandLine.arguments[1])
         let exams = try JSONDecoder().decode([Exam].self,
             from: Data(contentsOf: root.appendingPathComponent("exams.json")))
+        precondition(exams.map(\.round) == Array(1...CraneExamFormat.mockRoundCount))
         let start = Date(timeIntervalSince1970: 1_000_000)
         let limited = MockExamClock(limited: true, startedAt: start)
         let unlimited = MockExamClock(limited: false, startedAt: start)

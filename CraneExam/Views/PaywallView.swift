@@ -6,7 +6,7 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
 
     private let benefits = [
-        "模擬試験 全12回(480問)がすべて解放",
+        "模擬試験 全\(CraneExamFormat.mockRoundCount)回(\(CraneExamFormat.mockRoundCount * 40)問)がすべて解放",
         "教材 全4章のすべての節を制限なく閲覧",
         "用語集 全4章のすべての用語を閲覧",
         "相関図 第1〜4章をすべて閲覧",

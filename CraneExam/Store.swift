@@ -31,6 +31,13 @@ final class ExamStore: ObservableObject {
         feedbackOpportunityAt = date
     }
     @Published private(set) var exams: [Exam] = []
+    // 過去の受験成績・誤答・ブックマークの参照に使う。
+    private let retiredExams: [Exam] = {
+        guard let url = Bundle.main.url(forResource: "retired_exams", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let exams = try? JSONDecoder().decode([Exam].self, from: data) else { return [] }
+        return exams
+    }()
     @Published private(set) var practiceChapters: [Exam] = []
     @Published private(set) var practiceProgress = ChapterPracticeProgress()
     @Published private(set) var announcements: [Announcement] = []
@@ -157,7 +164,8 @@ final class ExamStore: ObservableObject {
               let decoded = try? JSONDecoder().decode([Exam].self, from: data) else {
             exams = []; return
         }
-        exams = decoded.sorted { $0.round < $1.round }
+        exams = decoded.filter { (1...CraneExamFormat.mockRoundCount).contains($0.round) }
+            .sorted { $0.round < $1.round }
     }
 
     private func loadPracticeChapters() {
@@ -203,7 +211,14 @@ final class ExamStore: ObservableObject {
         d.set(dailyAnswers, forKey: kDaily)
     }
 
-    func exam(_ round: Int) -> Exam? { exams.first { $0.round == round } }
+    func exam(_ round: Int) -> Exam? {
+        exams.first { $0.round == round } ?? retiredExams.first { $0.round == round }
+    }
+
+    var retiredExamsWithResults: [Exam] {
+        let completed = Set(results.map(\.round))
+        return retiredExams.filter { completed.contains($0.round) }
+    }
 
     func latestResult(round: Int) -> ExamResult? {
         results.filter { $0.round == round }.max { $0.date < $1.date }
@@ -290,8 +305,10 @@ final class ExamStore: ObservableObject {
     var totalAnswered: Int { results.reduce(0) { $0 + $1.total } }
     var totalCorrect: Int { results.reduce(0) { $0 + $1.correct } }
     var accuracy: Int { totalAnswered == 0 ? 0 : Int((Double(totalCorrect) / Double(totalAnswered) * 100).rounded()) }
-    var examsTaken: Int { Set(results.map { $0.round }).count }
-    /// 収録されている模試の総数（1回分＝40問、現在12回）。分母に使う。
+    var examsTaken: Int {
+        Set(results.map(\.round)).intersection(exams.map(\.round)).count
+    }
+    /// 現在受験できる模試の総数。
     var examTotal: Int { exams.count }
     var progress: Int { examTotal == 0 ? 0 : Int((Double(examsTaken) / Double(examTotal) * 100).rounded()) }
 
@@ -316,10 +333,21 @@ final class ExamStore: ObservableObject {
         }
     }
 
-    func bookmarkedQuestions() -> [(Exam, Question)] {
+    /// ホームの分野別正答率。模試の採点と章別練習の確定回答を合算する。
+    func learningAccuracy(through date: Date? = nil) -> [(name: String, pct: Int?)]? {
+        let cutoff = date.flatMap {
+            Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: $0))
+        }
+        let completedMocks = results.filter { result in cutoff.map { result.date < $0 } ?? true }
+        let practiceCounts = practiceProgress.answerCounts(through: date)
+        return LearningAccuracy.series(mocks: completedMocks, practiceByChapter: practiceCounts)
+    }
+
+    func bookmarkedQuestions(excluding practiceKeys: Set<String> = []) -> [(Exam, Question)] {
         var out: [(Exam, Question)] = []
-        for e in exams {
-            for q in e.questions where bookmarks.contains("\(e.round)-\(q.no)") {
+        let mockKeys = bookmarks.subtracting(practiceKeys)
+        for e in exams + retiredExams {
+            for q in e.questions where mockKeys.contains(QuestionBookmarkID.mock(round: e.round, question: q.no)) {
                 out.append((e, q))
             }
         }

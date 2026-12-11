@@ -7,7 +7,9 @@ struct ReferenceVerification {
         let root = URL(fileURLWithPath: CommandLine.arguments[1])
         let decoder = JSONDecoder()
         let textbook = try decoder.decode(Textbook.self, from: Data(contentsOf: root.appendingPathComponent("textbook.json")))
-        let exams = try decoder.decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent("exams.json")))
+        let exams = try ["exams.json", "retired_exams.json"].flatMap { name in
+            try decoder.decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent(name)))
+        }
         let sections = Dictionary(uniqueKeysWithValues: textbook.chapters.flatMap(\.sections).map { ($0.id, $0) })
         var count = 0
         for exam in exams {

@@ -16,7 +16,7 @@
 
 ## 問題データ
 - [章別問題の追加・OTA配信手順](docs/chapter-practice-ota.md)
-- `CraneExam/Resources/exams.json`（320問）は**すべてオリジナルの作問**です。
+- 模試は全8回320問、章ごとの問題は各章240問（全960問）です。模試の問題は**すべてオリジナルの作問**です。
 - 市販教科書の全文テキスト等の著作物はこのリポジトリに**含めていません**。
 
 ---
@@ -71,5 +71,6 @@ crane-app/
    ├─ Theme.swift / Router.swift / Models.swift / Store.swift / Components.swift
    ├─ Views/                    # Home / Study / Quiz / Result / Score / Note / Settings
    ├─ Resources/exams.json      # 模試8回=320問（オリジナル）
+   ├─ Resources/retired_exams.json  # 移動前の成績・誤答・ブックマーク参照用
    └─ Assets.xcassets/          # AppIcon / AccentColor / Hero
 ```

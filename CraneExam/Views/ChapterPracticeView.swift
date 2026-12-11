@@ -1,6 +1,6 @@
 import SwiftUI
 
-private struct PracticeSession: Identifiable {
+struct PracticeSession: Identifiable {
     let id = UUID()
     let exam: Exam
     var individualNumber: Int? = nil
@@ -196,13 +196,16 @@ private struct PracticeQuestionsView: View {
                     LazyVStack(spacing: 0) {
                         ForEach(Array(section.questions.enumerated()), id: \.element.no) { index, question in
                             if index > 0 { Divider() }
-                            Button {
-                                let exam = ChapterPracticeBank.session(from: chapter, questions: [question])
-                                session = PracticeSession(exam: exam, individualNumber: index + 1)
-                            } label: {
-                                questionRow(question, number: index + 1)
+                            ZStack(alignment: .bottomTrailing) {
+                                Button {
+                                    let exam = ChapterPracticeBank.session(from: chapter, questions: [question])
+                                    session = PracticeSession(exam: exam, individualNumber: index + 1)
+                                } label: {
+                                    questionRow(question, number: index + 1)
+                                }
+                                .buttonStyle(.plain)
+                                QuestionBookmarkButton(id: QuestionBookmarkID.practice(chapter: chapterID, question: question))
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                     .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
@@ -222,30 +225,27 @@ private struct PracticeQuestionsView: View {
     private func questionRow(_ question: Question, number: Int) -> some View {
         let history = store.practiceProgress.history(chapter: chapterID, question: question.no)
         let label = Text("問題\(number)").font(.subheadline.bold()).foregroundColor(Theme.fg)
-        return HStack(spacing: 4) {
-            VStack(alignment: .leading, spacing: 4) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 5) {
-                        label
-                        historyLabels(history)
-                    }
-                    .fixedSize(horizontal: true, vertical: false)
-                    VStack(alignment: .leading, spacing: 4) {
-                        label
-                        historyLabels(history)
-                    }
+        return VStack(alignment: .leading, spacing: 0) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 5) {
+                    label
+                    historyLabels(history)
                 }
-                Text(question.text.split(whereSeparator: \.isWhitespace).joined(separator: " "))
-                    .font(.subheadline).foregroundColor(Theme.muted)
-                    .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: 4) {
+                    label
+                    historyLabels(history)
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "chevron.right")
-                .font(.caption2.weight(.semibold)).foregroundColor(Theme.muted)
-                .accessibilityHidden(true)
+            Text(question.text.split(whereSeparator: \.isWhitespace).joined(separator: " "))
+                .font(.subheadline).foregroundColor(Theme.muted)
+                .lineLimit(1)
+                .frame(minHeight: 44, alignment: .leading)
+                .padding(.trailing, 44)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 9)
-        .padding(.vertical, 11)
+        .padding(.top, 11)
         .contentShape(Rectangle())
     }
 
@@ -284,16 +284,19 @@ struct PracticeOutcomeBadge: View {
     }
 }
 
-private struct PracticeSessionView: View {
+struct PracticeSessionView: View {
     @State private var run: PracticeSession
+    let returnTitle: String
 
-    init(selection: PracticeSession) {
+    init(selection: PracticeSession, returnTitle: String = "問題一覧") {
         _run = State(initialValue: selection)
+        self.returnTitle = returnTitle
     }
 
     var body: some View {
         NavigationStack {
-            QuizView(exam: run.exam, mode: .chapter, timeLimitEnabled: false, individualQuestionNumber: run.individualNumber) { mistakes in
+            QuizView(exam: run.exam, mode: .chapter, timeLimitEnabled: false,
+                     individualQuestionNumber: run.individualNumber, individualReturnTitle: returnTitle) { mistakes in
                 let retry = ChapterPracticeBank.session(from: run.exam, questions: mistakes)
                 run = PracticeSession(exam: retry)
             }

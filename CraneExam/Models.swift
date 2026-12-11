@@ -2,6 +2,7 @@ import Foundation
 
 /// 科目免除のない学科試験。案内と模試で同じ時間を表示する。
 enum CraneExamFormat {
+    static let mockRoundCount = 8
     static let durationMinutes = 150
     static let durationLabel = "2時間30分"
     static let durationSeconds = durationMinutes * 60
@@ -63,6 +64,7 @@ struct Exam: Codable, Identifiable {
 /// 1問
 struct Question: Codable, Identifiable {
     let no: Int
+    let sourceMock: MockQuestionOrigin?
     /// 表示番号と保存用IDを分離し、科目順の変更で既存のしおり・誤答履歴をずらさない。
     let displayNo: Int?
     let subject: String
@@ -87,6 +89,25 @@ struct Question: Codable, Identifiable {
     }
     var id: Int { no }
     var numberForDisplay: Int { displayNo ?? no }
+}
+
+struct MockQuestionOrigin: Codable {
+    let round: Int
+    let question: Int
+}
+
+enum QuestionBookmarkID {
+    static func mock(round: Int, question: Int) -> String {
+        "\(round)-\(question)"
+    }
+
+    static func practice(chapter: Int, question: Question) -> String {
+        // Use the existing bookmark for a question moved from a mock exam.
+        if let origin = question.sourceMock {
+            return mock(round: origin.round, question: origin.question)
+        }
+        return "practice-\(chapter)-\(question.no)"
+    }
 }
 
 /// 問題の解説から教材へ直リンクするための参照。

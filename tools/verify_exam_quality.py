@@ -5,10 +5,30 @@ from fractions import Fraction
 import json,re,math,hashlib,unicodedata
 
 ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'CraneExam/Resources'
-exams=json.loads((RES/'exams.json').read_text(encoding='utf-8'))
+active_exams=json.loads((RES/'exams.json').read_text(encoding='utf-8'))
+retired_exams=json.loads((RES/'retired_exams.json').read_text(encoding='utf-8'))
+assert [e['round'] for e in active_exams]==list(range(1,9))
+assert [e['round'] for e in retired_exams]==list(range(9,13))
+exams=active_exams+retired_exams
 ledger=json.loads((ROOT/'tools/exam_quality/changes.json').read_text(encoding='utf-8'))
 qs={f"{e['round']}-{q['no']}":q for e in exams for q in e['questions']}
 order=['クレーンに関する知識','関係法令','原動機・電気','力学']
+origins=set()
+for chapter,subject in enumerate(order,1):
+ bank=json.loads((RES/f'chapter_practice_{chapter}.json').read_text(encoding='utf-8'))
+ moved=[q for q in bank['questions'] if q.get('sourceMock')]
+ assert len(moved)==40 and all(q['subject']==subject for q in moved)
+ for q in moved:
+  origin=q['sourceMock']; key=f"{origin['round']}-{origin['question']}"
+  assert key not in origins and origin['round'] in range(9,13)
+  origins.add(key)
+  old=qs[key]
+  # 保管した模試は元の採点・並びを保持する。移動先だけに章別IDと参照の優先順を適用する。
+  for field in ('subject','choices','choiceHeaders','choiceRows','answer','explanation','figure','figImg','figImgExp'):
+   assert q.get(field)==old.get(field),(key,field)
+  assert sorted(q['refs'],key=lambda r:(r['section'],r['blockID']))==sorted(old['refs'],key=lambda r:(r['section'],r['blockID']))
+  assert q['refs'][0]['section'].startswith(f'{chapter}-')
+assert len(origins)==160
 for exam in exams:
  assert [q['displayNo'] for q in exam['questions']]==list(range(1,41))
  assert {q['no'] for q in exam['questions']}==set(range(1,41))

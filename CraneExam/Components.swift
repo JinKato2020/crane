@@ -98,17 +98,32 @@ struct SectionHead: View {
     }
 }
 
+struct QuestionBookmarkButton: View {
+    @EnvironmentObject private var store: ExamStore
+    let id: String
+
+    var body: some View {
+        let saved = store.isBookmarked(id)
+        Button { store.toggleBookmark(id) } label: {
+            Image(systemName: saved ? "bookmark.fill" : "bookmark")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundColor(saved ? Theme.accent2 : Theme.muted)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(saved ? "ブックマーク解除" : "ブックマークに追加")
+    }
+}
+
 /// 間違えた問題・ブックマークの一覧カード（タップで問題の詳細を開く）。
 struct QCard: View {
-    @EnvironmentObject var store: ExamStore
     let round: Int
     let q: Question
     var tagColor: Color
     var tagText: String
     var showBookmarkToggle: Bool = false
     let onTap: () -> Void
-
-    private var bmID: String { "\(round)-\(q.no)" }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
@@ -118,13 +133,7 @@ struct QCard: View {
                 Spacer()
                 Pill(text: tagText, fg: tagColor, bg: tagColor.opacity(0.18))
                 if showBookmarkToggle {
-                    Button { store.toggleBookmark(bmID) } label: {
-                        Image(systemName: store.isBookmarked(bmID) ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(store.isBookmarked(bmID) ? Theme.accent2 : Theme.muted)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(store.isBookmarked(bmID) ? "ブックマーク解除" : "ブックマークに追加")
+                    QuestionBookmarkButton(id: QuestionBookmarkID.mock(round: round, question: q.no))
                 }
             }
             Text(q.text).font(.system(size: 13)).foregroundColor(Theme.muted)

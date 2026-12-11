@@ -65,6 +65,10 @@ jobs:
           rclone copyto "$RES/textbook.json"  "$DEST/content/textbook.json"  "${FLAGS[@]}"
           rclone copyto "$RES/home_heroes.json" "$DEST/content/home_heroes.json" "${FLAGS[@]}"
           rclone copyto "$RES/announcements.json" "$DEST/content/announcements.json" "${FLAGS[@]}"
+          for chapter in 1 2 3 4; do
+            bank="chapter_practice_${chapter}.json"
+            rclone copyto "$RES/$bank" "$DEST/content/$bank" "${FLAGS[@]}"
+          done
           # 図(images/)も content/images/ へ。jpg/png/svg のみ。manifest より前に上げる。
           rclone copy   "$RES/images"         "$DEST/content/images" \
             --include "*.jpg" --include "*.png" --include "*.svg" "${FLAGS[@]}"

@@ -7,6 +7,7 @@ struct QuizView: View {
     var mode: QuizMode = .full
     var timeLimitEnabled = true
     var individualQuestionNumber: Int? = nil
+    var individualReturnTitle = "問題一覧"
     var retryPractice: ([Question]) -> Void = { _ in }
 
     @EnvironmentObject var store: ExamStore
@@ -28,7 +29,10 @@ struct QuizView: View {
 
     private var q: Question { exam.questions[index] }
     private var count: Int { exam.questions.count }
-    private var bmId: String { "\(exam.round)-\(q.no)" }
+    private var bookmarkID: String {
+        mode == .chapter ? QuestionBookmarkID.practice(chapter: exam.round, question: q)
+            : QuestionBookmarkID.mock(round: exam.round, question: q.no)
+    }
 
     var body: some View {
         Group {
@@ -71,7 +75,7 @@ struct QuizView: View {
             VStack(spacing: 9) {
                 HStack {
                     Button { dismiss() } label: {
-                        Label(individualQuestionNumber == nil ? "中断" : "問題一覧", systemImage: "chevron.left")
+                        Label(individualQuestionNumber == nil ? "中断" : individualReturnTitle, systemImage: "chevron.left")
                             .font(.system(size: 13, weight: .bold))
                     }.foregroundColor(Theme.muted)
                     Spacer()
@@ -106,12 +110,7 @@ struct QuizView: View {
                             Text(individualQuestionNumber.map { "問題\($0)" } ?? "第\(index + 1)問 / \(count)")
                                 .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
                             Spacer()
-                            if mode == .full {
-                                Button { store.toggleBookmark(bmId) } label: {
-                                    Image(systemName: store.isBookmarked(bmId) ? "bookmark.fill" : "bookmark")
-                                        .foregroundColor(store.isBookmarked(bmId) ? Theme.accent : Theme.muted)
-                                }
-                            }
+                            QuestionBookmarkButton(id: bookmarkID)
                         }
 
                         Text(q.text)
@@ -268,7 +267,7 @@ struct QuizView: View {
 
     private var primaryLabel: String {
         if individualQuestionNumber != nil {
-            return answered ? "問題一覧に戻る" : "回答を確定"
+            return answered ? "\(individualReturnTitle)に戻る" : "回答を確定"
         }
         if timeLimitEnabled { return index == count - 1 ? "終了して採点" : (selected == nil ? "未回答で次へ" : "次の問題へ") }
         if !answered { return "解答する" }
