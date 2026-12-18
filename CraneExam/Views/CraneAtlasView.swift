@@ -2,33 +2,19 @@ import SwiftUI
 import UIKit
 
 struct CraneAtlasView: View {
-    @EnvironmentObject private var store: ExamStore
     @Environment(\.dismiss) private var dismiss
     @State private var catalog: CraneAtlasCatalog?
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 12) {
+                LazyVStack(spacing: 18) {
                     if let catalog {
                         ForEach(catalog.entries) { entry in
                             NavigationLink {
                                 CraneAtlasEntryView(entry: entry)
                             } label: {
-                                Card(padding: 14) {
-                                    HStack(alignment: .top, spacing: 12) {
-                                        Image(systemName: "viewfinder")
-                                            .foregroundStyle(Theme.studyKey)
-                                            .accessibilityHidden(true)
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text(entry.title).font(.headline).foregroundStyle(Theme.fg)
-                                            Text(entry.subtitle).font(.subheadline).foregroundStyle(Theme.muted)
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        Image(systemName: "chevron.right").font(.caption.bold())
-                                            .foregroundStyle(Theme.muted).accessibilityHidden(true)
-                                    }
-                                }
+                                cover(entry)
                             }
                             .buttonStyle(.plain)
                         }
@@ -46,50 +32,58 @@ struct CraneAtlasView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("閉じる") { dismiss() } }
             }
         }
-        .onAppear { catalog = CraneAtlasCatalog.load(textbook: store.textbook) }
+        .task { catalog = CraneAtlasCatalog.load() }
+    }
+
+    private func cover(_ entry: CraneAtlasEntry) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            GeometryReader { geometry in
+                CraneAtlasPhoto(asset: entry.exterior.asset) { photo in
+                    Image(uiImage: photo).resizable().scaledToFit()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
+                }
+            }
+            .aspectRatio(1.65, contentMode: .fit)
+            .accessibilityHidden(true)
+
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(entry.title).font(.headline).foregroundStyle(.white)
+                    Text(entry.subtitle).font(.subheadline).foregroundStyle(Color(white: 0.82))
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.bold())
+                    .foregroundStyle(Color(white: 0.82))
+                    .accessibilityHidden(true)
+            }
+            .padding(16)
+            .background(Color(hex: 0x18202B))
+        }
+        .background(Color(hex: 0x18202B))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
     }
 }
 
 private struct CraneAtlasEntryView: View {
     let entry: CraneAtlasEntry
-    @State private var selectedPartID: String?
-    @State private var reference: TextRef?
-    @State private var showFullFigure = false
-    @State private var figure: UIImage?
+    @State private var zoom: ZoomItem?
+
+    private struct ZoomItem: Identifiable {
+        let figure: CraneAtlasFigure
+        let image: UIImage
+        var id: String { figure.id }
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                Text(entry.subtitle).font(.subheadline).foregroundStyle(Theme.muted)
-                if let figure {
-                    Text("図の番号をタップして解説を読む")
-                        .font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
-                    interactiveFigure(figure)
-                    Button { showFullFigure = true } label: {
-                        Label("図を拡大", systemImage: "arrow.up.left.and.arrow.down.right")
-                            .frame(minHeight: 44)
-                    }
-                    .fullScreenCover(isPresented: $showFullFigure) {
-                        ZoomableFigureView(image: figure, caption: entry.title) { showFullFigure = false }
-                    }
-                } else {
-                    Text("図を読み込めませんでした。").foregroundStyle(Theme.muted)
-                }
-                if let part = entry.parts.first(where: { $0.id == selectedPartID }) ?? entry.parts.first {
-                    Card(padding: 16) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(part.title).font(.headline).foregroundStyle(Theme.fg)
-                                .accessibilityAddTraits(.isHeader)
-                            Text(part.description).font(.body).foregroundStyle(Theme.fg)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Button { reference = part.reference } label: {
-                                Label("教材で確認", systemImage: "book")
-                                    .frame(minHeight: 44)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityElement(children: .contain)
-                    }
+            LazyVStack(alignment: .leading, spacing: 26) {
+                figureSection(entry.exterior)
+                ForEach(entry.details) { figure in
+                    figureSection(figure)
                 }
             }
             .padding(16)
@@ -97,52 +91,62 @@ private struct CraneAtlasEntryView: View {
         .background(Theme.bg.ignoresSafeArea())
         .navigationTitle(entry.title)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $reference) { TextbookRefSheet(ref: $0, closeLabel: "図鑑に戻る") }
-        .onAppear {
-            figure = loadFigureUIImage(entry.asset)
-                ?? Bundle.main.path(forResource: entry.asset, ofType: "png").flatMap { UIImage(contentsOfFile: $0) }
-            if selectedPartID == nil { selectedPartID = entry.parts.first?.id }
+        .fullScreenCover(item: $zoom) { item in
+            ZoomableFigureView(image: item.image, caption: item.figure.title) { zoom = nil }
         }
     }
 
-    private func interactiveFigure(_ figure: UIImage) -> some View {
-        Image(uiImage: figure).resizable().scaledToFit()
-            .accessibilityHidden(true)
-            .overlay {
-                GeometryReader { geometry in
-                    ZStack {
-                        ForEach(Array(entry.parts.enumerated()), id: \.element.id) { index, part in
-                            let selected = part.id == selectedPartID
-                            let target = CGPoint(x: part.x * geometry.size.width, y: part.y * geometry.size.height)
-                            let marker = CGPoint(x: target.x, y: target.y - 24)
-                            let leader = Path { path in
-                                path.move(to: marker)
-                                path.addLine(to: target)
-                            }
-                            leader.stroke(.white, lineWidth: 4)
-                                .overlay(leader.stroke(Color(hex: 0x162B47), lineWidth: 2))
-                                .allowsHitTesting(false)
-                                .accessibilityHidden(true)
-                            Button { selectedPartID = part.id } label: {
-                                Text("\(index + 1)")
-                                    .font(.subheadline.monospacedDigit().bold())
-                                    .foregroundStyle(selected ? Color.black : Color.white)
-                                    .frame(width: 28, height: 28)
-                                    .background(selected ? Color(hex: 0xFFD263) : Color(hex: 0x162B47), in: Circle())
-                                    .overlay(Circle().strokeBorder(Color.white, lineWidth: 1.5))
-                                    .frame(width: 44, height: 44)
-                                    .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(part.title)
-                            .accessibilityHint("役割と見分け方を表示します")
-                            .accessibilityAddTraits(selected ? .isSelected : [])
-                            .position(marker)
+    private func figureSection(_ figure: CraneAtlasFigure) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(figure.title)
+                .font(.headline)
+                .foregroundStyle(Theme.fg)
+                .accessibilityAddTraits(.isHeader)
+
+            CraneAtlasPhoto(asset: figure.asset) { photo in
+                Button { zoom = ZoomItem(figure: figure, image: photo) } label: {
+                    Image(uiImage: photo).resizable()
+                        .scaledToFit()
+                        .overlay(alignment: .bottomTrailing) {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(.black.opacity(0.65), in: Circle())
+                                .padding(10)
                         }
-                    }
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(figure.title)を拡大")
             }
             .clipShape(RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line).allowsHitTesting(false))
+
+            Text(figure.caption)
+                .font(.body)
+                .foregroundStyle(Theme.fg)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct CraneAtlasPhoto<Content: View>: View {
+    let asset: String
+    @ViewBuilder let content: (UIImage) -> Content
+    @State private var photo: UIImage?
+
+    var body: some View {
+        Group {
+            if let photo {
+                content(photo)
+            } else {
+                Color(hex: 0x18202B)
+                    .aspectRatio(1.65, contentMode: .fit)
+                    .accessibilityLabel("画像を読み込めませんでした")
+            }
+        }
+        .task(id: asset) {
+            photo = ContentOTA.imagePath(name: asset).flatMap { UIImage(contentsOfFile: $0) }
+        }
     }
 }

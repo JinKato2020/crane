@@ -179,7 +179,7 @@ enum ContentOTA {
         for (index, item) in pending.enumerated() {
             let (key, entry) = item
             let practiceChapter = ChapterPracticeBank.chapter(forKey: key)
-            if (practiceChapter != nil || ["content/textbook.json", "content/home_heroes.json"].contains(key)), failed > 0 {
+            if (practiceChapter != nil || ["content/textbook.json", "content/home_heroes.json", CraneAtlasCatalog.key].contains(key)), failed > 0 {
                 failed += 1
                 if let onProgress { await onProgress(index + 1, pending.count) }
                 continue

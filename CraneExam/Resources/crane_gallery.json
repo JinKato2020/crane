@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "entries": [
+    {
+      "id": "crawler",
+      "title": "ラチスブーム・クローラクレーン",
+      "subtitle": "長大な鋼管トラスと、地面をつかむ履帯",
+      "exterior": {
+        "id": "exterior",
+        "title": "外観｜ラチスブームと後部ウエイト",
+        "asset": "atlas_mechanics_crawler_exterior_20261218",
+        "caption": "鋼管を三角形に組んだブームが機体の前方へ伸びる。ブームを支えるペンダントロープをたどると、後方の支持部と積み重ねたカウンターウエイトが見える。"
+      },
+      "details": [
+        {
+          "id": "tracks",
+          "title": "詳細｜履帯と旋回ベアリング",
+          "asset": "atlas_mechanics_crawler_detail_20261218",
+          "caption": "一枚ずつつながった履板、その内側に並ぶローラー、履帯の上にのぞく分厚い旋回ベアリング。走行体と旋回体が重なる機体下部を、地面すれすれから見る。"
+        }
+      ]
+    },
+    {
+      "id": "flat-top-tower",
+      "title": "フラットトップ・タワークレーン",
+      "subtitle": "長い水平ジブと、機構が集まる塔頂",
+      "exterior": {
+        "id": "exterior",
+        "title": "外観｜塔に載る水平ジブ",
+        "asset": "atlas_mechanics_tower_exterior_20261218",
+        "caption": "マストから長く伸びる側が作業ジブ。反対側の短いカウンタージブはウエイトを支える。フックをつるトロリは、水平ジブの下を移動する。"
+      },
+      "details": [
+        {
+          "id": "slewing",
+          "title": "詳細｜塔頂の旋回台と運転室",
+          "asset": "atlas_mechanics_tower_detail_20261218",
+          "caption": "マストの上に歯付きの旋回リングがのぞく。その上に運転室、機器、点検用の歩廊が密集し、左右にジブが伸びる。長い機体を一か所で支える接合部の見応え。"
+        }
+      ]
+    },
+    {
+      "id": "ship-to-shore",
+      "title": "岸壁コンテナクレーン",
+      "subtitle": "船上へ張り出すブームとコンテナ専用のつり具",
+      "exterior": {
+        "id": "exterior",
+        "title": "外観｜船上へ張り出す岸壁の門形機",
+        "asset": "atlas_mechanics_port_exterior_20261218",
+        "caption": "背の高い門形の脚から、船の上まで長いブームが伸びる。海側に張り出したトロリと黄色いスプレッダを追うと、港に立つ機体の大きさが分かる。"
+      },
+      "details": [
+        {
+          "id": "spreader",
+          "title": "詳細｜横行トロリとスプレッダ",
+          "asset": "atlas_mechanics_port_detail_20261218",
+          "caption": "青いトロリから伸びるワイヤロープが、黄色いスプレッダを支える。四隅のツイストロックがコンテナの隅金具とかみ合い、箱全体をつり上げる。"
+        }
+      ]
+    }
+  ]
+}

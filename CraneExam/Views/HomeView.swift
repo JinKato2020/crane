@@ -374,7 +374,7 @@ struct HomeView: View {
             homeCard("pencil", "練習問題", "苦手分野の集中トレーニング", badge: "新機能") {
                 router.tab = Router.practiceTab
             }
-            homeCard("viewfinder", "クレーン図鑑", "外観と部品の役割を図で見る") { showAtlas = true }
+            homeCard("viewfinder", "クレーン図鑑", "外観とメカの細部を拡大", badge: "新機能") { showAtlas = true }
             homeCard("heart.fill", "お気に入りの用語", "ハートを付けた用語を見直す") { showFavTerms = true }
             homeCard("bookmark.fill", "ブックマーク", "あとで見返す問題") { showBookmarks = true }
         }

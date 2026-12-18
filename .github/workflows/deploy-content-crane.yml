@@ -65,6 +65,8 @@ jobs:
           rclone copyto "$RES/textbook.json"  "$DEST/content/textbook.json"  "${FLAGS[@]}"
           rclone copyto "$RES/home_heroes.json" "$DEST/content/home_heroes.json" "${FLAGS[@]}"
           rclone copyto "$RES/announcements.json" "$DEST/content/announcements.json" "${FLAGS[@]}"
+          rclone copyto "$RES/crane_atlas.json" "$DEST/content/crane_atlas.json" "${FLAGS[@]}"
+          rclone copyto "$RES/crane_gallery.json" "$DEST/content/crane_gallery.json" "${FLAGS[@]}"
           for chapter in 1 2 3 4; do
             bank="chapter_practice_${chapter}.json"
             rclone copyto "$RES/$bank" "$DEST/content/$bank" "${FLAGS[@]}"
