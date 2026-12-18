@@ -1,7 +1,84 @@
 import SwiftUI
 import UIKit
 
-/// 「学科」タブ内の教材(章一覧)
+struct StudyListRow<Detail: View>: View {
+    let number: Int?
+    let title: String
+    let tint: Color
+    var isChapter = false
+    var accessory: String? = "chevron.right"
+    @ViewBuilder var detail: () -> Detail
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(spacing: 1) {
+                if let number {
+                    Text("\(number)").font(.title3.weight(.bold).monospacedDigit())
+                    Text(isChapter ? "章" : "節").font(.caption2.weight(.semibold))
+                } else {
+                    Image(systemName: "list.bullet").font(.callout)
+                }
+            }
+            .foregroundStyle(tint)
+            .frame(minWidth: 42, minHeight: 44)
+            .padding(.horizontal, 3)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+            .accessibilityLabel(number.map { "第\($0)\(isChapter ? "章" : "節")" } ?? "")
+            .accessibilityHidden(number == nil)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(isChapter ? .headline : .subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.fg)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                detail()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if let accessory {
+                Image(systemName: accessory)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(accessory == "lock.fill" ? Theme.accent2 : Theme.muted)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line).allowsHitTesting(false))
+        .contentShape(Rectangle())
+    }
+}
+
+struct StudyListPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+
+struct StudyChapterHeading: View {
+    let number: Int
+    let title: String
+    let tint: Color
+    var summary: String? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text("第\(number)章").font(.caption.weight(.bold)).foregroundStyle(tint)
+            Text(title).font(.title2.bold()).foregroundStyle(Theme.fg)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if let summary {
+                Text(summary).font(.subheadline).foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// 教材の章一覧
 struct TextbookListView: View {
     @EnvironmentObject var store: ExamStore
 
@@ -14,7 +91,7 @@ struct TextbookListView: View {
                     } label: {
                         chapterRow(ch)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyListPressStyle())
                 }
             } else {
                 Text("教材データを読み込めませんでした。")
@@ -24,30 +101,11 @@ struct TextbookListView: View {
     }
 
     private func chapterRow(_ ch: TBChapter) -> some View {
-        HStack(spacing: 16) {
-            VStack(spacing: 1) {
-                Text("\(ch.id)").font(.system(size: 23, weight: .bold, design: .rounded)).foregroundColor(Theme.accent2)
-                Text("章").font(.system(size: 9)).foregroundColor(Theme.muted)
-            }
-            .frame(width: 54, height: 54)
-            .background(Theme.raise).clipShape(RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.line, lineWidth: 1))
-
-            VStack(alignment: .leading, spacing: 5) {
-                Text(ch.title).font(.system(size: 15.5, weight: .bold)).foregroundColor(Theme.fg)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(ch.summary).font(.system(size: 12)).foregroundColor(Theme.muted)
-                    .lineLimit(2).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-                Text("全\(ch.sections.count)節").font(.system(size: 11)).foregroundColor(Theme.faint)
-                    .padding(.top, 1)
-            }
-            Spacer(minLength: 6)
-            Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(Theme.faint)
+        StudyListRow(number: ch.id, title: ch.title, tint: Theme.subjectColor(ch.subject), isChapter: true) {
+            Text(ch.summary).font(.caption).foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("全\(ch.sections.count)節").font(.caption.weight(.medium)).foregroundStyle(Theme.muted)
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 1))
     }
 }
 
@@ -68,15 +126,8 @@ struct ChapterSectionsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                // 章タイトル
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("第\(chapter.id)章").font(.system(size: 12, weight: .bold)).foregroundColor(Theme.accent2)
-                    Text(chapter.title).font(.system(size: 21, weight: .heavy)).foregroundColor(Theme.fg)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(chapter.summary).font(.system(size: 12)).foregroundColor(Theme.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.top, 4).padding(.bottom, 2)
+                StudyChapterHeading(number: chapter.id, title: chapter.title,
+                                    tint: Theme.subjectColor(chapter.subject), summary: chapter.summary)
 
                 HStack {
                     Text("節を選ぶ").font(.system(size: 13, weight: .heavy)).foregroundColor(Theme.fg)
@@ -91,14 +142,14 @@ struct ChapterSectionsView: View {
                         Button { showPaywall = true } label: {
                             sectionRow(number: idx + 1, title: sec.title, locked: true)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(StudyListPressStyle())
                     } else {
                         NavigationLink {
                             SectionPagerView(chapter: chapter, start: idx)
                         } label: {
                             sectionRow(number: idx + 1, title: sec.title, locked: false)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(StudyListPressStyle())
                     }
                 }
 
@@ -121,27 +172,12 @@ struct ChapterSectionsView: View {
     }
 
     private func sectionRow(number: Int, title: String, locked: Bool = false) -> some View {
-        HStack(spacing: 13) {
-            Text("\(number)")
-                .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundColor(Theme.accent2)
-                .frame(width: 40, height: 40)
-                .background(Theme.raise).clipShape(RoundedRectangle(cornerRadius: 11))
-                .overlay(RoundedRectangle(cornerRadius: 11).stroke(Theme.line, lineWidth: 1))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 14, weight: .bold)).foregroundColor(Theme.fg)
-                    .fixedSize(horizontal: false, vertical: true)
-                if locked {
-                    Text("PRO で解放").font(.system(size: 10.5, weight: .heavy)).foregroundColor(Theme.accent2)
-                }
+        StudyListRow(number: number, title: title, tint: Theme.subjectColor(chapter.subject),
+                     accessory: locked ? "lock.fill" : "chevron.right") {
+            if locked {
+                Text("Proで解放").font(.caption.weight(.semibold)).foregroundStyle(Theme.accent2)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: locked ? "lock.fill" : "chevron.right")
-                .font(.system(size: 13, weight: .bold)).foregroundColor(locked ? Theme.accent2 : Theme.faint)
         }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(locked ? Theme.accent2.opacity(0.3) : Theme.line, lineWidth: 1))
     }
 }
 
@@ -622,9 +658,11 @@ struct BlockView: View {
     }
 }
 
-/// 通常は2列の表／行カード。係数の比較表はmatrixで列をそろえる。
+/// Compact tables preserve each source cell and its study-quiz field ID.
 struct TableBlock: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .subheadline) private var comparisonColumnWidth: CGFloat = 136
+    @ScaledMetric(relativeTo: .subheadline) private var numericColumnWidth: CGFloat = 94
     let headers: [String]
     let rows: [[String]]
     var terms: [String] = []
@@ -632,137 +670,98 @@ struct TableBlock: View {
     var matrixStyle = false
     var quizBlockID: String? = nil
 
+    private var columnCount: Int {
+        numberStyle ? 2 : max(headers.count, rows.map(\.count).max() ?? 0)
+    }
+
     var body: some View {
-        if numberStyle {
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, row in
-                    let value = row.dropFirst().joined(separator: " ／ ")
-                    VStack(alignment: .leading, spacing: 9) {
-                        MaskableText(raw: row.first ?? "", size: 14, weight: .semibold, color: Theme.muted, lineSpacingV: 5)
-                        MaskableText(raw: value, terms: terms, quizField: StudyQuiz.fieldID(quizBlockID, "rows:\(i):value"),
-                                     size: value.count > 36 ? 16 : 22, weight: .bold, color: Theme.fg, lineSpacingV: 7)
+        if !rows.isEmpty && columnCount > 0 {
+            if dynamicTypeSize.isAccessibilitySize {
+                stackedRows
+            } else if columnCount > 2 {
+                VStack(alignment: .leading, spacing: 5) {
+                    Label("横にスクロールして比較", systemImage: "arrow.left.and.right")
+                        .font(.caption).foregroundStyle(Theme.muted)
+                    ScrollView(.horizontal) {
+                        table(fixedColumns: true)
                     }
-                    .padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.studyKey.opacity(0.06))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
-            }
-        } else if dynamicTypeSize.isAccessibilitySize {
-            accessibleRows
-        } else if matrixStyle && headers.count == 4 {
-            VStack(spacing: 0) {
-                matrixRow(headers, isHeader: true, rowIndex: nil)
-                    .background(Theme.raise)
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, row in
-                    matrixRow(row, isHeader: false, rowIndex: i)
-                        .background(i % 2 == 0 ? Theme.card : Theme.card2)
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line, lineWidth: 1))
-        } else if headers.count <= 2 {
-            VStack(spacing: 0) {
-                if !headers.isEmpty {
-                    HStack(alignment: .top, spacing: 10) {
-                        Text(headers[0]).font(.system(size: 13, weight: .bold)).foregroundColor(Theme.muted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        if headers.count > 1 {
-                            Text(headers[1]).font(.system(size: 13, weight: .bold)).foregroundColor(Theme.muted)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
-                    .padding(.horizontal, 15).padding(.vertical, 11)
-                    .background(Theme.raise)
-                }
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
-                    HStack(alignment: .top, spacing: 12) {
-                        MaskableText(raw: r.first ?? "", terms: terms, quizField: StudyQuiz.fieldID(quizBlockID, "rows:\(i):0"), size: 15, weight: .semibold, color: Theme.fg, lineSpacingV: 5)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        if r.count > 1 {
-                            MaskableText(raw: r[1], terms: terms, quizField: StudyQuiz.fieldID(quizBlockID, "rows:\(i):1"), size: 15, color: Theme.fg, lineSpacingV: 6)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
-                    .padding(.horizontal, 15).padding(.vertical, 13)
-                    .background(i % 2 == 0 ? Theme.card : Theme.card2)
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line, lineWidth: 1))
-        } else {
-            // 3列以上: 1行=1カード
-            VStack(spacing: 12) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
-                    VStack(alignment: .leading, spacing: 8) {
-                        MaskableText(raw: r.first ?? "", terms: terms, quizField: StudyQuiz.fieldID(quizBlockID, "rows:\(i):0"), size: 16, weight: .bold, color: Theme.fg, lineSpacingV: 5)
-                        ForEach(1..<max(1, r.count), id: \.self) { j in
-                            if j < headers.count {
-                                HStack(alignment: .top, spacing: 8) {
-                                    Text(headers[j]).font(.system(size: 11.5, weight: .semibold)).foregroundColor(Theme.accent2)
-                                        .frame(width: 62, alignment: .leading)
-                                    MaskableText(raw: r[j], terms: terms, quizField: StudyQuiz.fieldID(quizBlockID, "rows:\(i):\(j)"), size: 15, color: Theme.fg, lineSpacingV: 6)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                            }
-                        }
-                    }
-                    .padding(16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line, lineWidth: 1))
-                }
+            } else {
+                table(fixedColumns: false)
             }
         }
     }
 
-    /// At accessibility sizes, preserve row relationships without squeezing two or four columns.
-    private var accessibleRows: some View {
-        VStack(spacing: 14) {
-            ForEach(Array(rows.enumerated()), id: \.offset) { i, row in
-                let count = min(row.count, headers.count <= 2 ? 2 : headers.count)
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(0..<count, id: \.self) { column in
-                        if column > 0 { Divider().overlay(Theme.line) }
-                        VStack(alignment: .leading, spacing: 6) {
-                            if column < headers.count {
-                                Text(headers[column])
-                                    .font(.caption.weight(.semibold)).foregroundColor(Theme.muted)
+    private func table(fixedColumns: Bool) -> some View {
+        VStack(spacing: 0) {
+            if !headers.isEmpty {
+                row(headers, rowIndex: nil, fixedColumns: fixedColumns)
+                    .background(Theme.raise)
+            }
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, source in
+                row(values(source), rowIndex: index, fixedColumns: fixedColumns)
+                    .background(index.isMultiple(of: 2) ? Theme.card : Theme.card2)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
+    }
+
+    private func values(_ source: [String]) -> [String] {
+        guard numberStyle else { return source }
+        return [source.first ?? "", source.dropFirst().joined(separator: " ／ ")]
+    }
+
+    private func row(_ values: [String], rowIndex: Int?, fixedColumns: Bool) -> some View {
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(0..<columnCount, id: \.self) { column in
+                let value = values.indices.contains(column) ? values[column] : ""
+                Group {
+                    if let rowIndex {
+                        cell(value, rowIndex: rowIndex, column: column)
+                    } else {
+                        Text(value).font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+                .padding(.horizontal, 9)
+                .frame(width: fixedColumns ? (matrixStyle && column > 0 ? numericColumnWidth : comparisonColumnWidth) : nil,
+                       alignment: .leading)
+                .frame(maxWidth: fixedColumns ? nil : .infinity, alignment: .leading)
+            }
+        }
+        .padding(.vertical, rowIndex == nil ? 8 : 9)
+    }
+
+    private var stackedRows: some View {
+        VStack(spacing: 8) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, source in
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(Array(values(source).enumerated()), id: \.offset) { column, value in
+                        VStack(alignment: .leading, spacing: 3) {
+                            if headers.indices.contains(column) {
+                                Text(headers[column]).font(.caption.weight(.semibold))
+                                    .foregroundStyle(Theme.muted)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
-                            MaskableText(raw: row[column], terms: terms,
-                                         quizField: StudyQuiz.fieldID(quizBlockID, "rows:\(i):\(column)"),
-                                         size: 16, weight: column == 0 ? .semibold : .regular,
-                                         color: Theme.fg, lineSpacingV: 7)
+                            cell(value, rowIndex: index, column: column)
                         }
                     }
                 }
-                .padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line, lineWidth: 1))
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
             }
         }
     }
 
-    private func matrixRow(_ values: [String], isHeader: Bool, rowIndex: Int?) -> some View {
-        HStack(alignment: .center, spacing: 0) {
-            ForEach(0..<headers.count, id: \.self) { column in
-                MaskableText(raw: column < values.count ? values[column] : "",
-                             terms: terms,
-                             quizField: !isHeader ? rowIndex.flatMap { StudyQuiz.fieldID(quizBlockID, "rows:\($0):\(column)") } : nil,
-                             size: isHeader ? 13 : 15,
-                             weight: isHeader || column == 0 ? .semibold : .regular,
-                             color: isHeader ? Theme.muted : Theme.fg, lineSpacingV: 5)
-                    .padding(.horizontal, 8)
-                    .frame(width: column == 0 ? 120 : nil, alignment: .leading)
-                    .frame(maxWidth: column == 0 ? nil : .infinity, alignment: .center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(.vertical, 12)
-    }
-
-    private func attr(_ s: String) -> AttributedString {
-        if let a = try? AttributedString(markdown: s) { return a }
-        return AttributedString(s)
+    private func cell(_ value: String, rowIndex: Int, column: Int) -> some View {
+        let field = numberStyle ? (column == 0 ? nil : "rows:\(rowIndex):value") : "rows:\(rowIndex):\(column)"
+        return MaskableText(raw: value, terms: field == nil ? [] : terms,
+                            quizField: field.flatMap { StudyQuiz.fieldID(quizBlockID, $0) },
+                            size: 15, weight: column == 0 || numberStyle ? .semibold : .regular,
+                            color: Theme.fg, lineSpacingV: 4)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

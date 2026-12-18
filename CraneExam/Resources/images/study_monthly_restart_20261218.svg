@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 444" width="860" height="444" role="img">
+<title>使わなかった期間と月次自主検査</title><desc>1か月を超えて使わない期間は月次自主検査の例外となり、再開時に月次自主検査を行う。</desc>
+<rect x="1" y="1" width="858" height="442" rx="24" fill="#FBFDFF" stroke="#C9DAEB" stroke-width="2"/>
+<g font-family="Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif">
+<text x="430" y="62" font-size="41" font-weight="700" text-anchor="middle" fill="#153352">使わなかった期間と月次自主検査</text>
+<text x="120" y="145" font-size="27" font-weight="700" text-anchor="middle" fill="#243D58">使用を止める</text><text x="725" y="145" font-size="28" font-weight="700" text-anchor="middle" fill="#1B65A3">使用を再開</text><path d="M121 214H718" stroke="#1B65A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="13 12"/><circle cx="121" cy="214" r="9" fill="#243D58" stroke="#243D58" stroke-width="4"/><circle cx="718" cy="214" r="9" fill="#A7491C" stroke="#A7491C" stroke-width="4"/><path d="M654 213L715 213M703.1384284458122 220.43660677089235L715 213L703.1384284458122 205.56339322910765" stroke="#A7491C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="254" y="178" width="338" height="73" rx="14" fill="#FFF" stroke="#C9DAEB" stroke-width="2"/><text x="423" y="225" font-size="27" font-weight="700" text-anchor="middle" fill="#1B65A3">1か月を超えて使わない</text><rect x="196" y="307" width="468" height="82" rx="14" fill="#FFF4E8" stroke="#C9DAEB" stroke-width="2"/><text x="430" y="358" font-size="28" font-weight="700" text-anchor="middle" fill="#A7491C">再び使い始める際に月次自主検査</text>
+</g>
+</svg>

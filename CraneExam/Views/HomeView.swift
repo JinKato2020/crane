@@ -10,8 +10,8 @@ struct HomeView: View {
     @State private var showGuide = false
     @State private var showAnnouncements = false
     @State private var openPracticeAfterAnnouncements = false
-    @State private var showChapterPractice = false
-    @State private var showRelationMap = false
+    @State private var showGlossary = false
+    @State private var showAtlas = false
     @State private var showBookmarks = false
     @State private var showFavTerms = false
     @AppStorage("cr_exam_date") private var examEpoch: Double = 0   // 試験日(0=未設定, timeIntervalSince1970)
@@ -41,7 +41,7 @@ struct HomeView: View {
         .sheet(isPresented: $showAnnouncements, onDismiss: {
             guard openPracticeAfterAnnouncements else { return }
             openPracticeAfterAnnouncements = false
-            showChapterPractice = true
+            router.tab = Router.practiceTab
         }) {
             AnnouncementsView {
                 openPracticeAfterAnnouncements = true
@@ -49,8 +49,8 @@ struct HomeView: View {
             }
             .environmentObject(store)
         }
-        .sheet(isPresented: $showChapterPractice) { ChapterPracticeView().environmentObject(store) }
-        .sheet(isPresented: $showRelationMap) { ChapterRelationMapView().environmentObject(store).environmentObject(purchases) }
+        .sheet(isPresented: $showGlossary) { GlossaryView() }
+        .sheet(isPresented: $showAtlas) { CraneAtlasView() }
         .sheet(isPresented: $showBookmarks) { BookmarkView().environmentObject(store) }
         .sheet(isPresented: $showFavTerms) { FavoriteTermsScreen().environmentObject(store).trackStudyCompletion(kind: .glossary) }
         .sheet(isPresented: $showDateSheet) { ExamDateSheet(examEpoch: $examEpoch) }
@@ -250,7 +250,7 @@ struct HomeView: View {
                     GrowthRadar(now: now, twoW: twoW, oneM: oneM, nowColor: nowColor)
                         .frame(maxWidth: .infinity)
                     growthLegend(twoW: twoW, oneM: oneM, nowColor: nowColor)
-                    Text("章ごとの問題と模試の解答から集計。解答データのない分野は「—」で表示します。")
+                    Text("練習問題と模試の解答から集計。解答データのない分野は「—」で表示します。")
                         .font(.system(size: 11)).foregroundColor(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
@@ -263,7 +263,7 @@ struct HomeView: View {
     private var growthEmpty: some View {
         VStack(spacing: 7) {
             Image(systemName: "chart.dots.scatter").font(.system(size: 26)).foregroundColor(Theme.faint)
-            Text("章ごとの問題や模試を解くと、分野別の正答率がここに表示されます。")
+            Text("練習問題や模試を解くと、分野別の正答率がここに表示されます。")
                 .font(.system(size: 12)).foregroundColor(Theme.muted)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }
@@ -370,11 +370,11 @@ struct HomeView: View {
         let cols = [GridItem(.flexible(), spacing: 11), GridItem(.flexible(), spacing: 11)]
         return LazyVGrid(columns: cols, spacing: 11) {
             homeCard("book.fill", "教材で学ぶ", "全4章の解説・図表") { router.tab = 1 }
-            homeCard("character.book.closed.fill", "用語集", "全4章の重要用語") { router.tab = 3 }
-            homeCard("scope", "章ごとの問題", "苦手分野の集中トレーニング", badge: "新機能") {
-                showChapterPractice = true
+            homeCard("character.book.closed.fill", "用語集", "全4章の重要用語") { showGlossary = true }
+            homeCard("pencil", "練習問題", "苦手分野の集中トレーニング", badge: "新機能") {
+                router.tab = Router.practiceTab
             }
-            homeCard("point.3.connected.trianglepath.dotted", "相関図", "第1〜4章のつながりをつかむ") { showRelationMap = true }
+            homeCard("viewfinder", "クレーン図鑑", "外観と部品の役割を図で見る") { showAtlas = true }
             homeCard("heart.fill", "お気に入りの用語", "ハートを付けた用語を見直す") { showFavTerms = true }
             homeCard("bookmark.fill", "ブックマーク", "あとで見返す問題") { showBookmarks = true }
         }

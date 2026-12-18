@@ -18,6 +18,7 @@ enum ContentOTA {
         ("content/textbook.json", "textbook"),
         ("content/home_heroes.json", "home_heroes"),
         (AnnouncementCatalog.key, AnnouncementCatalog.resource),
+        (CraneAtlasCatalog.key, CraneAtlasCatalog.resource),
     ] + ChapterPracticeBank.chapterNumbers.map {
         let name = ChapterPracticeBank.resource($0)
         return ("content/\(name).json", name)
@@ -201,6 +202,11 @@ enum ContentOTA {
                     continue
                 }
                 if key == AnnouncementCatalog.key, AnnouncementCatalog.decode(fdata) == nil {
+                    failed += 1
+                    if let onProgress { await onProgress(index + 1, pending.count) }
+                    continue
+                }
+                if key == CraneAtlasCatalog.key, CraneAtlasCatalog.decode(fdata) == nil {
                     failed += 1
                     if let onProgress { await onProgress(index + 1, pending.count) }
                     continue

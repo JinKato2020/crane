@@ -62,7 +62,7 @@ struct AnnouncementsView: View {
                     .lineSpacing(5)
                 if announcement.destination == "chapterPractice" {
                     Button(action: openChapterPractice) {
-                        Text("章ごとの問題を開く")
+                        Text("練習問題を開く")
                             .font(.headline)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .foregroundColor(Color(hex: 0x241703))

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 452" width="860" height="452" role="img">
+<title>同じ役目を果たす、ジブの二つの構造</title><desc>三角形で支えるパイプトラスと、薄い板で箱を作るボックス構造。自重を抑えながら変形しにくい形にする。</desc>
+<rect x="1" y="1" width="858" height="450" rx="24" fill="#FBFDFF" stroke="#C9DAEB" stroke-width="2"/>
+<g font-family="Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif">
+<text x="430" y="65" font-size="39" font-weight="700" text-anchor="middle" fill="#153352">同じ役目を果たす、ジブの二つの構造</text>
+<rect x="45" y="112" width="365" height="277" rx="16" fill="#FFF" stroke="#C9DAEB" stroke-width="2"/><rect x="450" y="112" width="365" height="277" rx="16" fill="#FFF" stroke="#C9DAEB" stroke-width="2"/>
+<text x="227" y="158" font-size="28" font-weight="700" text-anchor="middle" fill="#153352">パイプトラス構造</text><text x="633" y="158" font-size="28" font-weight="700" text-anchor="middle" fill="#153352">ボックス構造</text>
+<path d="M107 294L349 238L330 214L88 267ZM88 267l31 49l242-59l-12-19M107 294l12 22M330 214l31 43" fill="#F1F7FB" stroke="#5F829C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M120 312l42-60l37 42l42-61l39 41l36-57l41 40M106 292l33-35l37 19l42-38l40 19l39-36l40 18" fill="none" stroke="#153352" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M510 268L728 214L767 227L550 280Z" fill="#DCEBFA" stroke="#153352" stroke-width="4" stroke-linejoin="round"/>
+<path d="M550 280L767 227L767 264L550 317Z" fill="#A5BFD5" stroke="#153352" stroke-width="4" stroke-linejoin="round"/>
+<path d="M510 268L550 280V317L510 303Z" fill="#FFF" stroke="#153352" stroke-width="4" stroke-linejoin="round"/>
+<path d="M519 280L541 287V304L519 297Z" fill="#DCEBFA" stroke="#607B92" stroke-width="2" stroke-linejoin="round"/>
+<text x="228" y="352" font-size="24" font-weight="700" text-anchor="middle" fill="#1B65A3">パイプを三角形に組む</text><text x="633" y="352" font-size="24" font-weight="700" text-anchor="middle" fill="#1B65A3">鋼板を箱形に組む</text>
+<text x="430" y="426" font-size="23" font-weight="600" text-anchor="middle" fill="#153352">腕の自重を抑えながら、変形しにくくする</text>
+</g>
+</svg>

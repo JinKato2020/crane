@@ -26,7 +26,7 @@ struct BookmarkView: View {
                               "問題画面のしおりアイコンを押すと、ここに保存されます。")
                     }
                     if !practice.isEmpty {
-                        SectionHead(title: "章ごとの問題", trailing: "\(practice.count)問")
+                        SectionHead(title: "練習問題", trailing: "\(practice.count)問")
                         ForEach(practice) { practiceRow($0) }
                     }
                     if !mock.isEmpty {

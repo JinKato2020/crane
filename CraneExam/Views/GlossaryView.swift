@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Shared glossary presentation. Favorite IDs remain the original `term` strings.
 struct GlossaryView: View {
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -20,6 +22,9 @@ struct GlossaryView: View {
             .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("用語")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("閉じる") { dismiss() } }
+            }
         }
         .trackStudyCompletion(kind: .glossary)
     }

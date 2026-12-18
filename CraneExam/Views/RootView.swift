@@ -10,15 +10,13 @@ struct RootView: View {
     @AppStorage("cr_feedback_first_use") private var feedbackFirstUse: Double = 0
     @AppStorage("cr_feedback_last_request") private var feedbackLastRequest: Double = 0
     var body: some View {
-        // 表示順＝ホーム/教材/用語/模試・成績/設定。
-        // tag は router.tab の識別子（HomeView等が参照）なので値は固定し、並びだけ入れ替える。
         TabView(selection: $router.tab) {
             HomeView()
                 .tabItem { Label("ホーム", systemImage: "house.fill") }.tag(0)
             StudyView()
                 .tabItem { Label("教材", systemImage: "book.fill") }.tag(1)
-            GlossaryView()
-                .tabItem { Label("用語", systemImage: "character.book.closed.fill") }.tag(3)
+            ChapterPracticeView()
+                .tabItem { Label("練習問題", systemImage: "pencil") }.tag(Router.practiceTab)
             MockExamView()
                 .tabItem { Label("模試・成績", systemImage: "doc.text.fill") }.tag(2)
             SettingsView()

@@ -23,19 +23,18 @@ struct ChapterPracticeView: View {
                         } label: {
                             chapterCard(chapter)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(StudyListPressStyle())
                     }
                     if store.practiceChapters.isEmpty {
-                        Text("章ごとの問題を読み込めませんでした。設定から教材の更新をお試しください。")
+                        Text("練習問題を読み込めませんでした。設定から教材の更新をお試しください。")
                             .foregroundColor(Theme.muted)
                     }
                 }
                 .padding(16)
             }
             .background(Theme.bg.ignoresSafeArea())
-            .navigationTitle("章ごとの問題")
+            .navigationTitle("練習問題")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("閉じる") { dismiss() } } }
         }
         .fullScreenCover(item: $session) { selection in
             PracticeSessionView(selection: selection)
@@ -53,25 +52,16 @@ struct ChapterPracticeView: View {
             store.results.contains { ($0.perSubject[name]?.last ?? 0) > 0 }
                 ? store.subjectAccuracy().first { $0.name == name }?.pct : nil
         }
-        return Card {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("第\(chapter.round)章").font(.subheadline.bold()).foregroundColor(Theme.accent2)
-                    Text(chapter.title).font(.headline).foregroundColor(Theme.fg)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundColor(Theme.muted)
-                        .accessibilityHidden(true)
-                }
-                if let mockAccuracy {
-                    Text("模試での正答率 \(mockAccuracy)％").font(.caption).foregroundColor(Theme.muted)
-                }
-                ProgressView(value: Double(correct), total: Double(total))
-                    .tint(Theme.good).accessibilityLabel("直近の解答で正解した問題")
-                Text("正解 \(correct)問　要復習 \(mistakes.count)問　未回答 \(unanswered.count)問")
-                    .font(.subheadline).foregroundColor(Theme.muted)
+        return StudyListRow(number: chapter.round, title: chapter.title,
+                            tint: Theme.subjectColor(subject ?? ""), isChapter: true) {
+            if let mockAccuracy {
+                Text("模試での正答率 \(mockAccuracy)％").font(.caption).foregroundStyle(Theme.muted)
             }
+            ProgressView(value: Double(correct), total: Double(total))
+                .tint(Theme.good).accessibilityLabel("直近の解答で正解した問題")
+            Text("正解 \(correct)問　要復習 \(mistakes.count)問　未回答 \(unanswered.count)問")
+                .font(.caption).foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -85,10 +75,8 @@ private struct PracticeSectionsView: View {
         ScrollView {
             if let chapter = store.practiceChapters.first(where: { $0.round == chapterID }) {
                 LazyVStack(alignment: .leading, spacing: 10) {
-                    Text(chapter.title)
-                        .font(.title2.bold())
-                        .foregroundColor(Theme.fg)
-                        .accessibilityAddTraits(.isHeader)
+                    StudyChapterHeading(number: chapterID, title: chapter.title,
+                                        tint: Theme.subjectColor(chapter.questions.first?.subject ?? ""))
                     ForEach(ChapterPracticeBank.sections(in: chapter, textbook: store.textbook)) { section in
                         if section.questions.isEmpty {
                             sectionRow(section)
@@ -98,7 +86,7 @@ private struct PracticeSectionsView: View {
                             } label: {
                                 sectionRow(section)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(StudyListPressStyle())
                         }
                     }
                     batchActions(chapter)
@@ -116,28 +104,12 @@ private struct PracticeSectionsView: View {
         let answered = section.questions.filter {
             !store.practiceProgress.history(chapter: chapterID, question: $0.no).isEmpty
         }.count
-        return Card(padding: 12) {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    if let ordinal = section.ordinal {
-                        Text("第\(ordinal)節")
-                            .font(.caption.bold()).foregroundColor(Theme.accent2)
-                    }
-                    Text(section.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundColor(Theme.fg)
-                        .multilineTextAlignment(.leading)
-                    Text(section.questions.isEmpty ? "問題なし" : "全\(section.questions.count)問 · 回答済み \(answered)問")
-                        .font(.caption).foregroundColor(Theme.muted)
-                }
-                Spacer(minLength: 6)
-                if !section.questions.isEmpty {
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold)).foregroundColor(Theme.muted)
-                        .accessibilityHidden(true)
-                }
-            }
-            .contentShape(Rectangle())
+        let subject = store.practiceChapters.first { $0.round == chapterID }?.questions.first?.subject
+        return StudyListRow(number: section.ordinal, title: section.title,
+                            tint: Theme.subjectColor(subject ?? ""),
+                            accessory: section.questions.isEmpty ? nil : "chevron.right") {
+            Text(section.questions.isEmpty ? "問題なし" : "全\(section.questions.count)問 · 回答済み \(answered)問")
+                .font(.caption).foregroundStyle(Theme.muted)
         }
     }
 

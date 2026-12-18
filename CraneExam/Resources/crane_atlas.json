@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "types",
+      "title": "クレーンの種類",
+      "subtitle": "機械を支える場所と、荷を運ぶ仕組みを比べる",
+      "asset": "1-4_crane_types_style26",
+      "parts": [
+        {
+          "id": "overhead",
+          "title": "天井クレーン",
+          "x": 0.155,
+          "y": 0.3,
+          "description": "高い位置に設けた走行レールを、橋の形をしたガーダが移動します。建物などに支えられた高い走行路を探しましょう。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-3ca713209bc0"
+          }
+        },
+        {
+          "id": "jib",
+          "title": "ジブクレーン",
+          "x": 0.385,
+          "y": 0.31,
+          "description": "支柱などから伸びた腕がジブです。荷を支える腕と、それを支える柱や架台を見つけましょう。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        },
+        {
+          "id": "gantry",
+          "title": "橋形クレーン",
+          "x": 0.61,
+          "y": 0.32,
+          "description": "ガーダに脚が付いています。脚の下の車輪が床や地上のレールを走るのが見分けどころです。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-a2f9495ab45c"
+          }
+        },
+        {
+          "id": "unloader",
+          "title": "アンローダ",
+          "x": 0.86,
+          "y": 0.32,
+          "description": "船から鉱石や石炭などを陸へ下ろす機械です。図では先端につるしたグラブバケットが荷をつかみます。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-b111a9561be6"
+          }
+        },
+        {
+          "id": "cable",
+          "title": "ケーブルクレーン",
+          "x": 0.235,
+          "y": 0.7,
+          "description": "塔と塔の間に張った主索がトロリの通り道になります。橋やジブの代わりに、張ったロープが走路です。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-ee862a12d42c"
+          }
+        },
+        {
+          "id": "telpher",
+          "title": "テルハ",
+          "x": 0.51,
+          "y": 0.7,
+          "description": "上部のレールに巻上機がつり下がり、そのレールに沿って移動する形式です。図の車輪が通る面を確認しましょう。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-f881e3677519"
+          }
+        },
+        {
+          "id": "stacker",
+          "title": "スタッカークレーン",
+          "x": 0.8,
+          "y": 0.7,
+          "description": "倉庫の棚へ荷を出し入れするクレーンです。棚の間を走る機体と、柱に沿って上下する部分を見分けます。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-b5f476382302"
+          }
+        }
+      ]
+    },
+    {
+      "id": "motions",
+      "title": "天井クレーンの動き",
+      "subtitle": "橋全体・トロリ・フックを見分ける",
+      "asset": "ch1_plate_02_20261128",
+      "parts": [
+        {
+          "id": "travelling",
+          "title": "走行",
+          "x": 0.1,
+          "y": 0.55,
+          "description": "天井クレーンでは、建物側の走行レールに沿って橋全体が動きます。",
+          "reference": {
+            "section": "1-3",
+            "blockID": "1-3-c73a8c6f92fc"
+          }
+        },
+        {
+          "id": "traversing",
+          "title": "横行",
+          "x": 0.275,
+          "y": 0.39,
+          "description": "巻上機を載せたトロリがガーダの上を移動します。橋全体が動く走行とは、動く部分が違います。",
+          "reference": {
+            "section": "1-3",
+            "blockID": "1-3-634baf3d0ab8"
+          }
+        },
+        {
+          "id": "hoisting",
+          "title": "巻上げ・巻下げ",
+          "x": 0.335,
+          "y": 0.7,
+          "description": "ロープを巻き取ったり繰り出したりして、フックを上下させます。",
+          "reference": {
+            "section": "1-3",
+            "blockID": "1-3-605e22c3d30a"
+          }
+        },
+        {
+          "id": "luffing",
+          "title": "起伏",
+          "x": 0.8,
+          "y": 0.36,
+          "description": "ジブを起こしたり伏せたりして、ジブの角度を変えます。",
+          "reference": {
+            "section": "1-3",
+            "blockID": "1-3-0720af5c7fce"
+          }
+        },
+        {
+          "id": "slewing",
+          "title": "旋回",
+          "x": 0.67,
+          "y": 0.79,
+          "description": "旋回体が支柱や台座の軸を中心に回り、ジブの向きが水平に変わります。",
+          "reference": {
+            "section": "1-3",
+            "blockID": "1-3-0720af5c7fce"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jibs",
+      "title": "ジブクレーンの形",
+      "subtitle": "ジブを支える脚・柱・壁を見る",
+      "asset": "1-4_jib_types_style26",
+      "parts": [
+        {
+          "id": "high",
+          "title": "高脚ジブクレーン",
+          "x": 0.16,
+          "y": 0.34,
+          "description": "地上のレールに載る高い脚が、ジブを支える上部を持ち上げています。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        },
+        {
+          "id": "low",
+          "title": "低床ジブクレーン",
+          "x": 0.47,
+          "y": 0.38,
+          "description": "ジブを支える旋回部分が低い走行台車の上にあります。高脚形と高さを比べましょう。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        },
+        {
+          "id": "post",
+          "title": "ポスト形",
+          "x": 0.77,
+          "y": 0.34,
+          "description": "固定した柱からジブが伸びています。柱の根元に走行用の車輪がありません。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        },
+        {
+          "id": "hammer",
+          "title": "つち形",
+          "x": 0.27,
+          "y": 0.7,
+          "description": "塔の上から水平のジブが伸び、反対側にカウンターウエイトがある形です。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        },
+        {
+          "id": "wall",
+          "title": "壁クレーン",
+          "x": 0.785,
+          "y": 0.72,
+          "description": "建物の壁や柱などにジブが取り付いている形です。図では壁側に取り付け部があります。",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoist",
+      "title": "巻上装置",
+      "subtitle": "電動機からフックまで、回転と力の伝わり方を見る",
+      "asset": "ch1_plate_23_20261128",
+      "parts": [
+        {
+          "id": "motor",
+          "title": "電動機",
+          "x": 0.15,
+          "y": 0.46,
+          "description": "電気で軸を回します。巻上げに使う回転は、ここから減速機とドラムへ伝わります。",
+          "reference": {
+            "section": "1-6",
+            "blockID": "1-6-59cf53f8ce2d"
+          }
+        },
+        {
+          "id": "brake",
+          "title": "ブレーキ",
+          "x": 0.33,
+          "y": 0.48,
+          "description": "回転を止め、停止中に荷が自重で下がらないように保持します。",
+          "reference": {
+            "section": "1-6",
+            "blockID": "1-6-94c8797f0a09"
+          }
+        },
+        {
+          "id": "gearbox",
+          "title": "減速機",
+          "x": 0.515,
+          "y": 0.5,
+          "description": "入力側よりゆっくり出力軸を回します。損失を無視すれば、減速した分だけ出力側のトルクは大きくなります。",
+          "reference": {
+            "section": "1-6",
+            "blockID": "1-6-59cf53f8ce2d"
+          }
+        },
+        {
+          "id": "drum",
+          "title": "ドラム",
+          "x": 0.7,
+          "y": 0.48,
+          "description": "円筒が回って、ワイヤロープを巻き取ったり繰り出したりします。",
+          "reference": {
+            "section": "1-13",
+            "blockID": "1-13-85611a1f04e7"
+          }
+        },
+        {
+          "id": "hook",
+          "title": "フック",
+          "x": 0.89,
+          "y": 0.75,
+          "description": "荷を直接、または玉掛用具を介してつります。図ではロープを巻き取ると、フックブロックごと上がります。",
+          "reference": {
+            "section": "1-6",
+            "blockID": "1-6-59cf53f8ce2d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drum-sheave",
+      "title": "ドラムとシーブ",
+      "subtitle": "巻き取る円筒と、ロープを案内する滑車",
+      "asset": "1-13_drum_equalizer_style26",
+      "parts": [
+        {
+          "id": "drum",
+          "title": "ドラム",
+          "x": 0.4,
+          "y": 0.46,
+          "description": "ロープを巻き取る円筒です。シーブのようにロープの向きを案内するだけでなく、円筒に巻き付けます。",
+          "reference": {
+            "section": "1-13",
+            "blockID": "1-13-85611a1f04e7"
+          }
+        },
+        {
+          "id": "dead-turns",
+          "title": "捨巻き",
+          "x": 0.215,
+          "y": 0.36,
+          "description": "フックを最も下げたときにもドラムに残る巻きです。取付部だけにロープの張力が集中するのを防ぎます。",
+          "reference": {
+            "section": "1-13",
+            "blockID": "1-13-0d17883358e9"
+          }
+        },
+        {
+          "id": "equalizer",
+          "title": "エコライザシーブ",
+          "x": 0.77,
+          "y": 0.34,
+          "description": "左右のロープの張力を均等にするためのシーブです。図では上中央にあります。",
+          "reference": {
+            "section": "1-13",
+            "blockID": "1-13-437b3a015f0f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electromagnetic-brake",
+      "title": "電磁ブレーキ",
+      "subtitle": "通電時に開く部分と、無通電時に押し付ける部分を比べる",
+      "asset": "ch1_plate_58_20261128",
+      "parts": [
+        {
+          "id": "magnet",
+          "title": "電磁石",
+          "x": 0.255,
+          "y": 0.31,
+          "description": "この方式では、通電すると電磁石が可動部を引き、シューが制動面から離れます。",
+          "reference": {
+            "section": "1-11",
+            "blockID": "1-11-bc25bc2119f6"
+          }
+        },
+        {
+          "id": "shoe",
+          "title": "ブレーキシュー",
+          "x": 0.39,
+          "y": 0.68,
+          "description": "ドラムに押し付けると、摩擦でドラムの回転を止めます。左側は押し付けを解いた状態です。",
+          "reference": {
+            "section": "1-11",
+            "blockID": "1-11-bc25bc2119f6"
+          }
+        },
+        {
+          "id": "spring",
+          "title": "ばね",
+          "x": 0.855,
+          "y": 0.45,
+          "description": "通電が止まると、ばねがシューを制動面に押し付けます。荷を保持する向きに働きます。",
+          "reference": {
+            "section": "1-11",
+            "blockID": "1-11-bc25bc2119f6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overwind",
+      "title": "巻過防止装置",
+      "subtitle": "フック側の動きを見る方式と、ドラムの回転を見る方式",
+      "asset": "ch1_plate_52_20261128",
+      "parts": [
+        {
+          "id": "weight",
+          "title": "重錘形",
+          "x": 0.125,
+          "y": 0.39,
+          "description": "上がったフックブロックが重錘を持ち上げ、スイッチが働きます。つり具側の位置を直接検出する例です。",
+          "reference": {
+            "section": "1-10",
+            "blockID": "1-10-dcef684c9c71"
+          }
+        },
+        {
+          "id": "rod",
+          "title": "ロッド形",
+          "x": 0.5,
+          "y": 0.4,
+          "description": "フックブロックの上昇がロッドを押し上げ、スイッチが働きます。これもつり具側の位置を直接検出します。",
+          "reference": {
+            "section": "1-10",
+            "blockID": "1-10-dcef684c9c71"
+          }
+        },
+        {
+          "id": "screw",
+          "title": "ねじ形",
+          "x": 0.846,
+          "y": 0.51,
+          "description": "ドラムの回転をねじの送りに変え、巻き取り量から位置を検出します。",
+          "reference": {
+            "section": "1-10",
+            "blockID": "1-10-dcef684c9c71"
+          }
+        }
+      ]
+    }
+  ]
+}
