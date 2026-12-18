@@ -157,10 +157,20 @@ enum ChapterPracticeBank {
     static func sections(in chapter: Exam, textbook: Textbook?) -> [PracticeSection] {
         let sections = textbook?.chapters.first { $0.id == chapter.round }?.sections ?? []
         let sectionIDs = Set(sections.map(\.id))
+        var sectionForBlock: [String: String] = [:]
+        for section in sections {
+            for block in section.blocks {
+                if let id = block.id { sectionForBlock[id] = section.id }
+            }
+        }
         let unassigned = "_unassigned"
         // The first usable link is the main topic. Secondary links stay available in the explanation.
         let grouped = Dictionary(grouping: chapter.questions.sorted { $0.no < $1.no }) { question in
-            question.textbookReferences.first { sectionIDs.contains($0.section) }?.section ?? unassigned
+            for ref in question.textbookReferences {
+                if let id = ref.blockID, let current = sectionForBlock[id] { return current }
+                if sectionIDs.contains(ref.section) { return ref.section }
+            }
+            return unassigned
         }
         var result = sections.enumerated().map { index, section in
             PracticeSection(id: section.id, ordinal: index + 1, title: section.title, questions: grouped[section.id] ?? [])

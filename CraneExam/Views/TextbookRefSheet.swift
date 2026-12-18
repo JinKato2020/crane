@@ -34,13 +34,9 @@ struct TextbookRefSheet: View {
     let ref: TextRef
     var closeLabel: String = "問題に戻る"
 
-    /// section ID から（章, 節）を探す
     private var found: (chapter: TBChapter, section: TBSection)? {
-        guard let chs = store.textbook?.chapters else { return nil }
-        for ch in chs {
-            if let s = ch.sections.first(where: { $0.id == ref.section }) { return (ch, s) }
-        }
-        return nil
+        guard let book = store.textbook else { return nil }
+        return TextbookReferenceResolver.destination(in: book, for: ref)
     }
 
     /// 固定IDを優先。古いデータでは小見出し・本文・表・箇条書きを検索する。

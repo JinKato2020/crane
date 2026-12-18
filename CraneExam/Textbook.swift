@@ -107,6 +107,27 @@ struct TBLabel: Codable {
 
 /// UIと検証スクリプトが共用する教材参照の解決。固定IDがあれば最優先する。
 enum TextbookReferenceResolver {
+    /// 内蔵の旧模試と配信教材で節の構成が違う場合も、同じ項目を開く。
+    static func destination(in book: Textbook, for ref: TextRef) -> (chapter: TBChapter, section: TBSection)? {
+        var fallback: (TBChapter, TBSection)?
+        for chapter in book.chapters {
+            if let section = chapter.sections.first(where: { $0.id == ref.section }) {
+                fallback = (chapter, section)
+                if ref.blockID == nil || section.blocks.contains(where: { $0.id == ref.blockID }) {
+                    return (chapter, section)
+                }
+            }
+        }
+        if let id = ref.blockID, !id.isEmpty {
+            for chapter in book.chapters {
+                if let section = chapter.sections.first(where: { $0.blocks.contains { $0.id == id } }) {
+                    return (chapter, section)
+                }
+            }
+        }
+        return fallback
+    }
+
     static func index(in section: TBSection, for ref: TextRef) -> Int? {
         if let id = ref.blockID,
            let index = section.blocks.firstIndex(where: { $0.id == id }) { return index }

@@ -31,6 +31,10 @@ struct ReferenceVerification {
         let fixture = #"{"id":"fixture","title":"検証","blocks":[{"type":"p","text":"先に同名語がある"},{"type":"table","id":"table-id","headers":["見出し"],"rows":[["表の固有語"]]},{"type":"ul","items":["箇条書きの固有語"]},{"type":"sub","id":"stable-id","text":"変更後の見出し"}]}"#
         let section = try decoder.decode(TBSection.self, from: Data(fixture.utf8))
         func ref(_ json: String) throws -> TextRef { try decoder.decode(TextRef.self, from: Data(json.utf8)) }
+        let moved = try ref(#"{"section":"retired-section","blockID":"stable-id"}"#)
+        let fixtureChapter = TBChapter(id: 1, title: "検証", subject: "", summary: "", sections: [section], glossary: nil)
+        let movedBook = Textbook(chapters: [fixtureChapter])
+        precondition(TextbookReferenceResolver.destination(in: movedBook, for: moved)?.section.id == "fixture")
         func expect(_ json: String, _ expected: Int?) throws {
             let actual = TextbookReferenceResolver.index(in: section, for: try ref(json))
             precondition(actual == expected)
