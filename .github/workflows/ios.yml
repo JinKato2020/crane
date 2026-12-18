@@ -2,6 +2,11 @@ name: iOS Build & TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      use_intel:
+        description: Use the standard Intel runner when Apple Silicon capacity is limited
+        type: boolean
+        default: false
   push:
     branches: [ main ]
     paths-ignore:
@@ -22,7 +27,7 @@ permissions:
 
 jobs:
   testflight:
-    runs-on: macos-26
+    runs-on: ${{ inputs.use_intel && 'macos-26-intel' || 'macos-26' }}
     env:
       SCHEME: CraneExam
       BUNDLE_ID: com.safa.crane
