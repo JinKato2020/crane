@@ -1,0 +1,170 @@
+{
+  "mode": "built-in ImageGen",
+  "reference": "CraneExam/Resources/images/1-4_crane_types_style26.png (style); 1-4_overhead_ladle_style26.png (ladle)",
+  "sources": [
+    "公論出版『クレーン・デリック運転士〈クレーン限定〉学科試験 令和8年版』第1章 p.16–30, 34–36",
+    "https://cranenet.or.jp/tisiki/crane_old.html",
+    "https://www.exam.or.jp/lckohyo/",
+    "https://kikakurui.com/b0/B0146-1-2017-01.html",
+    "https://kikakurui.com/b0/B0146-5-2012-01.html"
+  ],
+  "figures": [
+    {
+      "asset": "ch1_kind_hoist_20261218",
+      "title": "ホイスト式",
+      "source_pages": "17",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. Same consistent three-quarter front architectural view as an overhead crane exploded training plate, 1536×1024 landscape. Two high runway rails held up by restrained pale blue-gray cropped building columns run from front to back on the left and right; clearly distinguish these from the one bridge cross girder spanning the rails left to right. The local trolley or hoist carries a hook from the middle, and the saddle ends stand on the elevated building rails. Crane frame and rails blue-gray; the mechanism to study vermilion. On this model use SINGLE blue-gray cross girder. One compact self-contained enclosed orange electric wire-rope hoist package clearly HANGS directly underneath the cross beam, wheels on its lower flange; its vertical rope and hook are directly below. No separate winch or platform anywhere else, no second overhead trolley. Thin single leader pointing precisely at orange box, large exact Japanese label 「一体型ホイスト」.",
+      "source_figure": "ホイスト式天井クレーンの写真と図"
+    },
+    {
+      "asset": "ch1_kind_crab_20261218",
+      "title": "クラブトロリ式",
+      "source_pages": "17, 34",
+      "prompt": "Scientific educational technical CG edit for Japanese crane app. Edit the attached image of a rope-trolley overhead crane into an unmistakable クラブトロリ式 drawing. Preserve the SAME fixed white studio view, building columns, elevated left/right front-to-back runways, two full-length gray bridge girders running left to right, saddles on elevated runways with generous space. Absolutely REMOVE the entire winch platform and both drums on far left and the horizontal ropes. On the TWO gray bridge beams add subtle straight thin silver trolley rails along their top surfaces. Place a SMALL (at most a quarter of span wide) clearly separate gray trolley platform around midpoint, with FOUR SMALL visible wheels riding only on the pair of trolley rails that run left-right ACROSS the bridge. Long portions of both bridge beams remain plainly visible on both sides of the trolley. On THIS SMALL CENTRAL PLATFORM install a red-orange motor, grey gearbox and exposed horizontal hoist winding drum. Hoist rope descends directly under that trolley between bridge beams to existing hook. Building runways and bridge saddle wheels stay well away from trolley. Only one exact large Japanese label 「台車に巻上機」 with leader pointing to the winding drum on the central small trolley. White 3:2 landscape, clean steel-blue/red technical 3D palette, no other words, no added layouts or extra rails. Most important requirement is obvious physical distinction between small central trolley and much wider bridge spanning the building.",
+      "source_figure": "クラブトロリ式の写真・図、クラブトロリの写真"
+    },
+    {
+      "asset": "ch1_kind_rope_20261218",
+      "title": "ロープトロリ式",
+      "source_pages": "16, 35",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. Same consistent three-quarter front architectural view as an overhead crane exploded training plate, 1536×1024 landscape. Two high runway rails held up by restrained pale blue-gray cropped building columns run from front to back on the left and right; clearly distinguish these from the one bridge cross girder spanning the rails left to right. The local trolley or hoist carries a hook from the middle, and the saddle ends stand on the elevated building rails. Crane frame and rails blue-gray; the mechanism to study vermilion. Two parallel cross girders and a small lightweight FOUR-WHEEL blue-gray traveling trolley with ONLY two sheaves on it. NO motor, no orange winding drum on that trolley. Both separate visible orange winding devices sit securely FIXED on a short deck at the left end of the bridge itself, out of contact with trolley; spatial separation is emphatic. Show a taut visible narrow copper rope route running horizontally along the girders FROM the remote winch TO the pulleys on the light trolley, then down to the hook. It is an explanatory rope route, no loose zig-zag. Large exact labels 「別置の巻上機」 at left pointing at orange off-trolley equipment and 「台車」 pointing at the small trolley.",
+      "source_figure": "分類表とロープトロリ機構図"
+    },
+    {
+      "asset": "ch1_kind_ladle_20261218",
+      "title": "レードルクレーン",
+      "source_pages": "18",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. A steel foundry overhead bridge crane pours a thin visible stream of liquid steel, without sparks or drama. Only one crane. A clearly visible pair of main lifting hooks fixed symmetrically to trunnions support a large steel ladle from its sides so it can pivot. A separate elevated orange auxiliary hook engages the ladle's tilting lug from a side and pulls it to tilt over a lower receiving vessel. Show distinct separate hoist rope groups and a natural small angle of tilt. Reference image source in this call depicts a ladle on the right; use that right model for structural guidance, show only single ladle. One large exact Japanese label 「溶鋼鍋」 points to the ladle, no secondary text.",
+      "source_figure": "レードルクレーンの作動図"
+    },
+    {
+      "asset": "ch1_kind_gantry_20261218",
+      "title": "橋形クレーン",
+      "source_pages": "25–26",
+      "prompt": "Correct the ground rail geometry of this Japanese steel-and-orange industrial training illustration. Preserve the orange A-frame legs, gray bridge girder, scale, white background, style, hook, and label 地上のレール. Orthogonal gantry layout with an approximately front-facing symmetrical view so nobody can mistake the two axes: horizontal bridge spans from left end to right end across the page. Show just TWO parallel narrow GROUND rails: the left rail runs from bottom-left foreground to the rear beneath ONLY the left A-frame’s two wheels; the right rail runs from bottom-right foreground to the rear beneath ONLY the right A-frame’s two wheels. Their projected directions converge toward a common distant vanishing point near CENTER. Leave a BIG EMPTY AREA of floor between them; absolutely no line or rail across the gap left-to-right following the bridge. The navy leader points to the foot of the left rail on the floor. A half-screen of each track exposed in the foreground makes the orthogonality clear. Rest kept identical. Landscape 1536x1024, no new text or arrows.",
+      "source_figure": "橋形の構造説明、クラブトロリ式橋形の写真"
+    },
+    {
+      "asset": "ch1_kind_telpher_20261218",
+      "title": "テルハ",
+      "source_pages": "28–29",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. One fixed short straight steel blue I beam suspended from TWO foreground-visible gray rigid ceiling anchor brackets attached to a pale thin roof cutaway. An orange compact electric hoist with flanged wheels running on the underside bottom flange hangs from I beam with simple gray hook and vertical rope. A restrained horizontal blue arrow next to trolley parallel to beam suggests only hoist motion. Clear ONE fixed rail, no moving bridge and no floor wheels. Exact label 「固定されたレール」 ending at fixed beam. No bending perspective.",
+      "source_figure": "テルハの定義と写真"
+    },
+    {
+      "asset": "ch1_kind_jib_20261218",
+      "title": "ジブクレーン",
+      "source_pages": "20",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. Single post-type fixed-mounted jib crane, medium-blue compact outline freestanding vertical anchored steel cylindrical mast and a single horizontal triangular-braced orange arm projecting to one side. The orange cantilever arm pivots around vertical mast, shown by one restrained blue curved arc in true horizontal plane around the mast, and a gray hook hangs on a rope below a small trolley on its arm. Space to see footing bolts. One large exact Japanese text 「ジブ」 with leader to orange arm.",
+      "source_figure": "ポスト形の写真と動きの図"
+    },
+    {
+      "asset": "ch1_kind_cable_20261218",
+      "title": "ケーブルクレーン",
+      "source_pages": "28",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. Bright reduced miniature gorge/dam construction environment. Two structurally credible tall sparse blue-gray lattice towers, one at each far side. One thick black main carrying cable with modest sag is suspended between top saddles of towers and continuous; an orange wheel trolley actually RIDES on this cable with continuous trolley rail interaction at midpoint. Separate vertical hoist ropes descend from trolley to a gray load bucket. An optional very thin traction line only if clear; no solid bridge and no arm. Two exact Japanese labels 「主索」 points to main rope and 「トロリ」 to orange carriage. Keep both towers and bucket visible.",
+      "source_figure": "ケーブルクレーンの写真"
+    },
+    {
+      "asset": "ch1_kind_unloader_20261218",
+      "title": "アンローダ",
+      "source_pages": "27",
+      "prompt": "Use case scientific-educational. Asset type: a vehicle identification card for a Japanese crane exam mobile textbook. Use supplied image only as a STYLE reference: match its refined real-metal industrial 3D textbook aesthetic, digital white backdrop, steel blue and brushed silver surfaces, navy Japanese sans-serif and vivid red-orange focus part. Render ONE coherent scene with one main crane or machine in this same style, generous pure warm-white margins and phone-first bold legibility, resolution ratio landscape 3:2. Only the exact Japanese callout(s) requested, in large bold navy letters on white with straight dark navy leader(s) and one clean dot exactly at the proper target. No headline, explanatory sentence, card border, gray instructions, markings, logo, watermark, grids, multiple panels, duplicates, or stray glyphs. No unrelated machinery or invented wire paths. Clear technical geometry, studio lighting and soft floor shadow. Realistic tightly cropped cutaway at a port showing an unloader of luffing jib type. Pale blue-gray crane on quay with recognizable pivot and lattice arm toward small cutaway left ship with an open hold full of light-gray bulk aggregate. Only ONE orange clamshell grab with distinct two jaws is just above ship hold, and a large orange LAND-SIDE rectangular hopper with inverted pyramidal lower funnel and short dark belt conveyor are clearly shown on quay to right. Keep ship hull, water and dock in view, omit irrelevant harbor assets. Upper crane ropes taut and vertical to grab. Two short exact Japanese labels 「グラブ」 and 「ホッパ」 point accurately to each.",
+      "source_figure": "橋形式・引込み式アンローダの写真と荷役の流れ"
+    },
+    {
+      "asset": "ch1_kind_jib_tower_20261218",
+      "title": "塔形ジブクレーン",
+      "source_pages": "19",
+      "source_figure": "塔形ジブクレーンの写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Shipyard tower-type luffing jib crane, a high fixed broad-based tapered blue steel lattice tower bolted directly to a single foundation (not a portal and no legs with a vehicle lane). Compact slewing gearhouse at the very top of the tall tower, counterweight aft. ONE straight steel lattice jib angles up 30 degrees from the pivot at the top, supported by a pendant from a short A-frame above the gearhouse, with a vertical steel rope and hook from its tip. Highlight the tall tower in vermilion, the inclined jib blue-gray. Avoid a construction horizontal jib or another moving machine."
+    },
+    {
+      "asset": "ch1_kind_jib_portal_20261218",
+      "title": "高脚（門形）ジブクレーン",
+      "source_pages": "19",
+      "source_figure": "高脚ジブクレーンの写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: High portal jib crane on dock rails, one blue rotating housing on a clearly elevated transverse portal beam, supported at opposite sides by tall portal legs on separate parallel ground-level rails, with conspicuous open lane between legs under the rotating unit. A small neutral-gray truck without logo in the open span only to show clearance. Steel lattice inclined jib with one hook from tip. Highlight only the two elevated portal-leg assemblies in vermilion; show their feet and rails. Avoid a fixed mast, avoid bridge crane twin girder without a jib."
+    },
+    {
+      "asset": "ch1_kind_jib_semiportal_20261218",
+      "title": "片脚（半門形）ジブクレーン",
+      "source_pages": "19",
+      "source_figure": "片脚ジブクレーンの図",
+      "prompt": "Technical training 3D illustration, 1536x1024 landscape. Image 1 is the crane to EDIT, image 2 is the book page with reference half-portal silhouette in the lower right. Make a standalone HALF-PORTAL JIB CRANE with the blue slewing machinery, orange-red supporting steelwork, white studio background, same angle as image 1. Surgical change: preserve the blue complete inclined luffing jib and its hook, the blue revolving deck, the orange HORIZONTAL portal crossbeam at its current height, and the LEFT tall orange ground leg of image 1. Replace the right tall steel leg entirely by a tiny end-truck with steel wheels fastened UNDER THE FAR RIGHT END OF THE ORANGE HORIZONTAL CROSSBEAM. Place a pale grey concrete warehouse cutaway wall at the right, with a high runway rail on its roof ledge underneath that orange crossbeam end truck; right steel wheel must be resting on that elevated rail. The end-truck travels along the roof ledge. There is NO red steel right leg down to ground. KEY: the orange horizontal crossbeam is completely SEPARATE from the blue diagonal inclined jib. The blue jib is pivoted above the center of the horizontal red crossbeam on the machinery deck and points up toward the upper left so its tip and dangling hook never overlap the right elevated rail or the right end of crossbeam. Show open lane below the red level crossbeam. The red horizontal crossbeam carries the machine and has NO hook. The blue free-ended luffing jib has NO support at its free tip. A ground track under the surviving left leg, a high track under the right end-truck. Single image, no letters anywhere. Maintain plain white generous margin."
+    },
+    {
+      "asset": "ch1_kind_jib_lowbed_20261218",
+      "title": "低床ジブクレーン",
+      "source_pages": "20",
+      "source_figure": "低床ジブクレーンの写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Low-bed rail-mounted fixed-installation slewing luffing jib crane, blue industrial rotating machinery deck just above a low very wide chassis with steel wheels on two ground rails. The low chassis/plinth is vermilion. One steel lattice jib at 34 degrees, black suspension pendants anchored to A-frame, a hook at tip. No tall legs, no tower, no tracks or rubber tires, no large environment."
+    },
+    {
+      "asset": "ch1_kind_jib_hammer_20261218",
+      "title": "つち形クレーン（ハンマーヘッド）",
+      "source_pages": "22",
+      "source_figure": "つち形クレーンの写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Traditional shipyard hammerhead crane, robust high blue-gray lattice tower on one foundation. On its slewing crown put a LONG VERY HORIZONTAL trussed jib extending to the right and much shorter counterjib with weight at left, unmistakable hammer shape. All lifting occurs from a small visible trolley riding mid-span along the straight horizontal truss. Trolley and horizontal jib vermilion, cable hangs just from that trolley. No hook at the extreme jib tip. No luffing boom, no cabin at ground."
+    },
+    {
+      "asset": "ch1_kind_jib_wall_20261218",
+      "title": "壁クレーン",
+      "source_pages": "24–25",
+      "source_figure": "壁クレーンの説明と写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Wall-travelling factory crane, compact scene of a gray concrete factory wall/columns with restrained section cut, and two straight blue horizontal wall-mounted runway rails spaced vertically on the wall. A blue wall carriage with tiny roller wheels captured on wall rails supports a single long HORIZONTAL jib which projects out from the wall, held by a triangular steel brace connected to that wall carriage. Vermilion attachment to wall, medium-blue main arm, and trolley and a hook suspended visibly under the middle of that straight arm. The front end floats clear of the ground. No freestanding post, no floor legs, emphasize the wall bracket rather than room."
+    },
+    {
+      "asset": "ch1_kind_jib_doublelink_20261218",
+      "title": "ダブルリンク式",
+      "source_pages": "22–23",
+      "source_figure": "ダブルリンク式の作動図と写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Double-link level-luffing crane, an original isometric studio miniature. SIDE-DOMINANT clarity. To the right is the hook over open space. Slewing housing left. A heavy main blue jib pivoted at the forward housing slopes strongly UP to an elevated upper knuckle. From upper knuckle a hinged shorter front jib slopes down and outward to the right, the HOOK hangs at this lower outboard tip. Rear end of this hinged short front jib continues a short distance behind the knuckle and is connected with a single inclined red tie link back down to a high fixed pivot at the rear of the blue structure. Front jib and mechanical tie link are the red focus. A mechanically continuous articulated shipyard double link, no joints floating, clearly bent like a goose neck; DO NOT put hook at high knuckle or add an ordinary straight jib."
+    },
+    {
+      "asset": "ch1_kind_jib_swinglever_20261218",
+      "title": "スイングレバー式",
+      "source_pages": "23",
+      "source_figure": "スイングレバー式の作動図と写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Swing-lever level-luffing jib crane, simple industrial side elevation 3D. One long unbroken inclined steel-blue lattice main jib pivots at front of a dark blue rotating base. Hook directly below jib head. A-frame derricking support behind the blue jib. Show a separate red swing lever, pivoted low at top of slewing housing behind boom root, with a pulley at its moving upper end, linked via one tie member to the main jib. Wind-in/wind-out lifting rope runs via the moving tip pulley and then the main jib head sheave. This is distinct from a two-piece outer jib. Keep sheaves and cable simple to read, no unrelated mechanisms."
+    },
+    {
+      "asset": "ch1_kind_jib_ropebalance_20261218",
+      "title": "ロープバランス式",
+      "source_pages": "23–24",
+      "source_figure": "ロープバランス式の説明と写真",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Rope-balance level-luffing jib crane, simple three-quarter side view of a base-mounted single long straight inclined lattice jib with hook at its head, an anchored tall steel-blue A-frame to rear. Show the group of steel rope guide sheaves near the gantry and the looping rope run between A-frame and near base of inclined main jib, with that compensation portion highlighted vermilion and a clearly visible small navy hoist drum. Route dark lifting rope to tip and then straight down to hook. No red steel lever, no articulated outer jib, no text, balance recognizable as sheaves and ropes."
+    },
+    {
+      "asset": "ch1_kind_jib_tension_20261218",
+      "title": "テンションロープ式",
+      "source_pages": "24",
+      "source_figure": "テンションロープ式の作動図",
+      "prompt": "Use case scientific-educational. Asset type: a machine identification card for a Japanese crane exam mobile textbook. The attached image is purely a STYLE reference. Match its premium realistic industrial 3D textbook aesthetic, neutral pure white studio background, steel blue and brushed silver surfaces, orange-red focus feature, and soft shadows. Render ONE distinct machine, generous negative space, same landscape 3:2 studio perspective 1536x1024. Show its entire silhouette including base, legs and hook. No text, arrows, labels, borders, watermarks, backgrounds or duplicate machines. Phone-readable large clear silhouette. Use accurate linkages, structurally connected joints, a vertically suspended hook and correctly routed thin dark lines. Use this exact engineering configuration: Tension-rope level-luffing jib crane. Side-dominant 3D miniature. Slewing base and rigid A-frame on left, a long straight steel-blue lattice main boom pivoted at base and angled up to its main head. At that head a SHORT separately pivoted orange auxiliary jib continues out toward the right with hook hanging from its outer tip. The short orange jib also extends a little BEHIND its pivot. A single taut vermilion support rope extends from the high rear frame to that back end of short orange auxiliary jib. Main jib separated in blue from auxiliary jib. No linkage joined between base and auxiliary jib, no ordinary single boom, no dangling loose supporting cable."
+    },
+    {
+      "asset": "ch1_kind_stacker_overhead_20261218",
+      "title": "天井クレーン型スタッカークレーン",
+      "source_pages": "29–30",
+      "source_figure": "天井クレーン型スタッカー式クレーンの写真",
+      "prompt": "Original technical 3D CG based on the printed p.30 configuration. A high runway carries an overhead bridge, an upper trolley holds rigid vertical guides, and an orange fork rides them to place a pallet at a shelf. No floor rail or suspended hook."
+    }
+  ],
+  "reused_figures": [
+    {
+      "asset": "1-4_climbing_style26",
+      "source_pages": "21",
+      "source_figure": "マストクライミング方式とフロアクライミング方式の図"
+    },
+    {
+      "asset": "1-4_stacker_style26",
+      "source_pages": "29–30",
+      "source_figure": "構造3形式の説明と天井クレーン型の写真"
+    },
+    {
+      "asset": "1-4_hoist_support_style26",
+      "source_pages": "17, 36",
+      "source_figure": "ホイスト式の説明およびホイストの写真・図"
+    }
+  ]
+}
