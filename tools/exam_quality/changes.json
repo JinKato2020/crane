@@ -20,13 +20,11 @@
         "choiceRows",
         "displayNo",
         "explanation",
-        "text",
-        "ref",
-        "refs"
+        "text"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 第1章の再編に合わせ、キャンバの参照先を構造の節へ移動。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "2f79a5f77c5d9412dae983b5f7238b03b2d00fbf348b6e94c35055100808d12a",
-      "afterSHA256": "83f0760c6426e62b2a7c86c97c5e9e432ef7977f3073cad653868b16fec4a559",
+      "afterSHA256": "ecbb9eea186ebe66501955fe3e8805f6f7707a1bf660917bdf79f9848f69fa70",
       "followup20261103": "編集者向けの注意を学習者向けの説明に修正／対応関係を選択肢表として整列",
       "followupFullBook20261103": "書籍p11のスパンの測定基準に統一"
     },
@@ -107,7 +105,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "5eca17b70e93524b1738b982cce9de3e66b0cb890ee23eadebf1ad4d615f4fa1",
-      "afterSHA256": "57b6064bf3ad4a3426494b57ce71d8129c51aa7b97c45d7a3c882beba9e4dbdf"
+      "afterSHA256": "fbd6e1e14f756401a910e72210a73288ecd4e4624d9bc068c932ee0b84ab9ac5"
     },
     {
       "id": "1-9",
@@ -118,7 +116,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "e06a51d41380e6f833ef6a014444d2fba648c17dac5e13b536a0f0638459afc8",
-      "afterSHA256": "d39bce0df56378a1fc24048ef86a9941cf3e381d2ecbd8eacc33b120f76fdc93"
+      "afterSHA256": "e004a17ab1187a15f4a260f39c93d0d0af9167362f532c094a9eb2122124ff78"
     },
     {
       "id": "1-10",
@@ -130,7 +128,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。点検の誤答を、油量・ポンプ圧だけに頼る判断に変更。第3回のポンプ圧点検と違い、分配弁から先の点検を問う。",
       "beforeSHA256": "18743d205baee9a54eb7c903be72b73a50f0ef69cdd8a2e428d6e034df6bc618",
-      "afterSHA256": "c7adfea500bc51ae8ae780425417fe13aa1b02cef850670425dbb34c8e4bf985"
+      "afterSHA256": "34b49523b8280908d2127e3263a9876e796688b3ae585cbaef270399a5b98784"
     },
     {
       "id": "1-11",
@@ -525,7 +523,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "97f892d2f37359b99a1028d1563202641630e0091f7069a496b7d5231c6d9e52",
-      "afterSHA256": "017ee3e5f2af73a307712b82925f86d45c49c650890b26a0504b4976b4953853"
+      "afterSHA256": "82079b20eff077a39b4daf5697d68fe72e82db43255167fee524a203b245b8f5"
     },
     {
       "id": "2-3",
@@ -619,7 +617,7 @@
       ],
       "reason": "計算偏重を、条件・対象・比例関係の判定へ調整。断定だけで除外しやすい誤答を、油温やグリースの硬さを根拠にした取り違えへ変更。",
       "beforeSHA256": "57e135ea3e860f4eb80de3decc8352bdd7db1275e52ea38d6a196f4268c61e83",
-      "afterSHA256": "5222db16bd8ffa41f82b5c9a368d562ebbab05f815d6fbb2e6f6276da2cf50f4"
+      "afterSHA256": "527aada4e5c48ef7c5ee40a0810ba564ca5f4ad1d34222d71daba252dcc1291b"
     },
     {
       "id": "2-10",
@@ -1066,7 +1064,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。問題文だけで誤りを見抜ける選択肢を、摩擦面の状態を考える誤答へ変更。",
       "beforeSHA256": "e3834e140404d98a9bd7a7e40eacc68b22bd8ec91a27b379eb1f14ee1c334d94",
-      "afterSHA256": "4a547122122db99471d60de02a4fbc306e865a5e911ed6535428f14996b792d4"
+      "afterSHA256": "5b48d13d2ff9bce85b8f728b61e747cd6e2b3dd203ed75cc9073a8345262fe41"
     },
     {
       "id": "3-4",
@@ -1123,7 +1121,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "b4e84df6d61ff71964e41343c5b97140c6d303464f3d771a399e301c4bce40af",
-      "afterSHA256": "a2a6aa44fc9162c557c97834a47ffd4d1326abd85568b8e186357858fa920e6e"
+      "afterSHA256": "10f30e069821482dc3e9466a816e248ed10be99c946c0a1a6081341895509c91"
     },
     {
       "id": "3-9",
@@ -1586,7 +1584,7 @@
       ],
       "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
       "beforeSHA256": "64bed75f345e7448864663443e25b647d83cc17eaf95adb22c0b9d67b360b1ec",
-      "afterSHA256": "59e4b4552e436c10d2bec0c994c49c08f6cc4193704dbfd07dba084a031053e2"
+      "afterSHA256": "23119969178ecf10cfd52286f56406a4dde9c149094cd98dcb164eb65ffd9505"
     },
     {
       "id": "4-3",
@@ -1666,7 +1664,7 @@
       ],
       "reason": "A〜Eの記述を改行し、条件の読み落としを防止",
       "beforeSHA256": "6c842df9bfe1522dab4b5142806b0a9b704cd757114796e389ba2b70d53a627e",
-      "afterSHA256": "e260ba7287a12464c6abd46345f284e461286588d99d25900a7b025c45daabe0"
+      "afterSHA256": "79f76d600a039e5665cfd21ee6ad45303581438c3f436ec3bb15f7e9461010c9"
     },
     {
       "id": "4-10",
@@ -2133,7 +2131,7 @@
       ],
       "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
       "beforeSHA256": "bef3b5d227fb2626b788af881cee7878fed14fb52072a2322315f0d505795b06",
-      "afterSHA256": "4f4606cfe1942a77825eea8a84af72ba80e37c1047ded473fa994a4eee90114e"
+      "afterSHA256": "c699d93e20932914b803971786b1846eb1c7a2c0a439ba660fee9960a1c2525d"
     },
     {
       "id": "5-4",
@@ -2226,7 +2224,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "6a785b3aa4e9696282bf78b1e4bbb7f9ce778bd9c1dadd687f6630a9348fe753",
-      "afterSHA256": "85d9aa70a5c97bb0069703aaefe52641c88aecc107d06ac037ae00ab0606a6f8"
+      "afterSHA256": "d23ec73202998ea31aef777fdb5ef5c66ff6d70af905c28ade965b696d9f6b11"
     },
     {
       "id": "5-11",
@@ -2637,7 +2635,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "ba0dbe3d6e14080db62279b4dab6dfc3d897532969c21e50831c0b512a7caf17",
-      "afterSHA256": "b0d566e2cbe3e5bc43b278fa02963131bd05c7df69c78a87bb81d6536cd4cefe"
+      "afterSHA256": "e894294afd89d47295b90d03dadb5dc206f6af584a23ce1fd1eac63c9f0a9136"
     },
     {
       "id": "6-2",
@@ -2653,7 +2651,7 @@
       ],
       "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
       "beforeSHA256": "08de54216c2f80fa3a0a8a8db89b92f15705160a741aa2f1843e6e9a0be12f7b",
-      "afterSHA256": "752a216d82570d920b726199f9deb0674b81a7bdf8f4ca5e87ec6b410d2929ae"
+      "afterSHA256": "c5276669828712c2859202fcbcdac55a4921648696ffb0f60906a8cd54e1d8db"
     },
     {
       "id": "6-3",
@@ -2693,13 +2691,11 @@
       "id": "6-6",
       "displayNo": 6,
       "fields": [
-        "displayNo",
-        "ref",
-        "refs"
+        "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 第1章の再編に合わせ、キャンバの参照先を構造の節へ移動。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "15c8be5a5400bd606f2f14817afc1851bc74532a5d5d2e21b7bf26ad985a0044",
-      "afterSHA256": "4ed45e095cda06cc8e37c6dcfe1252bfc14052d48d0aacca79fe0c4b71d5679a"
+      "afterSHA256": "58c336e9534ccb90f60bd76926c2827fb1a830bf54576fdf4d945e360e23cda1"
     },
     {
       "id": "6-7",
@@ -2737,7 +2733,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "72d7827fd0a4b625d70abf2705b367bacdd7747a09dfc8a8d404c16843366eb5",
-      "afterSHA256": "4129bc47c7b3c959b7976e018f189570c803d4a651a999baad88deeddb81b2cd"
+      "afterSHA256": "f217e01252d3c9f977f488a40898dfb4a6122ad1c5e096eeaa591ff1a6334ab5"
     },
     {
       "id": "6-10",
@@ -3180,7 +3176,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "01ba5a8bab4db29b55d5c5fef1462f1b2d3bf2efdaf67370200ac740e078456c",
-      "afterSHA256": "bedd1b1786b2c2903758175af7290320be653ec44697d28043fadbbecaa0f3e6",
+      "afterSHA256": "b3286a685fd0c3ac8054f616a2af583d2de576e77419172cce685344057da83a",
       "followupFullBook20261103": "学習者向けでない編集指示を削除"
     },
     {
@@ -3197,7 +3193,7 @@
       ],
       "reason": "計算偏重を、条件・対象・比例関係の判定へ調整。教科書と同じ『足踏み油圧式』の名称へ修正。",
       "beforeSHA256": "cc2c7ff76dd288d6d8a5fdb1c581e83fbff238623f65098d9ea85599e0e141d8",
-      "afterSHA256": "0a0a34e79627dfe2ade126cc82263ee7dc688f2f35bf6b463ecec27b8382bfe7"
+      "afterSHA256": "780a15e36600ac3d871cbc60d50bc214b7328f103c143393a02b94406537fea1"
     },
     {
       "id": "7-5",
@@ -3261,7 +3257,7 @@
       ],
       "reason": "計算偏重を、条件・対象・比例関係の判定へ調整",
       "beforeSHA256": "0825f4761a1bf1aafb84173ee99704fe58dc91f966e05f9b14682b68663ff93d",
-      "afterSHA256": "70aad1cb5f212926a6d2fcc98c74e456bbb8a79ebfb6eaaeabcf67acafd159dd"
+      "afterSHA256": "11a10d1f4ba9323a2da4ebf52af76f8464fdb00a66fe867a583ba916480632e1"
     },
     {
       "id": "7-10",
@@ -3690,7 +3686,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "dbd63ea084eda86fb2a4bcf8ce5fdadb16f2de8a33ebf0545bbd5950debe717c",
-      "afterSHA256": "b1e371e752263a13d201c3124350e76ccd4a1565586c17d357aeb3351a7887f1",
+      "afterSHA256": "6009886d8c4bd0a6577e4ddc96d58a868c72eb3ffe0fcdaeba81e8a2a90ee19f",
       "followup20261103": "対応関係を選択肢表として整列／図の文字・線・余白・日本語注記を教材規格に統一"
     },
     {
@@ -3703,7 +3699,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "04d3667051c05afdd3144882b92408265f93eeb2a2d7387b21fbb7732552254e",
-      "afterSHA256": "fb71b861972515301d45cc9841ea8e29d240febd3d3a83f543ba2e6f3e4857ec"
+      "afterSHA256": "e9e6bc26571e72f0bf43bff9538ba06886811bbdd9899d67a11f7e394728e545"
     },
     {
       "id": "8-3",
@@ -3747,13 +3743,11 @@
       "displayNo": 6,
       "fields": [
         "choices",
-        "displayNo",
-        "ref",
-        "refs"
+        "displayNo"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。 第1章の再編に合わせ、キャンバの参照先を構造の節へ移動。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "2ed36b2af181263fc1aef8df544199bf017e664658f27cea7480de063329118c",
-      "afterSHA256": "23f761e6dec0c1b595bca7cd46b9d57b4084f2d3e514eab6ddd6b68a475c45c4"
+      "afterSHA256": "9176fa1a347cb289486b61fdad56cbb137a9ff4625fb9f42eada6c4ffc64324f"
     },
     {
       "id": "8-7",
@@ -3774,7 +3768,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "29e40745b5bba4cb29e62c21e922aef3dfc45622f3d427be468e7b54bd9429b5",
-      "afterSHA256": "ceeb5deeacee26965bd4cd71e478cafe8fcf2f1c6a09aba5cae7ec97595e37b9"
+      "afterSHA256": "0cf834861c3f6912f1604df165f50f553dea66da50196ea624201308289dfb7a"
     },
     {
       "id": "8-9",
@@ -4287,7 +4281,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "258e60eeebade619d80a13c62f10e770945f584386c2e283c4806fa210634d19",
-      "afterSHA256": "17aff4028282c09ffaaaf0d319c1971e3dcc03c266c3701f524cf8a9993f751a"
+      "afterSHA256": "ea825e32eb7597687999b77d19f9b4351a87b1c3e5a3aae0c01c393200b3d6fe"
     },
     {
       "id": "9-7",
@@ -4298,7 +4292,7 @@
       ],
       "reason": "A〜Eの記述を改行し、条件の読み落としを防止",
       "beforeSHA256": "9bb013e1a01d696b8bb9b898d97815fa356a3ecbaa2b49f91fb87dbfccb06ea4",
-      "afterSHA256": "14290f3837803c16ac83b246d20be4bc50846ee481218889316b8182c685f674"
+      "afterSHA256": "a2fb086e11784d072b9163a4b5ffa372bbd161d39a3a598c4c9bef5b705f9e12"
     },
     {
       "id": "9-8",
@@ -4714,7 +4708,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "80e020bf8558861acf800bd7f7398b76fdcba307c3770572e7f99d247009a27d",
-      "afterSHA256": "2fbbccfb4e5f0f8f0e448388d267bbcbfe6be5291f16adaa80ab3ba7c830114a",
+      "afterSHA256": "c9c1639293a87d902433c1c3d06620fdba305b110fa302076b2fe5a6b64db15f",
       "followupFullBook20261103": "寄りの測定基準を指定書籍p13に合わせる"
     },
     {
@@ -4777,7 +4771,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "cadb36a7830931a4996b98d135af0a3541347b37b0d254791881c140e13717ce",
-      "afterSHA256": "4a7df3f4405f85b715f956082abfb9472af4075cc5691a2b85dfbd8dcb027a7b"
+      "afterSHA256": "fdb332a21bb12e9e14f198936e58d4d4252d8de16413f36ea57ce82694e2a222"
     },
     {
       "id": "10-7",
@@ -4789,7 +4783,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "e3f332db9db4be88fa6d57018f839a127cd7d81c477cae299bb87888de8c5cb0",
-      "afterSHA256": "3b028c7d35c7bb9747de692ea0391ca45bd05a51f5a69d46bbf373a4fa0e5154"
+      "afterSHA256": "d35760995b65fe642069fc3f07559fed103d45ff86c262411e49eb4fcf2b548d"
     },
     {
       "id": "10-8",
@@ -5262,7 +5256,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "4a561115ed45d055f19556f59f365b3ba327f68fd71d49e1e79a35a8777138ea",
-      "afterSHA256": "2a4bc2c93d7a49469275d9b9c6b8d3ebf57f606effbcd3a62a39348a3bcd23ca"
+      "afterSHA256": "c19fe26fe6dd63cf845473a5f9a8e541a330ccca703d18da3b8b4d97c7c19144"
     },
     {
       "id": "11-7",
@@ -5273,7 +5267,7 @@
       ],
       "reason": "A〜Eの記述を改行し、条件の読み落としを防止",
       "beforeSHA256": "f5d07ff817db7231529a7f09c8dd2e2a59e5d14d3103b55f9116601e2ae874ab",
-      "afterSHA256": "6c607d9030d311ad6c56dfd5b2a9565c94a5d96edc52119d7070b3e32bbf3986"
+      "afterSHA256": "6e94fac83d6dd002e0c2ddb32341f202ad9ac0d376f89f04dd0cd11ac71e3d5b"
     },
     {
       "id": "11-8",
@@ -5690,7 +5684,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
       "beforeSHA256": "1f49e98b83fd83d678f2954337307a2f78cd98bb9f943a1cb2997269950937c3",
-      "afterSHA256": "2e37ae28b63ca734b529a85f65a7e76bea4fa2b13bd5185d3fd8eecff082127a"
+      "afterSHA256": "8647aac30620398a75b325ea9289700f14f7757f03b4570b6be7e198ce6a888a"
     },
     {
       "id": "12-2",
@@ -5702,7 +5696,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "01ec7bc1f6b358ed44bb3f461716487be3883181a28407203d07554741adca29",
-      "afterSHA256": "26be14bab768cc039b2cd61bc73ef528e8198ff071cffeb844b5b6f45a16a7fc"
+      "afterSHA256": "da5956edd752a05bd783f9515b3b39cb21c60b2292d56db00ba9b6c0ae782124"
     },
     {
       "id": "12-3",
@@ -5755,7 +5749,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "50d8750fa60baa46d7a0a955553de20b8875098b04544d6921aaa56741f528de",
-      "afterSHA256": "3a313036a94c07d9342468ec2175daf4db0c8d0c04d4d81bcdf66e0403f8923e"
+      "afterSHA256": "594d147aa0357d8bb3f25d35dac953983684527c9c4f505aed92ab1e4c888a4e"
     },
     {
       "id": "12-7",
@@ -5769,7 +5763,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-11-26 断定語による判別を避け、対象・条件・機構の取り違えを出題 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "1203f24bdc5fd428997472758490b90dbbd60d21b37f7048c28040337b1b9e0a",
-      "afterSHA256": "4cb969469b22c83b75291ce09235d49b57c2ad370f9a4a5be70dd0b5c489e201"
+      "afterSHA256": "c78df3effaffac0421151ce77f3358602e49fefe636720775ee5773c07efc0a9"
     },
     {
       "id": "12-8",
@@ -5794,7 +5788,7 @@
       ],
       "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-01 肢の条件・用語・文量を点検し、公表問題の論点を基に改稿。",
       "beforeSHA256": "44703bb0b372b63eb9815c840126f7721b66ce5e4b40b3d49665331511b3ad95",
-      "afterSHA256": "d850c8022df219e4ab40695eea52d4d60ded57318628d5ef0b264ec7418462fd"
+      "afterSHA256": "5c6b02fce24f557935a2b7d7834544145a6ab6f2cb100a2476b1d75cb804261f"
     },
     {
       "id": "12-10",

@@ -15,7 +15,7 @@ settings:
     #   MARKETING_VERSION      = 表示バージョン(例 1.0.1)
     #   CURRENT_PROJECT_VERSION = ビルド番号(例 2001)
     #   GitHubの予約タグから表示版の末尾を+1。内部ビルド番号はAppleの登録値から別に採番。
-    MARKETING_VERSION: "1.1.1"
+    MARKETING_VERSION: "1.1.2"
     CURRENT_PROJECT_VERSION: "202610090722"
 targets:
   CraneExam:

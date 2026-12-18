@@ -88,10 +88,3 @@ Wide landscape 3:2 high-end industrial engineering CGI hero for crane enthusiast
 ### `atlas_case_southampton_spreader`
 
 Wide landscape 3:2 editorial industrial engineering CGI, clear big machinery: a rail-mounted container trolley on a straight slate blue color box-girder beam of a large ship-to-shore container crane, its static four near-vertical hoist lines descend into the four corners of a clearly visible warm-orange rectangular ISO container lifting spreader directly above one understated blue intermodal container. An angled elevated side view from slightly above container roof level gives a visible rectangular spreader with FOUR outer corner guide assemblies, aligned lengthwise over the blue container, with clearly visible air gap. Several container rows in soft focus below for scale with waterfront just glimpsed. Use original composition, warm realistic harbor daylight and crisp metal edges, purposeful single subject and generous breathing space, native realistic cinematic field-guide style. No hook, diagonal slings, illustration labels, letters, brands, watermark, people, or dimensions. Keep this an engineering concept CGI with believable connected hardware rather than a literal reference reconstruction.
-
-## 横浜港ハンマーヘッドの実機写真
-
-- [写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）](https://commons.wikimedia.org/wiki/File:Yokohama_20240210_122739.jpg)（[ライセンス](https://creativecommons.org/licenses/by/4.0/)）
-- [写真「Hammerhead crane 03」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）](https://commons.wikimedia.org/wiki/File:YOKOHAMA_HAMMERHEAD_-_Hammerhead_crane_03.jpg)（[ライセンス](https://creativecommons.org/licenses/by-sa/4.0/)）
-- [横浜市の現地解説](https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=62)
-- [土木学会関東支部の認定資料](https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html)
