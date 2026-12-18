@@ -48,6 +48,9 @@ final class ExamStore: ObservableObject {
     @Published private(set) var contentSyncCompleted = 0
     @Published private(set) var contentSyncTotal = 0
     @Published private(set) var contentRevision = 0
+    #if TESTFLIGHT_OTA
+    @Published private(set) var internalSource = TestFlightOTA.current
+    #endif
     private var lastContentSyncAt: Date?
     /// 図アセット名 → ラベル/凡例/キャプション(教材imgブロックから集約)
     private(set) var figureInfo: [String: TBFigureInfo] = [:]
@@ -81,7 +84,7 @@ final class ExamStore: ObservableObject {
     }
 
     @MainActor
-    func syncContent(manual: Bool = false) async {
+    func syncContent(manual: Bool = false, preview: Bool? = nil) async {
         guard !isSyncingContent else { return }
         if !manual, let lastContentSyncAt, Date().timeIntervalSince(lastContentSyncAt) < 60 { return }
         isSyncingContent = true
@@ -89,11 +92,19 @@ final class ExamStore: ObservableObject {
         contentSyncTotal = 0
         contentSyncMessage = "更新を確認しています…"
         defer { isSyncingContent = false }
-        let result = await ContentOTA.sync { [weak self] completed, total in
+        let progress: @MainActor (Int, Int) -> Void = { [weak self] completed, total in
             self?.contentSyncCompleted = completed
             self?.contentSyncTotal = total
             if total > 0 { self?.contentSyncMessage = "教材・画像を取得中 \(completed) / \(total)" }
         }
+        #if TESTFLIGHT_OTA
+        let channel = preview.map { $0 ? TestFlightOTA.Channel.preview : .live } ?? internalSource.channel
+        contentSyncMessage = "\(channel.title)を確認しています…"
+        let result = await TestFlightOTA.sync(channel, onProgress: progress)
+        internalSource = TestFlightOTA.current
+        #else
+        let result = await ContentOTA.sync(onProgress: progress)
+        #endif
         if result.updated > 0 {
             loadExams()
             loadPracticeChapters()

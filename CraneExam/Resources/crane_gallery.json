@@ -2,6 +2,25 @@
   "schema": 2,
   "entries": [
     {
+      "id": "yokohama-hammerhead",
+      "title": "横浜港ハンマーヘッドクレーン",
+      "subtitle": "横浜・新港ふ頭｜1914年設置・最大50トン",
+      "exterior": {
+        "id": "exterior",
+        "title": "横浜港で50トンをつり上げた大正時代のクレーン",
+        "asset": "atlas_yokohama_hammerhead_20240210",
+        "caption": "1914年に横浜港の新港ふ頭に設置された、日本初の港湾荷役専用クレーン。英国製の電動式で、鋼材など最大50トンの貨物を船と岸壁の間で積み降ろししました。塔の上に水平の腕が伸びた形が、金づちの頭に似ています。実機はハンマーヘッドパークに保存されています。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://creativecommons.org/licenses/by/4.0/"
+      },
+      "details": [
+        {
+          "id": "jib",
+          "title": "塔と水平のジブがつくる金づちの形",
+          "asset": "atlas_yokohama_hammerhead_20200120",
+          "caption": "岸壁に固定された鉄骨の塔の上に、長い水平ジブが載っています。\n\n写真「Hammerhead crane 03」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）\nhttps://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
       "id": "liebherr-710-hc-l-singapore",
       "title": "Liebherr 710 HC-L 32/64 Litronic",
       "subtitle": "シンガポール · 48階のビルを内側から建てる",

@@ -1,0 +1,32 @@
+name: TestFlight 専用教材配信
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crane-testflight-content
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the exact snapshot
+        run: |
+          python tools/verify_current_learning_data.py
+          python tools/verify_textbook_links.py
+          python tools/publish_chapter_practice.py
+          python tools/verify_home_heroes.py
+          python tools/publish_announcements.py
+          python tools/publish_testflight.py
+          python -m pip install boto3
+      - name: Publish and verify test data only
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python tools/publish_testflight.py --publish --verify

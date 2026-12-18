@@ -22,6 +22,10 @@ struct RootView: View {
             SettingsView()
                 .tabItem { Label("設定", systemImage: "gearshape.fill") }.tag(4)
         }
+        #if TESTFLIGHT_OTA
+        // Discard navigation paths pointing into the previous textbook.
+        .id(store.contentRevision)
+        #endif
         .tint(Theme.accent)
         .onAppear {
             if feedbackFirstUse == 0 { feedbackFirstUse = Date().timeIntervalSince1970 }

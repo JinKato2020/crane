@@ -43,6 +43,9 @@ struct SettingsView: View {
                     appearanceRow
 
                     group("データ")
+                    #if TESTFLIGHT_OTA
+                    testFlightContentSection
+                    #endif
                     contentUpdateSection
                     infoRow("externaldrive.fill", "学習データ", "この端末に保存")
 
@@ -102,6 +105,36 @@ struct SettingsView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }.rowStyle()
     }
+
+    #if TESTFLIGHT_OTA
+    private var testFlightContentSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("TestFlight・教材の切り替え", systemImage: "airplane")
+                .font(.subheadline.bold()).foregroundColor(Theme.fg)
+            Picker("表示する教材", selection: Binding(
+                get: { store.internalSource.channel == .preview },
+                set: { value in
+                    Task { await store.syncContent(manual: true, preview: value) }
+                }
+            )) {
+                Text("開発中の教材").tag(true)
+                Text("本番教材").tag(false)
+            }
+            .pickerStyle(.segmented)
+            .disabled(store.isSyncingContent)
+            let source = store.internalSource
+            let count = store.textbook?.chapters.first(where: { $0.id == 1 })?.sections.count ?? 0
+            Text("表示中　\(source.release == nil ? "アプリ内蔵の教材" : source.channel.title)　•　第1章 \(count)節")
+                .font(.footnote.bold()).foregroundColor(Theme.accent2)
+            if let date = source.release.flatMap({ ISO8601DateFormatter().date(from: $0) }) {
+                Text("配信日時　\(date.formatted(date: .numeric, time: .shortened))")
+                    .font(.footnote).foregroundColor(Theme.muted)
+            }
+            Text("取得が完了すると切り替わります。解答履歴とブックマークは共通です。")
+                .font(.footnote).foregroundColor(Theme.muted).fixedSize(horizontal: false, vertical: true)
+        }.rowStyle()
+    }
+    #endif
 
     // 教材・画像の更新状況と手動更新
     private var contentUpdateSection: some View {

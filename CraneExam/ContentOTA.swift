@@ -26,6 +26,8 @@ enum ContentOTA {
 
     struct Entry: Decodable { let sha256: String; let size: Int?; let publishedAt: String? }
     struct Manifest: Decodable {
+        let appId: String?
+        let schema: Int?
         let files: [String: Entry]
         let generatedAt: String?
     }
@@ -45,7 +47,7 @@ enum ContentOTA {
 
     // MARK: - 同梱(baseline) manifest
 
-    private static func bundledManifest() -> Manifest? {
+    static func bundledManifest() -> Manifest? {
         guard let url = Bundle.main.url(forResource: "_manifest", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let m = try? JSONDecoder().decode(Manifest.self, from: data) else { return nil }
@@ -54,7 +56,7 @@ enum ContentOTA {
 
     /// 同梱manifestの識別子。ビルドで土台(内蔵データ)が変わると値が変わる。
     /// → 新しいビルドのとき、古いキャッシュを土台に混ぜない判定に使う。
-    private static func bundleTag() -> String {
+    static func bundleTag() -> String {
         let files = bundledManifest()?.files ?? [:]
         let s = files.keys.sorted().map { "\($0):\(files[$0]?.sha256 ?? "")" }.joined(separator: "|")
         var h: UInt32 = 5381
@@ -67,9 +69,13 @@ enum ContentOTA {
     }
 
     private static func cachedFile(_ key: String) -> URL? {
+        #if TESTFLIGHT_OTA
+        return TestFlightOTA.current.files[key]
+        #else
         guard storedBundleTag() == bundleTag(), readShas()[key] != nil else { return nil }
         let file = cacheDir.appendingPathComponent(localName(key))
         return FileManager.default.fileExists(atPath: file.path) ? file : nil
+        #endif
     }
 
     // MARK: - 読込(キャッシュ優先・無ければ内蔵)

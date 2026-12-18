@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-label="上から見たとき、どこまで届く？">
+<rect width="960" height="510" fill="white"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" fill="#102c4b" stroke-linecap="round" stroke-linejoin="round">
+<text font-size="38" x="480" y="58">上から見たとき、どこまで届く？</text>
+<path d="M480 100V462" stroke="#d5e0ea" stroke-width="2"/>
+
+<g font-size="31"><text x="240" y="119">旋回式壁クレーン</text><text x="720" y="119">固定式ジブクレーン</text></g>
+<g fill="#daedfa" stroke="#1764a2" stroke-width="4" fill-rule="evenodd">
+<path d="M154 155A132 132 0 0 1 154 419V328A41 41 0 0 0 154 246Z"/>
+<path d="M588 287A132 132 0 1 0 852 287A132 132 0 1 0 588 287Z M679 287A41 41 0 1 0 761 287A41 41 0 1 0 679 287Z"/>
+</g>
+<rect x="125" y="149" width="21" height="276" rx="3" fill="#a7b7c6" stroke="#243f5d" stroke-width="3"/>
+<text x="87" y="300" font-size="30">壁</text>
+<g stroke="#365774" stroke-width="8"><path d="M154 287L234 224M720 287L800 224"/></g>
+<g fill="#173653"><circle cx="154" cy="287" r="10"/><circle cx="720" cy="287" r="10"/></g>
+<g fill="#c54e34" stroke="#fff" stroke-width="3"><circle cx="234" cy="224" r="12"/><circle cx="800" cy="224" r="12"/></g>
+<g font-size="29"><text x="240" y="474">壁の手前だけ回れる例</text><text x="720" y="474">一周できる例</text></g>
+
+</g></svg>

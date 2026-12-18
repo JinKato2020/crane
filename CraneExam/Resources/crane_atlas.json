@@ -2,6 +2,63 @@
   "schema": 1,
   "entries": [
     {
+      "id": "yokohama-hammerhead",
+      "title": "横浜港ハンマーヘッドクレーン",
+      "subtitle": "横浜・新港ふ頭｜1914年設置・最大50トン｜実機写真",
+      "asset": "atlas_yokohama_hammerhead_20240210",
+      "parts": [
+        {
+          "id": "field-story",
+          "title": "船と岸壁を結んだ50トンクレーン",
+          "x": 0.53,
+          "y": 0.56,
+          "description": "1914年に横浜港の新港ふ頭に設置された、日本初の港湾荷役専用クレーン。英国製の電動式で、鋼材など最大50トンの貨物を船と岸壁の間で積み降ろししました。塔の上に水平の腕が伸びた形が、金づちの頭に似ています。実機はハンマーヘッドパークに保存されています。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://creativecommons.org/licenses/by/4.0/",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liebherr-710-hc-l-singapore",
+      "title": "Liebherr 710 HC-L 32/64 Litronic",
+      "subtitle": "シンガポール · 48階のビルを内側から建てる",
+      "asset": "atlas_case_singapore_exterior",
+      "parts": [
+        {
+          "id": "field-story",
+          "title": "建物の内側をせり上がるクレーン",
+          "x": 0.42,
+          "y": 0.59,
+          "description": "敷地に余裕がない都心の現場で、2台の710 HC-Lが48階建ての工事を担当しました。建物の中にクレーンの塔を通し、工事の進み具合に合わせてクレーン自体を建物の上へ引き上げる「内部クライミング」を採用。メーカーは2022年の工事紹介で、10段階のクライミングで最大245 mの塔高さに達する計画を紹介しています。\n\n構造イメージCG。https://www.liebherr.com/en-gb/n/skyscraper-construction-in-singapore-world-first-for-liebherr-luffing-jib-cranes-26919-4715716",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liebherr-megamax-southampton",
+      "title": "Liebherr Megamax STS",
+      "subtitle": "英国サウサンプトン港 · 巨大船の奥の列まで届く",
+      "asset": "atlas_case_southampton_exterior",
+      "parts": [
+        {
+          "id": "field-story",
+          "title": "船の奥の列まで届くブーム",
+          "x": 0.5,
+          "y": 0.42,
+          "description": "大型コンテナ船の荷役に使われる岸壁クレーンです。サウサンプトン港でメーカーが紹介する機体は、海側への張り出しが65 m。コンテナ船の幅が広くても、船の奥側の列まで横行台車（トロリ）を走らせ、同じ岸壁からコンテナを積み降ろしできます。\n\n構造イメージCG。https://www.liebherr.com/en-gb/maritime-cranes/products/port-equipment/ship-to-shore-container-cranes-4311239",
+          "reference": {
+            "section": "1-4",
+            "blockID": "1-4-54e2140444a2"
+          }
+        }
+      ]
+    },
+    {
       "id": "types",
       "title": "クレーンの種類",
       "subtitle": "機械を支える場所と、荷を運ぶ仕組みを比べる",
@@ -99,7 +156,7 @@
           "y": 0.55,
           "description": "天井クレーンでは、建物側の走行レールに沿って橋全体が動きます。",
           "reference": {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-c73a8c6f92fc"
           }
         },
@@ -110,7 +167,7 @@
           "y": 0.39,
           "description": "巻上機を載せたトロリがガーダの上を移動します。橋全体が動く走行とは、動く部分が違います。",
           "reference": {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-634baf3d0ab8"
           }
         },
@@ -121,7 +178,7 @@
           "y": 0.7,
           "description": "ロープを巻き取ったり繰り出したりして、フックを上下させます。",
           "reference": {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-605e22c3d30a"
           }
         },
@@ -132,7 +189,7 @@
           "y": 0.36,
           "description": "ジブを起こしたり伏せたりして、ジブの角度を変えます。",
           "reference": {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-0720af5c7fce"
           }
         },
@@ -143,7 +200,7 @@
           "y": 0.79,
           "description": "旋回体が支柱や台座の軸を中心に回り、ジブの向きが水平に変わります。",
           "reference": {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-0720af5c7fce"
           }
         }
@@ -258,7 +315,7 @@
           "y": 0.48,
           "description": "円筒が回って、ワイヤロープを巻き取ったり繰り出したりします。",
           "reference": {
-            "section": "1-13",
+            "section": "1-6",
             "blockID": "1-13-85611a1f04e7"
           }
         },
@@ -288,7 +345,7 @@
           "y": 0.46,
           "description": "ロープを巻き取る円筒です。シーブのようにロープの向きを案内するだけでなく、円筒に巻き付けます。",
           "reference": {
-            "section": "1-13",
+            "section": "1-6",
             "blockID": "1-13-85611a1f04e7"
           }
         },
@@ -299,7 +356,7 @@
           "y": 0.36,
           "description": "フックを最も下げたときにもドラムに残る巻きです。取付部だけにロープの張力が集中するのを防ぎます。",
           "reference": {
-            "section": "1-13",
+            "section": "1-6",
             "blockID": "1-13-0d17883358e9"
           }
         },
@@ -310,7 +367,7 @@
           "y": 0.34,
           "description": "左右のロープの張力を均等にするためのシーブです。図では上中央にあります。",
           "reference": {
-            "section": "1-13",
+            "section": "1-6",
             "blockID": "1-13-437b3a015f0f"
           }
         }
@@ -329,7 +386,7 @@
           "y": 0.31,
           "description": "この方式では、通電すると電磁石が可動部を引き、シューが制動面から離れます。",
           "reference": {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-bc25bc2119f6"
           }
         },
@@ -340,7 +397,7 @@
           "y": 0.68,
           "description": "ドラムに押し付けると、摩擦でドラムの回転を止めます。左側は押し付けを解いた状態です。",
           "reference": {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-bc25bc2119f6"
           }
         },
@@ -351,7 +408,7 @@
           "y": 0.45,
           "description": "通電が止まると、ばねがシューを制動面に押し付けます。荷を保持する向きに働きます。",
           "reference": {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-bc25bc2119f6"
           }
         }

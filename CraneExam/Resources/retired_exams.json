@@ -248,14 +248,14 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-11",
+          "section": "1-6",
           "blockID": "1-11-4c38923f3bc4",
           "anchor": "形による分類と",
           "label": "形による分類と、作動方式による分類"
         },
         "refs": [
           {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-4c38923f3bc4",
             "anchor": "形による分類と",
             "label": "形による分類と、作動方式による分類"
@@ -280,32 +280,32 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-12",
+          "section": "1-14",
           "blockID": "1-12-cac42582e790",
           "anchor": "どこへ給油",
           "label": "どこへ給油するのか"
         },
         "refs": [
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "1-12-cac42582e790",
             "anchor": "どこへ給油",
             "label": "どこへ給油するのか"
           },
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "lesson-lubrication",
             "anchor": "油やグリースは、指定の種類と量を守る",
             "label": "油やグリースは、指定の種類と量を守る"
           },
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "1-12-ed829978261e",
             "anchor": "ワイヤロープはどこが傷みやすいか",
             "label": "ワイヤロープはどこが傷みやすいか"
           },
           {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-8ff2b927daeb",
             "anchor": "モーターを止めるだけ",
             "label": "モーターを止めるだけでは荷を保持できない"
@@ -1627,13 +1627,13 @@
             "label": "つり上げ荷重と定格荷重"
           },
           {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-c0da18ca9ceb",
             "anchor": "横行と走行",
             "label": "横行と走行"
           },
           {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-0720af5c7fce",
             "anchor": "起伏と旋回",
             "label": "起伏と旋回"
@@ -1836,14 +1836,14 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-11",
+          "section": "1-6",
           "blockID": "1-11-dd0d0ad2324f",
           "anchor": "1.5倍は",
           "label": "1.5倍は何の数値か"
         },
         "refs": [
           {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-dd0d0ad2324f",
             "anchor": "1.5倍は",
             "label": "1.5倍は何の数値か"
@@ -1868,20 +1868,20 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-12",
+          "section": "1-14",
           "blockID": "1-12-cac42582e790",
           "anchor": "どこへ給油",
           "label": "どこへ給油するのか"
         },
         "refs": [
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "1-12-cac42582e790",
             "anchor": "どこへ給油",
             "label": "どこへ給油するのか"
           },
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "lesson-lubrication",
             "anchor": "油やグリースは、指定の種類と量を守る",
             "label": "油やグリースは、指定の種類と量を守る"
@@ -3274,14 +3274,14 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-11",
+          "section": "1-6",
           "blockID": "1-11-bc25bc2119f6",
           "anchor": "ばねで制動し",
           "label": "ばねで制動し、電磁石で開放するブレーキ"
         },
         "refs": [
           {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-bc25bc2119f6",
             "anchor": "ばねで制動し",
             "label": "ばねで制動し、電磁石で開放するブレーキ"
@@ -3306,20 +3306,20 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-12",
+          "section": "1-14",
           "blockID": "1-12-cac42582e790",
           "anchor": "どこへ給油",
           "label": "どこへ給油するのか"
         },
         "refs": [
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "1-12-cac42582e790",
             "anchor": "どこへ給油",
             "label": "どこへ給油するのか"
           },
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "lesson-lubrication",
             "anchor": "油やグリースは、指定の種類と量を守る",
             "label": "油やグリースは、指定の種類と量を守る"
@@ -4582,20 +4582,20 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-3",
+          "section": "1-1",
           "blockID": "1-3-0720af5c7fce",
           "anchor": "起伏と旋回",
           "label": "起伏と旋回"
         },
         "refs": [
           {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-0720af5c7fce",
             "anchor": "起伏と旋回",
             "label": "起伏と旋回"
           },
           {
-            "section": "1-3",
+            "section": "1-1",
             "blockID": "1-3-c0da18ca9ceb",
             "anchor": "横行と走行",
             "label": "横行と走行"
@@ -4626,14 +4626,14 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-13",
+          "section": "1-5",
           "blockID": "lesson-wheel-flange",
           "anchor": "車輪のフランジと、ガーダのキャンバ",
           "label": "車輪のフランジと、ガーダのキャンバ"
         },
         "refs": [
           {
-            "section": "1-13",
+            "section": "1-5",
             "blockID": "lesson-wheel-flange",
             "anchor": "車輪のフランジと、ガーダのキャンバ",
             "label": "車輪のフランジと、ガーダのキャンバ"
@@ -4810,14 +4810,14 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-11",
+          "section": "1-6",
           "blockID": "1-11-4c38923f3bc4",
           "anchor": "形による分類と",
           "label": "形による分類と、作動方式による分類"
         },
         "refs": [
           {
-            "section": "1-11",
+            "section": "1-6",
             "blockID": "1-11-4c38923f3bc4",
             "anchor": "形による分類と",
             "label": "形による分類と、作動方式による分類"
@@ -4842,20 +4842,20 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-12",
+          "section": "1-14",
           "blockID": "1-12-rev26-oil-heading",
           "anchor": "減速機の油浴式――回る歯車で油を届ける",
           "label": "減速機の油浴式――回る歯車で油を届ける"
         },
         "refs": [
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "1-12-rev26-oil-heading",
             "anchor": "減速機の油浴式――回る歯車で油を届ける",
             "label": "減速機の油浴式――回る歯車で油を届ける"
           },
           {
-            "section": "1-12",
+            "section": "1-14",
             "blockID": "lesson-lubrication",
             "anchor": "油やグリースは、指定の種類と量を守る",
             "label": "油やグリースは、指定の種類と量を守る"
@@ -4912,14 +4912,14 @@
         "figImg": null,
         "figImgExp": null,
         "ref": {
-          "section": "1-13",
+          "section": "1-6",
           "blockID": "1-13-85611a1f04e7",
           "anchor": "ドラムとシーブの違い",
           "label": "ドラムとシーブの違い"
         },
         "refs": [
           {
-            "section": "1-13",
+            "section": "1-6",
             "blockID": "1-13-85611a1f04e7",
             "anchor": "ドラムとシーブの違い",
             "label": "ドラムとシーブの違い"

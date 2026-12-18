@@ -50,7 +50,12 @@ base64 -i AuthKey_XXXXXX.p8 | tr -d '\n'
 - もしくは GitHub の **Actions** タブ → *iOS Build & TestFlight* → **Run workflow**（手動実行）。
 - 成功すると TestFlight に出ます（内部テスターは App Store Connect の TestFlight で追加）。処理反映まで数分かかります。
 
-> ⚠️ ビルド番号は実行時刻から自動採番します。TestFlight への1日のアップロード回数には Apple 非公開の上限があるため、**修正はまとめて**上げてください。
+### TestFlight専用教材
+
+- 内部テスト用ビルドは手動実行で `testflight_ota` をオンにするか、ビルド対象の main への最新コミットの件名に `[TestFlight OTA]` を入れる。内部テスト用は App Store へ提出しない。
+- 初回は開発中の教材を選択。「設定」→「データ」で本番教材と比較できる。切り替えが失敗した場合は現在の教材を保持する。解答履歴とブックマークは共通。
+- 教材の更新は「TestFlight 専用教材配信」を手動実行。ローカルでは `python tools/publish_testflight.py --publish --verify`。配信対象は `crane-testflight/` のみ。URLで取得可能なので非公開情報は含めない。通常の配信操作は本番利用者に届く。
+- 表示版は 1.1.1 から 1.1.2、1.1.3 とビルドごとに進む。実行前の `python tools/build_version.py` で次の番号を表示。新しいビルドでは GitHub の `ios/vX.Y.Z` タグで番号を予約する。手動実行では `version` にこの番号を記入すると実行名にも表示される。実際の版はジョブ名、サマリー、アップロード後のタグとリリースに記録。ビルドの状態照会、監視、完了待ちは行わない。
 
 ---
 

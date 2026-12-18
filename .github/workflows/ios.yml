@@ -1,8 +1,17 @@
 name: iOS Build & TestFlight
+run-name: "iOS · ${{ inputs.version && format('v{0}', inputs.version) || github.event.head_commit.message || '自動採番' }} · ${{ (inputs.testflight_ota || contains(github.event.head_commit.message, '[TestFlight OTA]')) && '内部テスト' || '通常版' }}"
 
 on:
   workflow_dispatch:
     inputs:
+      testflight_ota:
+        description: TestFlight 内部テスト専用（開発教材の切り替えを有効化）
+        type: boolean
+        default: false
+      version:
+        description: 希望バージョン（空欄は前回の末尾 +1）
+        type: string
+        required: false
       use_intel:
         description: Use the standard Intel runner when Apple Silicon capacity is limited
         type: boolean
@@ -20,22 +29,42 @@ on:
 
 concurrency:
   group: ios-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.number.outputs.version }}
+      preview: ${{ steps.number.outputs.preview }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: number
+        name: Reserve version on GitHub
+        env:
+          EXPECTED: ${{ inputs.version }}
+          PREVIEW: ${{ inputs.testflight_ota || contains(github.event.head_commit.message, '[TestFlight OTA]') }}
+        run: |
+          python3 tools/test_build_version.py
+          python3 tools/build_version.py --reserve --expected "$EXPECTED"
+          echo "preview=$PREVIEW" >> "$GITHUB_OUTPUT"
   testflight:
-    runs-on: ${{ inputs.use_intel && 'macos-26-intel' || 'macos-26' }}
+    needs: version
+    name: "iOS v${{ needs.version.outputs.version }} · ${{ needs.version.outputs.preview == 'true' && 'TestFlight OTA' || '通常版' }}"
+    runs-on: ${{ (inputs.use_intel || needs.version.outputs.preview == 'true') && 'macos-26-intel' || 'macos-26' }}
     env:
       SCHEME: CraneExam
+      PREVIEW: ${{ needs.version.outputs.preview }}
       BUNDLE_ID: com.safa.crane
     steps:
       - uses: actions/checkout@v4
 
       - name: Verify textbook references and data compatibility
         run: |
+          python3 tools/test_testflight_ota.py
           python3 tools/verify_textbook_links.py
           python3 tools/verify_exam_quality.py
           python3 tools/publish_chapter_practice.py
@@ -59,9 +88,9 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Read version (project.yml が唯一の採番源)
+      - name: Read reserved version
         run: |
-          VER=$(grep -m1 'MARKETING_VERSION:' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          VER="${{ needs.version.outputs.version }}"
           BLD=$(grep -m1 'CURRENT_PROJECT_VERSION:' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
           echo "VER=$VER" >> "$GITHUB_ENV"
           echo "BLD=$BLD" >> "$GITHUB_ENV"
@@ -69,10 +98,10 @@ jobs:
           echo "::notice title=Version::v$VER ($BLD)"
           echo "## 🏷️ v$VER ($BLD)" >> "$GITHUB_STEP_SUMMARY"
 
-      # 【恒久ガード】App Store Connect の現状を見て、表示バージョン・ビルド番号を必ず「既存より上」に自動採番する。
+      # 表示版はGitHubで予約した番号に固定。内部ビルド番号だけをAppleの値から採番。
       # project.yml の値は“下限(フロア)”として使い、CI が上書きする。これにより、承認済みの表示版での再提出(90062)や
       # 同一ビルド番号(90382系)を仕組みとして防ぐ。API取得に失敗しても project.yml の値でフォールバックしビルドは止めない。
-      - name: Resolve version & build from App Store Connect (自動採番・同じ版で二度とビルドしない)
+      - name: Resolve build number from App Store Connect (自動採番・同じ版で二度とビルドしない)
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -84,15 +113,6 @@ jobs:
           python3 - "$VER" "$BLD" "$BUNDLE_ID" <<'PY'
           import os, sys, time, base64, json, urllib.request
           floor_ver = sys.argv[1]; floor_bld = int(sys.argv[2]); bundle = sys.argv[3]
-          def vtuple(s):
-              out = []
-              for p in str(s).split("."):
-                  try: out.append(int(p))
-                  except: out.append(0)
-              while len(out) < 3: out.append(0)
-              return tuple(out[:3])
-          def bump_patch(s):
-              t = list(vtuple(s)); t[2] += 1; return f"{t[0]}.{t[1]}.{t[2]}"
           def emit(ver, bld, note):
               ge = os.environ.get("GITHUB_ENV")
               if ge: open(ge, "a").write(f"VER={ver}\nBLD={bld}\n")
@@ -112,28 +132,14 @@ jobs:
                   r = urllib.request.Request(B + p, headers={"Authorization": "Bearer " + tok})
                   return json.load(urllib.request.urlopen(r, timeout=30))
               app_id = api(f"/v1/apps?filter[bundleId]={bundle}&limit=1")["data"][0]["id"]
-              vers = api(f"/v1/apps/{app_id}/appStoreVersions?limit=200")
-              # 「編集可能(まだビルドを足せる)」状態。それ以外(審査中・承認・配信中など)は“閉じた版”とみなす。
-              EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
-              closed = []; editable = []
-              for v in vers.get("data", []):
-                  a = v.get("attributes", {}); vs = a.get("versionString"); st = a.get("appStoreState", "")
-                  if not vs: continue
-                  (editable if st in EDITABLE else closed).append(vs)
               target = floor_ver
-              for e in editable:                       # 編集中の上位版があればそこへ載せる
-                  if vtuple(e) > vtuple(target): target = e
-              if closed:                               # 閉じた版と同じ/以下なら必ずその上へ(90062防止)
-                  mc = max(closed, key=vtuple)
-                  if vtuple(target) <= vtuple(mc): target = bump_patch(mc)
-              if vtuple(target) < vtuple(floor_ver): target = floor_ver
               builds = api(f"/v1/builds?filter[app]={app_id}&limit=200&fields[builds]=version")
               maxb = 0
               for b in builds.get("data", []):
                   try: maxb = max(maxb, int(b.get("attributes", {}).get("version", "0")))
                   except: pass
               newb = max(floor_bld, maxb + 1)          # ビルド番号も必ず既存最大+1以上
-              emit(target, newb, f"closed={sorted(set(closed), key=vtuple)} editable={sorted(set(editable), key=vtuple)} maxBuild={maxb}")
+              emit(target, newb, f"maxBuild={maxb}")
           except Exception as ex:
               print(f"::warning title=Auto-resolve failed::{ex!r} -> fallback v{floor_ver} ({floor_bld})")
               emit(floor_ver, floor_bld, "fallback(project.yml)")
@@ -191,6 +197,11 @@ jobs:
             c.build_settings['PROVISIONING_PROFILE_SPECIFIER'] = ENV['PROFILE_UUID']
             c.build_settings['CODE_SIGN_IDENTITY'] = 'Apple Distribution'
           end
+          if ENV['PREVIEW'] == 'true'
+            app.build_configurations.each do |c|
+              c.build_settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = '$(inherited) TESTFLIGHT_OTA'
+            end
+          end
           proj.save
           puts "Manual signing applied to '#{app.name}'"
           RUBY
@@ -229,6 +240,9 @@ jobs:
             <key>stripSwiftSymbols</key><true/>
           </dict></plist>
           EOF
+          if [ "$PREVIEW" = "true" ]; then
+            /usr/libexec/PlistBuddy -c "Add :testFlightInternalTestingOnly bool true" "$RUNNER_TEMP/ExportOptions.plist"
+          fi
 
       - name: Export IPA
         run: |
@@ -263,8 +277,9 @@ jobs:
         run: |
           TAG="v$VER+$BLD"
           TITLE="v$VER ($BLD)"
-          git tag -f "$TAG" "$GITHUB_SHA"
-          git push -f origin "refs/tags/$TAG"
+          if [ "$PREVIEW" = "true" ]; then TITLE="$TITLE · TestFlight OTA"; fi
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TITLE" --target "$GITHUB_SHA"
           else
@@ -277,6 +292,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: CraneExam-ipa
+          name: CraneExam-v${{ needs.version.outputs.version }}-ipa
           path: ${{ runner.temp }}/export/*.ipa
           if-no-files-found: ignore
