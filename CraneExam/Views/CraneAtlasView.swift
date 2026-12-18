@@ -82,6 +82,9 @@ private struct CraneAtlasEntryView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 26) {
                 figureSection(entry.exterior)
+                if let fieldCase = entry.fieldCase {
+                    fieldCaseSection(fieldCase)
+                }
                 ForEach(entry.details) { figure in
                     figureSection(figure)
                 }
@@ -94,6 +97,28 @@ private struct CraneAtlasEntryView: View {
         .fullScreenCover(item: $zoom) { item in
             ZoomableFigureView(image: item.image, caption: item.figure.title) { zoom = nil }
         }
+    }
+
+    private func fieldCaseSection(_ fieldCase: CraneAtlasFieldCase) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("この現場での使われ方")
+                .font(.headline)
+                .foregroundStyle(Theme.fg)
+                .accessibilityAddTraits(.isHeader)
+            Text(fieldCase.location)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.fg)
+            Text(fieldCase.story)
+                .font(.body)
+                .foregroundStyle(Theme.fg)
+                .fixedSize(horizontal: false, vertical: true)
+            Link(destination: fieldCase.sourceURL) {
+                Label("メーカー資料・実機写真", systemImage: "arrow.up.right")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func figureSection(_ figure: CraneAtlasFigure) -> some View {
