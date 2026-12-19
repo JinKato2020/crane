@@ -46,6 +46,11 @@ struct CraneAtlasView: View {
 
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 5) {
+                    if let specifications = entry.specifications {
+                        Text(specifications.type)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color(white: 0.82))
+                    }
                     Text(entry.title).font(.headline).foregroundStyle(.white)
                     Text(entry.subtitle).font(.subheadline).foregroundStyle(Color(white: 0.82))
                 }
@@ -79,6 +84,9 @@ private struct CraneAtlasEntryView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 26) {
                 figureSection(entry.exterior)
+                if let specifications = entry.specifications {
+                    specificationsSection(specifications)
+                }
                 if let fieldCase = entry.fieldCase {
                     fieldCaseSection(fieldCase)
                 }
@@ -97,6 +105,60 @@ private struct CraneAtlasEntryView: View {
         .fullScreenCover(item: $zoom) { item in
             ZoomableFigureView(image: item.image, caption: item.figure.title) { zoom = nil }
         }
+    }
+
+    private func specificationsSection(_ specifications: CraneAtlasSpecifications) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("種類とスペック")
+                .font(.title3.bold())
+                .foregroundStyle(Theme.fg)
+                .accessibilityAddTraits(.isHeader)
+            Text(specifications.scope)
+                .font(.subheadline)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 10) {
+                specificationRow("種類", specifications.type)
+                ForEach(specifications.items) { item in
+                    Divider()
+                    specificationRow(item.label, item.value)
+                }
+            }
+            if let note = specifications.note {
+                Text(note)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Link(destination: specifications.sourceURL) {
+                Label(specifications.sourceName, systemImage: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Theme.fg.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func specificationRow(_ label: String, _ value: String) -> some View {
+        let labelText = Text(label).font(.subheadline).foregroundStyle(Theme.muted)
+        let valueText = Text(value).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.fg)
+        return ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                labelText.fixedSize()
+                Spacer(minLength: 0)
+                valueText.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                labelText
+                valueText.fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(value))
     }
 
     private func fieldCaseSection(_ fieldCase: CraneAtlasFieldCase) -> some View {

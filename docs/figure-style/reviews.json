@@ -1,4 +1,17 @@
 {
+  "2-3_storm_quake_trigger.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "95304befa5f286889c5b8b023689c045de33f285021a73473ae1d58433e0c72a",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "屋外の機体と建屋内の機体を同じ視点で比較。暴風は屋外、地震は双方で作業再開前の点検。"
+  },
   "ch2_plate_02_20261129.png": {
     "checks": [
       "reference_match",
@@ -25,6 +38,19 @@
     "subject": "clearance",
     "visual_note": "フック側上面から上方機器下面までの2端点を確認。上下で方式を分けた。"
   },
+  "ch2_plate_06_20261129.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "65ee234da6af638c8f439b2c6dece38a58f992df10ff77dd092e7455575c340e",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "滑車の溝に沿うワイヤロープの両側をたどり、赤い領域が曲がりの内側にあることを確認。"
+  },
   "study_crane_overwind_clearance_20261219.svg": {
     "checks": [
       "reference_match",
@@ -37,6 +63,630 @@
     "style": "standard-3d",
     "subject": "clearance",
     "visual_note": "第2章の3D巻過ぎ図と同じ原図。一般25cmと直働式5cm。"
+  },
+  "study_electric_basics_area.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e655ca48744da270a7433feaeb7a768e73bfaf0007961f31ca25062f1f456fc9",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "円の直径比1対2・面積比1対4を等尺度で図示。"
+  },
+  "study_electric_basics_current.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ec8ceba17f1f616ae3764d4cc52f76d02e067a4366c4a2e65edc6ef3e6cb0263",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "正極側・負極側と、金属線における電流・電子の逆方向を確認。"
+  },
+  "study_electric_basics_dcac.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "0d08f4786cc855d4f8d3cb2a4fbf1deb7dc87cc385ce6bbcbecdd8882a0ab901",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "一定直流と交流のゼロクロスを比較。"
+  },
+  "study_electric_basics_frequency.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ac32f14d20a29a56d5e7f383fe35ace0faf34446e262123f391ce3f16697b2bb",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "同じ1秒で2周期と3周期、各周期の山を明示。"
+  },
+  "study_electric_basics_period.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "d1ce003a30ae402ccc94d9d2ac8c0d3ec21bcdda59d2ee0f00f5acfd5979fdeb",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "50Hzで山～谷は0.01秒、山～山は0.02秒の位置を確認。"
+  },
+  "study_electric_basics_phase.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "4e5f7267c515304ffeeb8df6ca394ab9efa4715bac2d60eec8e4c8ca5b4a841c",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "三相の峰と120°の位相差を同じ振幅・周期で描画。"
+  },
+  "study_electric_basics_ratio.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "27c878a91250759d3ca38376a05cf28293d5f6a9b6d9ea55a946d43ea5cc1588",
+    "style": "concept",
+    "subject": "formula",
+    "visual_note": "巻数と電圧を各行で同じ縮尺の棒で比較。"
+  },
+  "study_electric_basics_rectify.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "76ed9b928c2d7dc37b0ce813905e8bfc8983c9502e4aabab3d304b3505208288",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "交流・全波整流・平滑後を同一尺度で表示。"
+  },
+  "study_electric_basics_rms.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "8e7f521c8e08081cb7507f768d231812cb1a586f4c921b3579e26b278182002a",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "実効値の補助線を正弦波の最大値の1/√2に配置。"
+  },
+  "study_electric_basics_temperature.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "512d866b1c1e5704ea3acaf764408aece90ceb0157e86da12fbd5597a337346a",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "二つのグラフを同じ向きの軸で比較。"
+  },
+  "study_electric_basics_voltage.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "22dad3f79237f3fedf6497dc0f36f0354315d5e1cd7f9537dce948965eeb402a",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "二つの水面の高さと水の流れを分けて示す。"
+  },
+  "study_electric_calc_energy.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "7933601f315313ee09ef97014fd64be61c1e2f99c83531f098e4043bbd04f4ce",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "面積＝電力×時間。縦横の比率と同面積を確認。"
+  },
+  "study_electric_calc_heat.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "10ffade0ffbbdb36c14c6ce67f6237cc737e12109b9678e1d2df8b4603357a84",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "同じ抵抗・通電時間で発熱量1対4を面積で比較。"
+  },
+  "study_electric_calc_mixed.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f718d95a223fdae1c1a4a4ccac243ca22b86437ea5a98751cbb076819b3a658c",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "問いの画面では答えを伏せ、A・B間と枝の接続を明示。"
+  },
+  "study_electric_calc_nodes.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "1f17ef15c952c465cedbdc76ca055e404334178c346169c149224c697d3611f1",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "書籍p.116の6抵抗の接続関係を確認。"
+  },
+  "study_electric_calc_ohm.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "55da5ea6de218094ed113ecdbf92c50375a5b1d2e0206d9d0d80c3c775f7fa15",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "同電圧の電流を1対2の棒で対比。"
+  },
+  "study_electric_calc_parallel.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "8e6a511be2081a00100a170c7b5205588757cceb0718b33f497b626c3a8e9890",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "各枝の抵抗値と電流および合流を確認。"
+  },
+  "study_electric_calc_series.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "0a6b104ce08268cc25917c3f9328873b1f1795c6971e4c92b815024659428c1f",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "3つの直列抵抗を60Ωの抵抗に置換。"
+  },
+  "study_electric_calc_split.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "aaff7c4b75a8f89cb639ab9140b5ce495784809bed3f9043d807f2dc28456f6c",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "90Vの30対60と3Aの2対1の比例幅。"
+  },
+  "study_electric_calc_units.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ae847365e80608b7adf9de5c440c50df38f0b7ea5e2ddb483e921b8ae10e55e9",
+    "style": "concept",
+    "subject": "formula",
+    "visual_note": "mAとkVへの換算の向きと数値を確認。"
+  },
+  "study_electric_control_cam.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "efa09d941c5f0ccdb4da1dfbf93fb43195eb70ebc2dd72ed3c5b673a0c65b463",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "カム、固定スイッチと接触器を分けて表示。"
+  },
+  "study_electric_control_chatter.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "619450f5ee0334d8921675009e436600b720580c8bc2751597ba180c669aaa3c",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "コイルと主接点の場所、低電圧による吸引不足を表示。"
+  },
+  "study_electric_control_coast.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "671aecbfdb83ba9929ab5412833948a056604aea67d4353b4bd764ec7b2a4a1d",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "両位置での電動機とブレーキの状態を対比。"
+  },
+  "study_electric_control_combined.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e3f7ec23805008d85359eed31b049c0e843868f366f5e13fa854d2dedaf37ab9",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "半間接制御における一次・二次側を別の行で示す。"
+  },
+  "study_electric_control_drum.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "9ef33ceefc540661c9e7c0c15ecee99ddd32e504e99df29d91b2e1776db49113",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "セグメントと固定フィンガーの引出線を確認。"
+  },
+  "study_electric_control_handle.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "b3fb5bcd0252286ccd01139acba368b96b49a08de30f7a08e7b5df8bcfee336e",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "クランク・レバーと両方向のノッチを比較。"
+  },
+  "study_electric_control_order.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "42bf15dbf5824adbbcc69ee1d93d813812d862032dac6b60873957316170c1d9",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "遮断器と接触器の開閉順序を確認。"
+  },
+  "study_electric_control_panels.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "94b69bbbcd11d52baf89b8b2ec78fd387f371857d426b523191c42ede321e51d",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "共用保護盤の筐体と配電先の関係を示す。"
+  },
+  "study_electric_control_pendant.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f3cb12c114a6f82f883311e1d3a7702259ca6eb1178030b96967da49b98dbed9",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "有線ペンダントの引込ケーブルと無線操作器を確認。"
+  },
+  "study_electric_control_protect.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "494a11e662a85b7dd699116a4b47e422dfe70be52f42fe5e60ff874fd3548273",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "遮断器の外観と、サーマルリレーの検出機能を区別。"
+  },
+  "study_electric_control_resistor.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "0c207cb45678ab7fef7590414c906c9b1e33e2d37376b512730679536cc0db5d",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "金属の格子抵抗体と離して支える構造を表示。"
+  },
+  "study_electric_control_response.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "5f7b98862e4d2a5384fc0b4d58644830a44b39992e9b851249c8f951b0f96535",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "正常・加速しない場合の判断を対比。"
+  },
+  "study_electric_control_roles.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "bcecf7fb331759e1298f1762341e0ecd8f1a79bf57b5ed5399cecbc8254b69a3",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "扉の既存のたとえを導入へ移動。"
+  },
+  "study_electric_control_zero.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "94631613717bfa5ffd34c20f4c6ddf048a17419eba92cbab75554f6b84934991",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "ゼロ判定を3入力、他の条件を省略した例で示す。"
+  },
+  "study_electric_intro_exam_table.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "1cc28c44c6052b48316839bd92696165287ce7f0a971f83da653ccb02a98a9e6",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "p.112の星と選択肢数の意味を字の大きさと二列で表示。"
+  },
+  "study_electric_intro_water.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "adb84614f1b6fe6d1d2348b0b6a6074001a4bd88956773bfe51b7fa698d26fb9",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "水位差・一定時間の流量・管の狭まりを別々に表現。"
+  },
+  "study_electric_intro_winch_3d.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "dbf6c525c4ad26c3e8aadebef97630ee21d8386d31dd52f569b075ba28d0c2e8",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "電動機・減速機・巻上げドラムの軸のつながりと下がるロープを確認。"
+  },
+  "study_electric_service_brake.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "8e87db3fb070452b16d6be8dbe130dc98a6636dd1db71d7f609b2403584b3838",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ドラム左右のシューとリンク、押上機を示す。"
+  },
+  "study_electric_service_classes.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3b70f8ab48a04cdcc81f33ab49d9984ce225ec8e36d1aee999c867b1f7348443",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "段むき断面で導体と芯線の被覆を確認。"
+  },
+  "study_electric_service_collector.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3287fa8b34a632eb52ce1cdee482e50cf620e92e1c2deb9a0fd304514b749a72",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "導体と集電子の当たりを既存3D図で確認。"
+  },
+  "study_electric_service_ct.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "35753fa647aba6840fcf704b7cd68ab7b3c8c99c4bae37dd1a0ca9a558903496",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "例題の比だけを示し、設問の解答は開示しない。"
+  },
+  "study_electric_service_ground.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "259a31ff51a969e0b6b6760deed76cefca4bcff869a5831eaa73a2c18c89b30e",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "機器の絶縁・接地と電源に戻る経路を区別。"
+  },
+  "study_electric_service_insulation.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ca1b59cd96fefcfe5c32034c0d759f4d8269017d84b2fa294d6f8be535de14cd",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "電圧を一定とした絶縁抵抗の比較。数値は例示。"
+  },
+  "study_electric_service_lock.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "b67d9af92676b46c8c1806706549f123cd783e1e99f877e6743ea49ff70c87ec",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "施錠された電源ハンドルと注意札の例。"
+  },
+  "study_electric_service_materials.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "48a83912eb62c2dcad784d13bf43b5ee9ee5e85647ec11e1a68039d7b99a9aa3",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "材質と積層端面を確認。"
+  },
+  "study_electric_service_megger.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "23fc2bb7f77788df67343336ce4c52c6bdd319d9473408f3c191a30f997a499b",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "端子と金属外被の2点を標準3D図で区別。"
+  },
+  "study_electric_service_skin.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "623d45c93223395073d69009baddd13e533f98aa4a62f3b965558987ee8e27f4",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "皮膚抵抗の比較。内部抵抗は別の値であることを本文で明記。"
+  },
+  "study_electric_service_spark.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f091a345ccf74b51b2ff8becc6ba5e8947fc807a9ec8144cb05a52fe9a82ad57",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ナイフスイッチの刃と接触部の位置を確認。"
   },
   "study_law_assembly_zone_20261219.svg": {
     "checks": [
@@ -51,6 +701,19 @@
     "subject": "worksite",
     "visual_note": "柵・支持架台・人員配置が分離し、本文は図外の余白に収まる。"
   },
+  "study_law_daily_inspection_points_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "a322db8b7f0667a88ab9f7294a6ca37ae6bdd1943812f39922b06b33d1258a18",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "同じ横行レール・ランウェイ・ロープ経路が判読でき、確認事項は図直後の表に集約。"
+  },
   "study_law_guard_permission_20261219.svg": {
     "checks": [
       "reference_match",
@@ -63,6 +726,19 @@
     "style": "standard-3d",
     "subject": "component",
     "visual_note": "橙の覆いと内部機構を対比。図外の説明で許可と復旧を区別。"
+  },
+  "study_law_inspection_records_repairs.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3c0fe7984988354b828e26fc070770ad075b2c2eaee7220243aea1149711c3bb",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "検査記録の用紙と停止した機械の補修例を並べ、記録期間と始業前点検を含む補修の条件を区別。"
   },
   "study_law_load_angle_signal_20261219.svg": {
     "checks": [
@@ -77,6 +753,32 @@
     "subject": "worksite",
     "visual_note": "傾いたジブと合図者が同時に見え、文字は人物にかからない。"
   },
+  "study_law_monthly_cable.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "39342aceda528edee7ce8f3b15225faf2f4b2c32607d9da6a28593c7a7271828",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ロープの端の固定部と、ウインチの台座・固定ボルトを別々に確認できる。"
+  },
+  "study_law_monthly_parts.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "af27e7966e8a44fc055d6e8fcb74452865bdfaa5f7abc289fbf190c2ba43edb1",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "制動機・警報灯、配電盤、ロープ・チェーン、フックを見分け、異常と損傷の二段に対応。"
+  },
   "study_law_overload_steps_20261219.svg": {
     "checks": [
       "reference_match",
@@ -89,6 +791,19 @@
     "style": "standard-3d",
     "subject": "worksite",
     "visual_note": "機体・荷・作業者を別位置に配置。原則と特例の説明を分離。"
+  },
+  "study_law_parallel_crane_repairs_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "19a5809b07e5fb30ab214210bd2edfc3c013839cfc8b5eedcb51586b38504c73",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "共通のレールを手前から奥までたどり、手前の機体の歩道に立つ作業者と、無人の奥の機体を区別。"
   },
   "study_law_personnel_platform_20261219.svg": {
     "checks": [
@@ -129,6 +844,97 @@
     "subject": "clearance",
     "visual_note": "両方の寸法線の上端は配管下面、下端は機体最高部と歩道床。"
   },
+  "study_law_qual_docs.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "011caf9557ee76fdb01fdac7ff382c5d61b1a6c359ad88a614fa829f76468dd0",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "滅失・損傷と氏名変更を別行で各申請書に対応させた。"
+  },
+  "study_law_qual_floor.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "5f4f90327ec634548d2e4ee02c2e9dbcefdb6c26d80a12e9803cc0200a70ef9e",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "橋桁、横行する台車、ペンダント、床上の運転者を確認。"
+  },
+  "study_law_qual_radio.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "9ee3839676866145d2f51879a496f9f5a45055d94dcd4980770b9600950705f5",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "無線操作器、つり具を確認。基準点と距離・走行横行双方の速度を明記。"
+  },
+  "study_law_qual_return.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "055717b5d708adca7ae8596a65ad1a57a3ac8f80bf5417ed1a6f732a161d9cb3",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "本人申請と処分後を区別し、提出物・宛先・期限を比較。"
+  },
+  "study_law_qual_routes.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "7813d8c493f121697fb5d17f713a8c7201fc476039e7ccb91657a04f33819b41",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "学科から分かれる二経路。1年以内を実技教習経路に表示。"
+  },
+  "study_law_qual_scope.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "aac54346bd60943b2728081f0877ed6bac1e126180fda4a52979b81adca72261",
+    "style": "concept",
+    "subject": "table",
+    "visual_note": "指定書籍p.108の全セルと照合し、異なる2種類の限定免許を別列に表示。"
+  },
+  "study_law_qual_sling.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "93666721718a63c0ae4f885e869571f62e4990c5285de901e84a61aff3fc765e",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "角材上の鋼材とつり具、荷の脇の作業者を確認。"
+  },
   "study_law_relief_valve_20261219.svg": {
     "checks": [
       "reference_match",
@@ -142,6 +948,201 @@
     "subject": "component",
     "visual_note": "断面でばね・弁体・流体を区別。圧力の説明を図の下に分離。"
   },
+  "study_law_renewal_change.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "a91b430f897d0e548885aa271040bfab838bb6b1b4a4bf863c24326761c0dec5",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ガーダを青緑で区別し、別の縮尺でブレーキを図示。"
+  },
+  "study_law_renewal_performance.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c1b337657288679bea77bfa9f70f1b348271fc3d180718a100cc475bee2e41d8",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "つり荷、橋桁と台車を確認。10 tは例として明示。"
+  },
+  "study_law_renewal_prep.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "20068cac0e8134f68b96cc6db2891496fe2ada4fdb006df8de2d552c5a86b4fa",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "荷と玉掛用具を置いた準備場面と、つり荷の下にいない立会者を分けて表示。"
+  },
+  "study_law_renewal_restart.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "9d462a6ec3f46a9ab63b9a505021ac0acb7475a81aff97473f96252bf6dec869",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "静止した接合部の点検と、別場面の天井クレーンの荷重試験を確認。"
+  },
+  "study_law_renewal_return.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f0b048e88289421be232b043617318f273b0c7359e1388a79b4628a2ce433bb9",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "二条件を別々に示し、つり上げ荷重の未満境界、設置者、返還先・時期を確認。"
+  },
+  "study_law_renewal_weights.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "434a9a0decd5a1d371fd5d59321fb25b8a8a865887b1b93ef7a4e6dad5ab6e62",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "3本は共通の原点・尺度で10、12.5、12.7 t。適用条件を本文と照合。"
+  },
+  "study_law_rigging_chain.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "590fe7c78f087e549daa9fb552e0e5ce18e11e66231ddc8574bc7c462c1d2a32",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "製品区分の試験と製造時基準の使用禁止を区別。0.5％以下と5％超の境界を確認。"
+  },
+  "study_law_rigging_check.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "cba67044592f3ff7ce78f278e384aa8a476c27e723fdbba17586b78f2e3272de",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "無負荷の金具を保護具を着けて点検する場面。"
+  },
+  "study_law_rigging_damage.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3b6f5cf7b8feba3c09a08a31346d19c35b0d29308c192531d78cc2ea1e4a7997",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "フックの内側のき裂と繊維の切断を比較。"
+  },
+  "study_law_rigging_efficiency.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "7110f95f6852d27ed75cf2c6fa5e1475b8ce9bb0dea4d7683d44328411ab5bf8",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "同じ原点と尺度で元100、圧縮止め95、アイスプライス16～26 mmで85。"
+  },
+  "study_law_rigging_ends.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "562860dbb54e784c81212104c64ad2ba39fca2ae61a6550e36cecf66b69cd456",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ワイヤの両端のアイと、端のない閉じたチェーンを確認。"
+  },
+  "study_law_rigging_load.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "19e26aa98c18844fbe1395d92dd75382d7be22f81bcf7c3bc801ac73fb1276fd",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ワイヤロープ、フックとシャックル、つりチェーンの順と各基準の対応。"
+  },
+  "study_law_rigging_use.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "fd325d9d963155ef509f2a78f3a6dabf0390f2446f549f620ebe6cc8727ceec1",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "吸着パッド、手動チェーンブロック、鋼板の縁を挟むクランプを確認。"
+  },
+  "study_law_sling_exception_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "bdb7b411afc7350e52047a9de914658a8f63e0bcc22e44247188a30b72561b34",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "鋼板の穴の縁と、橙色のロープが背面から手前へ抜ける経路を比較。"
+  },
+  "study_law_wind_decisions_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ac2b79e6768c9b3dfbc36a4e3a959c449091fdd641f57f368fefc7a02b94ed67",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "風を示す吹き流し、走行レール、ジブを識別。30 m/sの条件を逸走防止の行に限定。"
+  },
   "study_law_workplace_checks_20261219.svg": {
     "checks": [
       "reference_match",
@@ -154,5 +1155,343 @@
     "style": "standard-3d",
     "subject": "worksite",
     "visual_note": "使用場所で検査証を確認する作業者の姿と例外区分を確認。"
+  },
+  "study_motor_principles_ac.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "4983b3977fd54c6fe868d72c5570129ac3379b66bc790cf4739690e4feb7b193",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "三相誘導電動機の外側の固定子巻線と軸付き回転子を確認。"
+  },
+  "study_motor_principles_dc.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3962a7a86143b9e85ed3a35300a1434e21b03afc39c17d971a83d3107b19f0c7",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "界磁巻線、電機子、分割整流子と上側ブラシの引出線を確認。"
+  },
+  "study_motor_principles_disk.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "98c4a49cbd790526b1c01db90156f68a10f72b9f88c09b67756aed600e8e0aec",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "既存のアラゴの円板の作例と機序を対応させた。"
+  },
+  "study_motor_principles_efficiency.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c3d8e6d19484dcb7881f3c57b643273dbd76798753de1f8e08d4983d13cf49b3",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "入力8に対する出力6と損失2を比例幅で表現。"
+  },
+  "study_motor_principles_induction.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "945bf10442b7167e864671e430325291d064d9b4e659edec80ca0fe299bf07e1",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "同じコイルで磁束が変化する区間と一定の区間を比較。"
+  },
+  "study_motor_principles_jobs.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "25f154770b1c6325b05b11d219f7b8819321ac3ef2e28bba77042075f5c8c37b",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "巻上げ装置の電動機、減速機、ドラム、ロープを確認。"
+  },
+  "study_motor_principles_rotors.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "0a1b36604b85c906e42b815c0cb4ecf946fafe80df0207287c8306000a6bfd45",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "かご形の棒と短絡環、巻線形のリング・ブラシ・外部抵抗の引出線を維持。"
+  },
+  "study_motor_principles_series.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "6effa5f35665fd6e11a1df3a4578021f1d5ee9ad060a46b092a9b7d2bb5424d7",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "界磁と電機子の直列接続、軽負荷での過速度を確認。"
+  },
+  "study_motor_principles_slip.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "d68a9238d14afc23b77c712bf806231dfe5e9ac8c696fca4178f1ccd34af2895",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "1000rpmと950rpmの差を5％の比例幅で表現。"
+  },
+  "study_motor_principles_sync.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "d4bd7f91dedf58e5ea5ddcf9d0400df634fa3ff3819f2f7afb936abcb8abf7fb",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "60Hzで2・4・6極に対応する同期速度を同一尺度で比較。"
+  },
+  "study_motor_speed_dynamic.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "6c9f7ae0db3e49731807dd6e3cb7dd426e966814a61298f530e253530770ba7f",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "一次巻線に接続する交流と直流を別の状態として示す。"
+  },
+  "study_motor_speed_eddy.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f16447f0c2734812c055805d60edb6fa413497fcbbd9dc13f3c8308216a8c2dd",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "回転軸上の円板、電磁石の励磁コイルと空隙を確認。"
+  },
+  "study_motor_speed_energy.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "021deb867c33dc9459f8623324d1c19347d45b2604bd629df6d610dc59d88396",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "回生と抵抗制動をエネルギーの行先で比較。"
+  },
+  "study_motor_speed_feedback.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e974614ec3d9d49728f2fa4e34341ff598057e89a3eff09d957ac3af9c059fa7",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "回転速度を検出・比較するフィードバックの経路を表示。"
+  },
+  "study_motor_speed_hydro.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "b76727a807824e8e182cb4220e9e1a7413871e61921ec5e1bb6ad93f484fcc74",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "押上機のロッド・連結腕とドラム外側のシューの位置を確認。"
+  },
+  "study_motor_speed_poles.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "7656146fb8e45dcc50e25dd55a753bf68bc40db521b37f7b4eff40b8e5fe7cc1",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "横棒を2対1の長さにし、同期速度の単位を併記。"
+  },
+  "study_motor_speed_slip.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "8fd27bc723cdad5a85562fce722bc344718c35ec61f029b49e0e9b0772fd6e0e",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "固定端の同期速度を共通にして回転子の速度差を描いた模式比較。"
+  },
+  "study_motor_speed_soft.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "5c53844b730025c3ad37a51ca2bcf41a5ac44bfbdbb6d25ab44e185e32d914a2",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "電流を変える経路と動力を伝える継手を対比。"
+  },
+  "study_motor_speed_start.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e173734fefa99d6e7e7699b98cdcc3c3c5bf50be2dd7976d8a8c4bab8bbbd622",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "既存台車イラストの水面を比較し、大小の加速度を見分ける。"
+  },
+  "study_power_feed_cable.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "649003061815860f6fcf0f4f7ce73f67316654c18d520cdd3b42344b604702b1",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "段むきした外被、絶縁被覆、撚り銅線を区別。"
+  },
+  "study_power_feed_overview.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "76782428b0420b5f77b750d4e6b36c25aed89bee9097a094f647fa3927bcea57",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "直線移動の二方式と回転部での受け渡しを分けた。"
+  },
+  "study_power_feed_profiles.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "fd3f8252a2a95c07bf141403966508d6640daf307574ef4ea005e359c9e30a24",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "丸形の溝の有無、平形・L形・レール形を個別に拡大。"
+  },
+  "study_power_feed_ring.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "232998e90460da8b702d1e393e8fad50067d3e43e29286218e3db05abf83c19d",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "一極を取り出し、連続した周面と接触するブラシを示す。"
+  },
+  "study_power_feed_selection.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f29227d51e5dcdf788ccc25de406b84327521f073ea5d40bbef27e280e60f0b1",
+    "style": "concept",
+    "subject": "graph",
+    "visual_note": "同じ導体・電流・温度での長さと電圧降下の比例を表示。"
+  },
+  "study_power_feed_supports.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "97037d442220a3eb825ae78986ba45d0ea813b7031c1dd1a4eb8ece77db871c7",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "カーテン・ドラム・チェーン・車付き台車の形と動きを比較。"
+  },
+  "study_power_feed_trolley.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "06c3cea4aabb1b2bc68e933566d39a780810de6303e8bfa07f68d9b7d2e7ab74",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "露出導体と金属ダクトの切欠きを比較。"
   }
 }

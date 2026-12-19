@@ -32,6 +32,31 @@ struct CraneAtlasTrivia: Decodable, Identifiable {
     }
 }
 
+struct CraneAtlasSpecifications: Decodable {
+    struct Item: Decodable, Identifiable {
+        let label: String
+        let value: String
+
+        var id: String { label }
+        var isValid: Bool { !label.isEmpty && !value.isEmpty }
+    }
+
+    let type: String
+    let scope: String
+    let items: [Item]
+    let note: String?
+    let sourceName: String
+    let sourceURL: URL
+
+    var isValid: Bool {
+        !type.isEmpty && !scope.isEmpty && !sourceName.isEmpty
+            && sourceURL.scheme == "https" && sourceURL.host?.isEmpty == false
+            && (1...10).contains(items.count)
+            && Set(items.map(\.id)).count == items.count
+            && items.allSatisfy(\.isValid)
+    }
+}
+
 struct CraneAtlasEntry: Decodable, Identifiable {
     let id: String
     let title: String
@@ -40,6 +65,7 @@ struct CraneAtlasEntry: Decodable, Identifiable {
     let details: [CraneAtlasFigure]
     let fieldCase: CraneAtlasFieldCase?
     let trivia: [CraneAtlasTrivia]?
+    let specifications: CraneAtlasSpecifications?
 
     var figures: [CraneAtlasFigure] { [exterior] + details }
 }
@@ -65,6 +91,7 @@ struct CraneAtlasCatalog: Decodable {
             let trivia = entry.trivia ?? []
             return isIdentifier(entry.id) && !entry.title.isEmpty && !entry.subtitle.isEmpty
                 && (entry.fieldCase?.isValid ?? true)
+                && (entry.specifications?.isValid ?? true)
                 && trivia.count <= 8 && Set(trivia.map(\.id)).count == trivia.count
                 && trivia.allSatisfy(\.isValid)
                 && (1...8).contains(entry.details.count)

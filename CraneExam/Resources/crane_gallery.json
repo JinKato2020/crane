@@ -27,7 +27,7 @@
       "trivia": [
         {
           "title": "荷が軽いと、巻き上げは3倍以上速い",
-          "story": "主力機JCC-V720AHは、32トンを巻き上げるときは毎分約32 m。荷が3トン以下なら約118 mまで速くなります。フックを上下できる距離も最大420 mまで伸ばしました。なお、32トンをつれるのは作業半径22.5 mのとき。ジブを寝かせて作業半径を36 mに広げると、定格荷重は17.5トンです。",
+          "story": "重い鉄骨をつるときと軽い荷を運ぶときで、巻上げの速さが自動で変わります。主力機のJCC-V720AHでは、3トン以下の荷なら、32トンを運ぶときの3倍以上の速さです。",
           "sourceName": "IHI技報の機体仕様表",
           "sourceURL": "https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8cf2ed0db71265fd3ce47911e5384c52.pdf#page=3"
         },
@@ -43,7 +43,44 @@
           "sourceName": "大林組の解体手順",
           "sourceURL": "https://www.obayashi.co.jp/solution_technology/detail/skytree06.html"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "ジブクライミングクレーン",
+        "scope": "主力機 JCC-V720AH の仕様",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "IHI運搬機械"
+          },
+          {
+            "label": "施工",
+            "value": "大林組"
+          },
+          {
+            "label": "最大定格荷重",
+            "value": "32 t（作業半径22.5 m）"
+          },
+          {
+            "label": "最大作業半径での定格荷重",
+            "value": "17.5 t（36 m）"
+          },
+          {
+            "label": "揚程",
+            "value": "420 m"
+          },
+          {
+            "label": "巻上速度",
+            "value": "約32 m/分（32 t時）"
+          },
+          {
+            "label": "軽荷重時の巻上速度",
+            "value": "約118 m/分（3 t以下）"
+          }
+        ],
+        "note": "揚程はフックを上下できる距離です。4基のうち3基がこの型式で、残り1基はJCC-V600AIIです。",
+        "sourceName": "IHI技報の仕様表",
+        "sourceURL": "https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8cf2ed0db71265fd3ce47911e5384c52.pdf#page=3"
+      }
     },
     {
       "id": "yokohama-hammerhead",
@@ -87,7 +124,40 @@
           "sourceName": "土木学会の歴史解説",
           "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "定置式電動ジブクレーン（ハンマーヘッド型）",
+        "scope": "横浜港・新港ふ頭に残る実機",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "コーワンス・シェルドン（英国）"
+          },
+          {
+            "label": "設置年",
+            "value": "1914年"
+          },
+          {
+            "label": "最大つり上げ能力",
+            "value": "50 t"
+          },
+          {
+            "label": "アーム全長",
+            "value": "約43 m"
+          },
+          {
+            "label": "旋回半径",
+            "value": "約18 m"
+          },
+          {
+            "label": "機械室上部までの高さ",
+            "value": "30.7 m"
+          }
+        ],
+        "note": "約43 mは金づち形のアーム全体の長さです。",
+        "sourceName": "土木学会の機体資料",
+        "sourceURL": "https://www.jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
+      }
     },
     {
       "id": "liebherr-710-hc-l-singapore",
@@ -111,7 +181,32 @@
           "asset": "atlas_case_singapore_core",
           "caption": "内部クライミングの構造イメージCG。クレーンの塔を建物の中心部に通し、鉄骨の支持枠を介して力を建物に伝えます。建物が高くなるにつれて、クレーンの作業位置も上がります。"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "起伏ジブ式タワークレーン",
+        "scope": "710 HC-L 32/64 Litronic のカタログ仕様",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Liebherr"
+          },
+          {
+            "label": "最大つり上げ能力",
+            "value": "64 t"
+          },
+          {
+            "label": "最大作業半径",
+            "value": "65 m"
+          },
+          {
+            "label": "最大作業半径での能力",
+            "value": "7.2 t"
+          }
+        ],
+        "note": "シンガポールの現場で使ったジブの長さは40 mと45 mです。",
+        "sourceName": "Liebherrの製品仕様",
+        "sourceURL": "https://www.liebherr.com/ja-jp/p/82114-4491033"
+      }
     },
     {
       "id": "liebherr-megamax-southampton",
@@ -135,7 +230,32 @@
           "asset": "atlas_case_southampton_spreader",
           "caption": "スプレッダの構造イメージCG。長方形の吊具をコンテナに重ね、四隅の金具をロックします。つかんだコンテナを持ち上げ、台車で船と岸壁の間を運びます。"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "レール走行式・岸壁コンテナクレーン（STS）",
+        "scope": "サウサンプトン港の現地仕様",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Liebherr"
+          },
+          {
+            "label": "港湾ターミナル",
+            "value": "DP World Southampton"
+          },
+          {
+            "label": "海側への張り出し",
+            "value": "65 m"
+          },
+          {
+            "label": "つり具",
+            "value": "コンテナ用スプレッダ"
+          }
+        ],
+        "note": "張り出しは岸壁側の基準から船の奥へ伸びる水平方向の距離です。",
+        "sourceName": "Liebherrの現場紹介",
+        "sourceURL": "https://www.liebherr.com/es-co/gruas-maritimas/productos/equipamiento-de-puerto/gr%C3%BAas-p%C3%B3rtico-para-la-carga-de-contenedores-5032087"
+      }
     },
     {
       "id": "crawler",
@@ -154,7 +274,28 @@
           "asset": "atlas_mechanics_crawler_detail_20261218",
           "caption": "一枚ずつつながった履板、その内側に並ぶローラー、履帯の上にのぞく分厚い旋回ベアリング。走行体と旋回体が重なる機体下部を、地面すれすれから見る。"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "移動式クレーン（履帯式・格子ブーム）",
+        "scope": "代表機種の仕様例｜Liebherr LR 1300.1 SX",
+        "items": [
+          {
+            "label": "最大つり上げ能力",
+            "value": "300 t（作業半径4.3 m）"
+          },
+          {
+            "label": "主ブーム長",
+            "value": "最大92 m"
+          },
+          {
+            "label": "エンジン出力",
+            "value": "390 kW"
+          }
+        ],
+        "note": "図はこのタイプの構造イメージです。能力はブームの構成や作業半径によって変わります。",
+        "sourceName": "Liebherr LR 1300.1 SXの製品仕様",
+        "sourceURL": "https://www.liebherr.com/en-ie/p/lr1300-5332192"
+      }
     },
     {
       "id": "flat-top-tower",
@@ -173,7 +314,28 @@
           "asset": "atlas_mechanics_tower_detail_20261218",
           "caption": "マストの上に歯付きの旋回リングがのぞく。その上に運転室、機器、点検用の歩廊が密集し、左右にジブが伸びる。長い機体を一か所で支える接合部の見応え。"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "水平ジブ式タワークレーン",
+        "scope": "代表機種の仕様例｜Liebherr 370 EC-B 12 Fibre",
+        "items": [
+          {
+            "label": "最大つり上げ能力",
+            "value": "12 t"
+          },
+          {
+            "label": "最大作業半径",
+            "value": "78 m"
+          },
+          {
+            "label": "最大作業半径での能力",
+            "value": "2.8 t"
+          }
+        ],
+        "note": "図はこのタイプの構造イメージです。水平ジブ上の台車を遠くへ動かすほど、つれる荷は軽くなります。",
+        "sourceName": "Liebherr 370 EC-B 12 Fibreの製品仕様",
+        "sourceURL": "https://www.liebherr.com/en-gb/p/303315-7615739"
+      }
     },
     {
       "id": "ship-to-shore",
@@ -192,7 +354,32 @@
           "asset": "atlas_mechanics_port_detail_20261218",
           "caption": "青いトロリから伸びるワイヤロープが、黄色いスプレッダを支える。四隅のツイストロックがコンテナの隅金具とかみ合い、箱全体をつり上げる。"
         }
-      ]
+      ],
+      "specifications": {
+        "type": "レール走行式・岸壁コンテナクレーン（STS）",
+        "scope": "メーカーの仕様例｜Liebherr Megamax級",
+        "items": [
+          {
+            "label": "海側への張り出し",
+            "value": "53 m超"
+          },
+          {
+            "label": "揚程",
+            "value": "45 m以上"
+          },
+          {
+            "label": "安全使用荷重",
+            "value": "40〜50 t（単体つり）"
+          },
+          {
+            "label": "船幅方向の対応列数",
+            "value": "20列以上"
+          }
+        ],
+        "note": "図はこのタイプの構造イメージです。港によって寸法やつり具の仕様が異なります。",
+        "sourceName": "Liebherrの岸壁クレーン技術資料",
+        "sourceURL": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-%28lcc%29/mcc_ship_to_shore_cranes_sts/liebherr-port-equipment-sts-datasheet-2026-v2.pdf#page=2"
+      }
     }
   ]
 }
