@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="654" viewBox="0 0 860 654" role="img" aria-label="強風時は三つの条件を見分ける">
+<rect x="1" y="1" width="858" height="652" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">強風時は三つの条件を見分ける</text>
+<rect x="34" y="115" width="792" height="151" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="314" y="162" font-size="40" fill="#1762A2" font-weight="700" text-anchor="start">逸走を防ぐ</text>
+<text x="314" y="203" font-size="29" fill="#47617A" font-weight="700" text-anchor="start">屋外の走行クレーン</text>
+<text x="314" y="239" font-size="33" fill="#112D4D" font-weight="700" text-anchor="start">瞬間風速30m/s超のおそれ</text>
+<rect x="34" y="292" width="792" height="151" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="314" y="339" font-size="40" fill="#AF4A24" font-weight="700" text-anchor="start">作業を中止する</text>
+<text x="314" y="380" font-size="29" fill="#47617A" font-weight="700" text-anchor="start">強風で</text>
+<text x="314" y="416" font-size="33" fill="#112D4D" font-weight="700" text-anchor="start">作業に危険が予想される</text>
+<rect x="34" y="469" width="792" height="151" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="314" y="516" font-size="40" fill="#166F69" font-weight="700" text-anchor="start">ジブの損壊を防ぐ</text>
+<text x="314" y="557" font-size="29" fill="#47617A" font-weight="700" text-anchor="start">強風で作業を中止した後</text>
+<text x="314" y="593" font-size="33" fill="#112D4D" font-weight="700" text-anchor="start">ジブが壊れるおそれ</text>
+<rect x="102" y="154" width="139" height="17" fill="#DCEAF2" stroke="#112D4D" rx="3" stroke-width="3"/>
+<path d="M115 174v50m113 -50v50" stroke="#112D4D" stroke-width="7" fill="none"/>
+<circle cx="115" cy="228" r="7" fill="#E6EEF4" stroke="#112D4D" stroke-width="3"/>
+<circle cx="228" cy="228" r="7" fill="#E6EEF4" stroke="#112D4D" stroke-width="3"/>
+<path d="M77 235H269" stroke="#47617A" stroke-width="4" fill="none"/>
+<path d="M45 143L100 143 M89.8 149.3L100 143 89.8 136.7" stroke="#1762A2" stroke-width="5" fill="none"/>
+<path d="M62 174L96 174 M85.8 180.3L96 174 85.8 167.7" stroke="#1762A2" stroke-width="5" fill="none"/>
+<g transform="translate(213 195) scale(0.8)">
+<path d="M9 20V13a13 13 0 0 1 26 0v7" stroke="#166F69" stroke-width="5" fill="none"/>
+<rect x="1" y="20" width="42" height="34" fill="#EAF5F1" stroke="#166F69" rx="6" stroke-width="3"/>
+<circle cx="22" cy="35" r="3" fill="#166F69" stroke="#166F69" stroke-width="3"/>
+</g>
+<path d="M96 331H243 M173 332l38 53" stroke="#112D4D" stroke-width="6" fill="none"/>
+<path d="M173 333v58" stroke="#DBE7EE" stroke-width="3" fill="none"/>
+<rect x="195" y="382" width="45" height="31" fill="#E3EDF4" stroke="#112D4D" rx="4" stroke-width="3"/>
+<path d="M142 374L191 374 M180.8 380.3L191 374 180.8 367.7" stroke="#AF4A24" stroke-width="5" fill="none"/>
+<path d="M80 413Q74 398 84 388M250 388q10 12 5 26" stroke="#AF4A24" stroke-width="4" fill="none"/>
+<path d="M92 583H235 M108 577V510H146L246 562H135" stroke="#112D4D" stroke-width="6" fill="none"/>
+<path d="M117 523l20 41m10 -44 11 31m10 -19 13 26m16 -12 10 14" stroke="#47617A" stroke-width="3" fill="none"/>
+<g transform="translate(207 482) scale(1.1)">
+<path d="M9 20V13a13 13 0 0 1 26 0v7" stroke="#166F69" stroke-width="5" fill="none"/>
+<rect x="1" y="20" width="42" height="34" fill="#EAF5F1" stroke="#166F69" rx="6" stroke-width="3"/>
+<circle cx="22" cy="35" r="3" fill="#166F69" stroke="#166F69" stroke-width="3"/>
+</g>
+</g>
+</svg>

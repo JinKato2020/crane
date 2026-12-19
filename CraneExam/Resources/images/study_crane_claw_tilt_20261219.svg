@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img">
+<rect width="960" height="580" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">熱鋼片を受ける爪と、爪を傾けるロープ</text>
+<path d="M480 110V480" fill="none" stroke="#ccdce8" stroke-width="3"/>
+<path d="M253 131v118" fill="none" stroke="#1464ac" stroke-width="7"/>
+<g transform="translate(239 234) rotate(0 14 15)">
+<path d="M23 0H-36L-107 67v121q0 22 22 22H107l11-25H-78V80L-26 25H23Z" fill="#d5e4f0" stroke="#345674" stroke-width="6"/>
+<rect x="-37" y="14" width="80" height="59" rx="4" fill="#b6cddd" stroke="#345674" stroke-width="4"/>
+<circle cx="14" cy="15" r="12" fill="white" stroke="#345674" stroke-width="4"/>
+<rect x="-64" y="136" width="152" height="48" rx="4" fill="#f7ac7e" stroke="#bb472b" stroke-width="4"/>
+</g>
+<path d="M182 135l0 118" fill="none" stroke="#bb472b" stroke-width="6"/>
+<text x="239" y="541" fill="#102c4b" font-size="36">爪で支える</text>
+<path d="M738 131v118" fill="none" stroke="#1464ac" stroke-width="7"/>
+<g transform="translate(724 234) rotate(38 14 15)">
+<path d="M23 0H-36L-107 67v121q0 22 22 22H107l11-25H-78V80L-26 25H23Z" fill="#d5e4f0" stroke="#345674" stroke-width="6"/>
+<rect x="-37" y="14" width="80" height="59" rx="4" fill="#b6cddd" stroke="#345674" stroke-width="4"/>
+<circle cx="14" cy="15" r="12" fill="white" stroke="#345674" stroke-width="4"/>
+</g>
+<path d="M667 130l12 79" fill="none" stroke="#bb472b" stroke-width="6"/>
+<text x="724" y="541" fill="#102c4b" font-size="36">爪を傾ける</text>
+<text x="139" y="125" fill="#bb472b" font-size="29">傾転ロープ</text>
+<text x="362" y="125" fill="#1464ac" font-size="29">巻上げロープ</text>
+<path d="M861 315a140 140 0 0 1 -62 60m22 -4l-22 4 9 -18" fill="none" stroke="#bb472b" stroke-width="6"/>
+</g>
+</svg>

@@ -2,21 +2,90 @@
   "schema": 2,
   "entries": [
     {
+      "id": "tokyo-skytree-climbing-cranes",
+      "title": "東京スカイツリーを建てた4基",
+      "subtitle": "施工 大林組｜製造 IHI運搬機械",
+      "fieldCase": {
+        "location": "東京・押上｜東京スカイツリー塔体工事",
+        "story": "工事を担ったのは大林組。クレーンはIHI運搬機械製で、JCC-V720AHが3基、JCC-V600AIIが1基です。第1展望台より上では4基すべてを展望台の屋上に置き、2基が地上から鉄骨を揚げ、もう2基が受け取って塔体を組む「中継方式」を採りました。\n\n写真で高い位置に見える2基は、鉄骨を組み立てる担当。塔が伸びるたびにマスト（支柱）を継ぎ足して、自分たちの作業位置を上げました。",
+        "sourceURL": "https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8c69156c92facd4cb1005debd3ccd85c.pdf"
+      },
+      "exterior": {
+        "id": "exterior",
+        "title": "2010年11月、塔体を囲む4基",
+        "asset": "atlas_skytree_cranes_20101103",
+        "caption": "長いマストの左右2基に加え、中央手前と左下にもジブが見えます。先端からつり下がるフックをたどると、4基を見分けやすくなります。2010年11月3日撮影。\n\n写真「Tokyo Sky Tree under construction 20101027-2.jpg」／Namazu-tron（Wikimedia Commons、CC BY-SA 3.0、原画像）\nhttps://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101027-2.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "details": [
+        {
+          "id": "roof-relay-and-removal",
+          "title": "地上と塔体をつないだ、屋上の中継点",
+          "asset": "atlas_skytree_site_20101103",
+          "caption": "建設中の塔の全景です。第1展望台の屋上は地上約375 m。そこが地上から届く鉄骨の受け渡し場所でした。2010年11月3日撮影。\n\n写真「Tokyo Sky Tree under construction 20101103.jpg」／Namazu-tron（Wikimedia Commons、CC BY-SA 3.0、原画像）\nhttps://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101103.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ],
+      "trivia": [
+        {
+          "title": "荷が軽いと、巻き上げは3倍以上速い",
+          "story": "主力機JCC-V720AHは、32トンを巻き上げるときは毎分約32 m。荷が3トン以下なら約118 mまで速くなります。フックを上下できる距離も最大420 mまで伸ばしました。なお、32トンをつれるのは作業半径22.5 mのとき。ジブを寝かせて作業半径を36 mに広げると、定格荷重は17.5トンです。",
+          "sourceName": "IHI技報の機体仕様表",
+          "sourceURL": "https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8cf2ed0db71265fd3ce47911e5384c52.pdf#page=3"
+        },
+        {
+          "title": "建設中のクレーンにも、揺れ止めがあった",
+          "story": "高く伸びた2基のマストは、つなぎ梁で塔体に支えられていました。塔が揺れるとクレーンにも伝わるため、一番上のつなぎ部分に、油の抵抗で揺れを抑える制振ダンパーを装備。大林組の検証では、揺れは方向に応じて3分の1から3分の2程度に抑えられました。",
+          "sourceName": "大林組の制振ダンパー解説",
+          "sourceURL": "https://www.obayashi.co.jp/solution_technology/detail/skytree05.html"
+        },
+        {
+          "title": "最後のクレーンは、どうやって降りた？",
+          "story": "4基はお互いを解体して1基に。最後の大型機で一回り小さなクレーンを組み立て、その小型機で大型機を解体します。OTA-150HNⅡ、OTS-60HNⅡ、OJ-13NⅡと3代かけて小さくし、最後は人の手でばらし、エレベーターで運び出しました。",
+          "sourceName": "大林組の解体手順",
+          "sourceURL": "https://www.obayashi.co.jp/solution_technology/detail/skytree06.html"
+        }
+      ]
+    },
+    {
       "id": "yokohama-hammerhead",
       "title": "横浜港ハンマーヘッドクレーン",
       "subtitle": "横浜・新港ふ頭｜1914年設置・最大50トン",
       "exterior": {
         "id": "exterior",
-        "title": "横浜港で50トンをつり上げた大正時代のクレーン",
+        "title": "船と岸壁の間をつないだ50トン起重機",
         "asset": "atlas_yokohama_hammerhead_20240210",
-        "caption": "1914年に横浜港の新港ふ頭に設置された、日本初の港湾荷役専用クレーン。英国製の電動式で、鋼材など最大50トンの貨物を船と岸壁の間で積み降ろししました。塔の上に水平の腕が伸びた形が、金づちの頭に似ています。実機はハンマーヘッドパークに保存されています。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://creativecommons.org/licenses/by/4.0/"
+        "caption": "地面に固定された鉄骨の塔と、その上に載った水平の腕（ジブ）。遠くから見ると、塔を柄、ジブを頭にした金づちの形です。隣の施設「横浜ハンマーヘッド」の名前もこの機体に由来します。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://commons.wikimedia.org/wiki/File:Yokohama_20240210_122739.jpg\nhttps://creativecommons.org/licenses/by/4.0/"
       },
       "details": [
         {
           "id": "jib",
-          "title": "塔と水平のジブがつくる金づちの形",
+          "title": "真下から見る、水平ジブと赤いフック",
           "asset": "atlas_yokohama_hammerhead_20200120",
-          "caption": "岸壁に固定された鉄骨の塔の上に、長い水平ジブが載っています。\n\n写真「Hammerhead crane 03」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）\nhttps://creativecommons.org/licenses/by-sa/4.0/"
+          "caption": "写真の左側、水平ジブの下に赤いフックが見えます。塔の高さは機械室の上まで約31 m、アーム全長は約43 mです。岸壁から船まで、どう荷を運んだのか想像しながら見上げてみましょう。\n\n写真「YOKOHAMA HAMMERHEAD - Hammerhead crane 03.jpg」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）\nhttps://commons.wikimedia.org/wiki/File:YOKOHAMA_HAMMERHEAD_-_Hammerhead_crane_03.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "fieldCase": {
+        "location": "横浜・新港ふ頭｜現・ハンマーヘッドパーク",
+        "story": "英国コーワンス・シェルドン社製の電動クレーン。新港ふ頭が完成した1914年に、日本初の港湾荷役専用クレーンとして設置されました。2001年まで88年間、横浜港の荷役を支えた実機が、今もふ頭の先端に残っています。",
+        "sourceURL": "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/kowan/2020/20200821165911229.files/0002_20200821.pdf#page=2"
+      },
+      "trivia": [
+        {
+          "title": "沖の船へ、小舟で運んでいた",
+          "story": "以前は、荷を人の手で積み降ろししたり、大きな船が沖にいるときは小舟の「はしけ」に積み替えたりしていました。このクレーンがあると、岸壁に寄せた船に重い鋼材などを直接積み降ろしできます。50トンの力は、荷物の運び方そのものを変えました。",
+          "sourceName": "国土交通省の土木遺産認定資料",
+          "sourceURL": "https://www.pa.ktr.mlit.go.jp/kyoku/03info/03kisya/2018/181003dobokugakkaisennsyoudobokuisann_hammerhead.pdf"
+        },
+        {
+          "title": "関東大震災をしのいだ、見えない足元",
+          "story": "1923年の地震を大きな損傷なく切り抜けた理由の一つが「ニューマチックケーソン基礎」。箱の下部に圧縮空気を送り、水が入るのを防ぎながら掘り進め、箱を地中へ沈めてつくる基礎です。立派な鉄骨の下には、100年以上この機体を支えてきた構造があります。",
+          "sourceName": "土木学会の機体・基礎の記録",
+          "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
+        },
+        {
+          "title": "同時期に輸入された5基で、商業港向けは横浜だけ",
+          "story": "ほかの4基は長崎・呉・佐世保・横須賀に置かれ、艦船に取り付ける重い部品を運びました。横浜の1基は商業貨物の積み降ろしが仕事。同じ金づち形でも、活躍した現場が違います。当時の5基のうち横浜・長崎・佐世保の3基が残っています。",
+          "sourceName": "土木学会の歴史解説",
+          "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
         }
       ]
     },

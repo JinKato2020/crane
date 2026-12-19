@@ -20,6 +20,8 @@ CATALOG = PREFIX + "_manifest.json"
 
 
 def prepare(resources=RES):
+    from figure_style import verify as verify_artwork
+    verify_artwork(resources / "images")
     catalog = json.loads((resources / "_manifest.json").read_bytes())
     check(catalog["appId"] == "crane" and catalog["schema"] == 1, "同梱教材の識別子が不正です")
     files = catalog["files"]
@@ -100,9 +102,11 @@ def verify(catalog):
                                "Cache-Control": "no-store"})
         with urlopen(req, timeout=40) as res:
             return res.read()
+    from figure_style import read as read_style
+    reviewed_images = read_style("reviews.json")
     check(json.loads(read(CATALOG)) == catalog, "配信目録を確認できません")
     for key, entry in catalog["files"].items():
-        if key.endswith(".json") or "study_crane_" in key:
+        if key.endswith(".json") or "study_crane_" in key or Path(key).name in reviewed_images:
             data = read(object_key(key, entry))
             check(matches(entry, data), "公開データの不一致 " + key)
             if key == "content/textbook.json":

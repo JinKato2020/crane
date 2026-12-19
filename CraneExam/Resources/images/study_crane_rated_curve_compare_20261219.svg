@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="591" viewBox="0 0 960 591" role="img">
+<rect width="960" height="591" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">同じ8 tでも、遠くでは過負荷</text>
+<text x="165" y="127" fill="#102c4b" font-size="31">定格荷重〔t〕</text>
+<text x="744" y="126" fill="#bb472b" font-size="31">赤い点線：8 tの荷</text>
+<path d="M153 162v296H888" fill="none" stroke="#345674" stroke-width="5"/>
+<path d="M153 185h356q24 62 62 83q92 53 205 47" fill="none" stroke="#1464ac" stroke-width="9"/>
+<path d="M153 237h624" fill="none" stroke="#bb472b" stroke-width="4" stroke-dasharray="11 9"/>
+<path d="M420 237v221M776 315v143" fill="none" stroke="#8fa7b8" stroke-width="3" stroke-dasharray="8 9"/>
+<text x="119" y="195" fill="#102c4b" font-size="30">10</text>
+<path d="M141 185h12" fill="none" stroke="#345674" stroke-width="4"/>
+<text x="119" y="247" fill="#bb472b" font-size="30">8</text>
+<path d="M141 237h12" fill="none" stroke="#345674" stroke-width="4"/>
+<text x="119" y="325" fill="#102c4b" font-size="30">5</text>
+<path d="M141 315h12" fill="none" stroke="#345674" stroke-width="4"/>
+<circle cx="420" cy="185" r="10" fill="white" stroke="#1464ac" stroke-width="5"/>
+<circle cx="776" cy="315" r="10" fill="white" stroke="#1464ac" stroke-width="5"/>
+<circle cx="420" cy="237" r="8" fill="white" stroke="#bb472b" stroke-width="4"/>
+<circle cx="776" cy="237" r="8" fill="white" stroke="#bb472b" stroke-width="4"/>
+<path d="M420 250v30h-38" fill="none" stroke="#345674" stroke-width="3"/>
+<text x="347" y="330" fill="#1464ac" font-size="34">定格以内</text>
+<path d="M799 240v69m-9 -56l9 -13 9 13m-18 43l9 13 9 -13" fill="none" stroke="#bb472b" stroke-width="4"/>
+<text x="854" y="348" fill="#bb472b" font-size="33">過負荷</text>
+<text x="420" y="501" fill="#102c4b" font-size="31">15</text>
+<text x="776" y="501" fill="#102c4b" font-size="31">35</text>
+<text x="568" y="556" fill="#102c4b" font-size="33">作業半径〔m〕</text>
+</g>
+</svg>

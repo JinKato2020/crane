@@ -16,3 +16,7 @@
 
 - 1.1.1 以降はビルドごとに末尾を1上げる。`python tools/build_version.py` で次の番号を取得し、GitHubのビルド対象コミット件名か手動実行の version に明記する。実際の番号はワークフローがタグで予約する。
 - 開発教材を使う内部テストは件名に `[TestFlight OTA]` を入れるか手動実行で testflight_ota を有効にする。テスト教材は `tools/publish_testflight.py` または「TestFlight 専用教材配信」を使用する。本番配信と混同しない。
+
+## 教材の技術解説画像
+
+機体・部品・作業・寸法はアプリ標準の3D画風に統一する。作画前にアプリ内の `tools/figure_style.py --brief "図のテーマ"` で指示と見本を取得して添付する。棒人間、技術図の2D代用、別画風、文字の重なりは禁止。仕上げはスマホ幅320pxと拡大で照合し、アプリの `docs/figure-style/reviews.json` に記録する。

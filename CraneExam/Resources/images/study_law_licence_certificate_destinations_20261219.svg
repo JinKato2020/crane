@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="468" viewBox="0 0 860 468" role="img" aria-label="免許証の手続きは、誰に出す？">
+<rect x="1" y="1" width="858" height="466" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">免許証の手続きは、誰に出す？</text>
+<rect x="37" y="116" width="786" height="146" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<rect x="37" y="283" width="786" height="146" fill="#EAF5F1" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="72" y="165" font-size="33" fill="#112D4D" font-weight="700" text-anchor="start">再交付・書替え・本人の取消申請</text>
+<text x="72" y="222" font-size="38" fill="#1762A2" font-weight="700" text-anchor="start">交付した局長  または  住所地の局長</text>
+<text x="72" y="332" font-size="33" fill="#112D4D" font-weight="700" text-anchor="start">取消処分を受けた後の返還</text>
+<text x="72" y="389" font-size="42" fill="#166F69" font-weight="700" text-anchor="start">取消しをした局長</text>
+</g>
+</svg>

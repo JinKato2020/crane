@@ -1,0 +1,158 @@
+{
+  "ch2_plate_02_20261129.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e7438230d2695686006289f4a1b14a408edd53f43fc94a4179a1d698084d383b",
+    "style": "standard-3d",
+    "subject": "clearance",
+    "visual_note": "3段の3D実体図を標準図と比較。各段の測定起点・終点と数値を確認。"
+  },
+  "ch2_plate_04_20261129.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "38025f99cb9f08de15e8490f9253df793a0a33ba0748e9841f0948d81c2ff12e",
+    "style": "standard-3d",
+    "subject": "clearance",
+    "visual_note": "フック側上面から上方機器下面までの2端点を確認。上下で方式を分けた。"
+  },
+  "study_crane_overwind_clearance_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "2e525851bef8156a444dcf2483bf30bb0ec873529bad416d9194acd026cf5bc4",
+    "style": "standard-3d",
+    "subject": "clearance",
+    "visual_note": "第2章の3D巻過ぎ図と同じ原図。一般25cmと直働式5cm。"
+  },
+  "study_law_assembly_zone_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "8bf990daf991b4ede67a95d175c44cde2c1e3c8f0d5c410f7702cf76fc292c3f",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "柵・支持架台・人員配置が分離し、本文は図外の余白に収まる。"
+  },
+  "study_law_guard_permission_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "bfa44eeb1ea3e990395a72910577ec919aa0b1e9532328b048c8442a97ec407c",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "橙の覆いと内部機構を対比。図外の説明で許可と復旧を区別。"
+  },
+  "study_law_load_angle_signal_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "2824d32194e3ba4187834c362e79f26854dc57ba9c0b90887c89e050c90d00ce",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "傾いたジブと合図者が同時に見え、文字は人物にかからない。"
+  },
+  "study_law_overload_steps_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "be7426964a905c33b42b3b5db8dcf59a7d802b2fddc67bfc658be147c2928ade",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "機体・荷・作業者を別位置に配置。原則と特例の説明を分離。"
+  },
+  "study_law_personnel_platform_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "7a0610f3f77893e021eb04388b4cdbf976d0e5856a51f35262648ca22c9854e3",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "専用搭乗設備の囲いと人を表示。原則禁止に対する例外と明記。"
+  },
+  "study_law_pipe_answer_20261219.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "4cfbd24e67e16c581ed59bca0e34d7bbc2b686e0812e12a5e3894ab9dd646d4f",
+    "style": "standard-3d",
+    "subject": "clearance",
+    "visual_note": "配管だけが下がる。39cmと183cm、左右の寸法線と結果の位置を確認。"
+  },
+  "study_law_pipe_before_20261219.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "034e04744acff41983247281deda0e5e38353c2b50a7f3e85d6c36227555ef4c",
+    "style": "standard-3d",
+    "subject": "clearance",
+    "visual_note": "両方の寸法線の上端は配管下面、下端は機体最高部と歩道床。"
+  },
+  "study_law_relief_valve_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "8c37ad63f65ad09f5e39be7490b654b454924a94400c741a770cef67465d37c4",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "断面でばね・弁体・流体を区別。圧力の説明を図の下に分離。"
+  },
+  "study_law_workplace_checks_20261219.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "5acd39520bd26f83617cc3d578cf8f9fb2e2975abd563193b2789e1203394683",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "使用場所で検査証を確認する作業者の姿と例外区分を確認。"
+  }
+}

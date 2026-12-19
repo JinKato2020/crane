@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="559" viewBox="0 0 960 559" role="img">
+<rect width="960" height="559" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">同じ位置で、測る向きを変える</text>
+<circle cx="350" cy="315" r="106" fill="#e4ecf2" stroke="#93adbf" stroke-width="3"/>
+<circle cx="420.0" cy="315.0" r="34" fill="#bbcddc" stroke="#6b879d" stroke-width="3"/>
+<circle cx="385.0" cy="375.6217782649107" r="34" fill="#bbcddc" stroke="#6b879d" stroke-width="3"/>
+<circle cx="315.0" cy="375.6217782649107" r="34" fill="#bbcddc" stroke="#6b879d" stroke-width="3"/>
+<circle cx="280.0" cy="315.0" r="34" fill="#bbcddc" stroke="#6b879d" stroke-width="3"/>
+<circle cx="315.0" cy="254.3782217350893" r="34" fill="#bbcddc" stroke="#6b879d" stroke-width="3"/>
+<circle cx="385.0" cy="254.3782217350893" r="34" fill="#bbcddc" stroke="#6b879d" stroke-width="3"/>
+<circle cx="350" cy="315" r="37" fill="#657e94" stroke="#345674" stroke-width="3"/>
+<g transform="rotate(0 350 315)">
+<path d="M200 315H500" fill="none" stroke="#1464ac" stroke-width="6"/>
+<path d="M218 305l18 10 -18 10M482 305l-18 10 18 10" fill="none" stroke="#1464ac" stroke-width="4"/>
+</g>
+<circle cx="164.0" cy="315.0" r="25" fill="white" stroke="#1464ac" stroke-width="4"/>
+<text x="164.0" y="326.0" fill="#1464ac" font-size="30">1</text>
+<circle cx="536.0" cy="315.0" r="25" fill="white" stroke="#1464ac" stroke-width="4"/>
+<text x="536.0" y="326.0" fill="#1464ac" font-size="30">1</text>
+<g transform="rotate(60 350 315)">
+<path d="M200 315H500" fill="none" stroke="#937015" stroke-width="6"/>
+<path d="M218 305l18 10 -18 10M482 305l-18 10 18 10" fill="none" stroke="#937015" stroke-width="4"/>
+</g>
+<circle cx="257.0" cy="153.9192748960944" r="25" fill="white" stroke="#937015" stroke-width="4"/>
+<text x="257.0" y="164.9192748960944" fill="#937015" font-size="30">2</text>
+<circle cx="443.0" cy="476.0807251039056" r="25" fill="white" stroke="#937015" stroke-width="4"/>
+<text x="443.0" y="487.0807251039056" fill="#937015" font-size="30">2</text>
+<g transform="rotate(-60 350 315)">
+<path d="M200 315H500" fill="none" stroke="#b74930" stroke-width="6"/>
+<path d="M218 305l18 10 -18 10M482 305l-18 10 18 10" fill="none" stroke="#b74930" stroke-width="4"/>
+</g>
+<circle cx="257.0" cy="476.0807251039056" r="25" fill="white" stroke="#b74930" stroke-width="4"/>
+<text x="257.0" y="487.0807251039056" fill="#b74930" font-size="30">3</text>
+<circle cx="443.0" cy="153.9192748960944" r="25" fill="white" stroke="#b74930" stroke-width="4"/>
+<text x="443.0" y="164.9192748960944" fill="#b74930" font-size="30">3</text>
+<text x="735" y="257" fill="#102c4b" font-size="38">同じ断面</text>
+<text x="735" y="319" fill="#345674" font-size="34">山から山へ</text>
+<text x="735" y="381" fill="#1464ac" font-size="36">3方向の平均</text>
+</g>
+</svg>

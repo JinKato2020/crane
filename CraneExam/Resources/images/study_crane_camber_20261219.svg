@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="726" viewBox="0 0 960 726" role="img">
+<title>ガーダのキャンバ。荷をつる前とつったときの比較</title>
+<rect width="960" height="726" rx="26" fill="#fff"/>
+<g text-anchor="middle" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" fill="#102c4b">
+  <text text-anchor="middle" x="480" y="62" font-size="46">ガーダのキャンバ</text>
+  <rect x="32" y="95" width="896" height="273" rx="19" fill="#f5f9fc" stroke="#ccdae5" stroke-width="2"/>
+  <rect x="32" y="384" width="896" height="289" rx="19" fill="#f5f9fc" stroke="#ccdae5" stroke-width="2"/>
+  <text text-anchor="middle" x="190" y="145" font-size="36">荷をつる前</text>
+  <text text-anchor="middle" x="207" y="435" font-size="36">荷をつったとき</text>
+  <path d="M129 285h12 M149 285h12 M169 285h12 M189 285h12 M209 285h12 M229 285h12 M249 285h12 M269 285h12 M289 285h12 M309 285h12 M329 285h12 M349 285h12 M369 285h12 M389 285h12 M409 285h12 M429 285h12 M449 285h12 M469 285h12 M489 285h12 M509 285h12 M529 285h12 M549 285h12 M569 285h12 M589 285h12 M609 285h12 M629 285h12 M649 285h12 M669 285h12 M689 285h12 M709 285h12 M729 285h12 M749 285h12 M769 285h12 M789 285h12 M809 285h12 M129 561h12 M149 561h12 M169 561h12 M189 561h12 M209 561h12 M229 561h12 M249 561h12 M269 561h12 M289 561h12 M309 561h12 M329 561h12 M349 561h12 M369 561h12 M389 561h12 M409 561h12 M429 561h12 M449 561h12 M469 561h12 M489 561h12 M509 561h12 M529 561h12 M549 561h12 M569 561h12 M589 561h12 M609 561h12 M629 561h12 M649 561h12 M669 561h12 M689 561h12 M709 561h12 M729 561h12 M749 561h12 M769 561h12 M789 561h12 M809 561h12" stroke="#869bab" stroke-width="4"/>
+  <path d="M145 294Q480 161 815 294L815 273Q480 140 145 273Z" fill="#c0d3e0" stroke="#345674" stroke-width="5"/>
+  <path d="M141 550Q480 601 819 550V571Q480 622 141 571Z" fill="#c0d3e0" stroke="#345674" stroke-width="5"/>
+  <path d="M144 297l-22 27h44zM815 296l-22 28h44zM144 572l-22 28h44zM815 572l-22 28h44z" fill="#345674"/>
+  <path d="M480 280V226" stroke="#ae4127" stroke-width="5"/>
+  <text text-anchor="middle" x="624" y="193" font-size="37" fill="#813622">上向きのそり</text>
+  <path d="M589 202L528 216" fill="none" stroke="#ae4127" stroke-width="3"/>
+  <path d="M480 538V583" stroke="#ae4127" stroke-width="5"/>
+  <text text-anchor="middle" x="634" y="519" font-size="37" fill="#813622">下向きのたわみ</text>
+  <path d="M479 599v18m0 0-38 22m38-22 38 22" fill="none" stroke="#345674" stroke-width="4"/>
+  <rect x="425" y="637" width="110" height="24" rx="4" fill="#64859e" stroke="#345674" stroke-width="4"/>
+  <text text-anchor="middle" x="480" y="708" font-size="30" fill="#4a6275">破線は両端を結んだ基準線。変形を強調した模式図。</text>
+  <path fill="#ae4127" d="M470 233L480 213L490 233Z M470 576L480 596L490 576Z"/>
+</g>
+</svg>

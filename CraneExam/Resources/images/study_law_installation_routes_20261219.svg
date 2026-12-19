@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="574" viewBox="0 0 860 574" role="img" aria-label="同じ2tでも、誰が検査・試験をする？">
+<rect x="1" y="1" width="858" height="572" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">同じ2tでも、誰が検査・試験をする？</text>
+<rect x="32" y="108" width="382" height="126" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="223" y="159" font-size="35" fill="#1762A2" font-weight="700" text-anchor="middle">ジブクレーン</text>
+<text x="223" y="207" font-size="34" fill="#112D4D" font-weight="700" text-anchor="middle">2t は 3t 未満</text>
+<path d="M223 246V280m-10 -11 10 11 10 -11" stroke="#1762A2" stroke-width="5" fill="none"/>
+<text x="223" y="335" font-size="44" fill="#1762A2" font-weight="700" text-anchor="middle">設置報告書</text>
+<path d="M223 360V394m-10 -11 10 11 10 -11" stroke="#1762A2" stroke-width="5" fill="none"/>
+<rect x="32" y="406" width="382" height="140" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="223" y="462" font-size="38" fill="#1762A2" font-weight="700" text-anchor="middle">事業者が試験</text>
+<text x="223" y="514" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">荷重試験と安定度試験</text>
+<rect x="446" y="108" width="382" height="126" fill="#EAF5F1" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="637" y="159" font-size="35" fill="#166F69" font-weight="700" text-anchor="middle">スタッカー式</text>
+<text x="637" y="207" font-size="34" fill="#112D4D" font-weight="700" text-anchor="middle">2t は 1t 以上</text>
+<path d="M637 246V280m-10 -11 10 11 10 -11" stroke="#166F69" stroke-width="5" fill="none"/>
+<text x="637" y="335" font-size="44" fill="#166F69" font-weight="700" text-anchor="middle">設置届</text>
+<path d="M637 360V394m-10 -11 10 11 10 -11" stroke="#166F69" stroke-width="5" fill="none"/>
+<rect x="446" y="406" width="382" height="140" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="637" y="462" font-size="38" fill="#166F69" font-weight="700" text-anchor="middle">署長の落成検査</text>
+<text x="637" y="514" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">合格後に検査証</text>
+</g>
+</svg>

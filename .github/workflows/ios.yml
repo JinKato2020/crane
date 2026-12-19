@@ -64,6 +64,8 @@ jobs:
 
       - name: Verify textbook references and data compatibility
         run: |
+          python3 tools/test_figure_style.py
+          python3 tools/figure_style.py
           python3 tools/test_testflight_ota.py
           python3 tools/verify_textbook_links.py
           python3 tools/verify_exam_quality.py

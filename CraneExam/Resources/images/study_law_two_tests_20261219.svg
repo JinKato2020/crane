@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="513" viewBox="0 0 860 513" role="img" aria-label="定格荷重が10tなら、何tで試す？">
+<rect x="1" y="1" width="858" height="511" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">定格荷重が10tなら、何tで試す？</text>
+<path d="M430 112V489" stroke="#DBE7EE" stroke-width="3" fill="none"/>
+<text x="217" y="139" font-size="37" fill="#1762A2" font-weight="700" text-anchor="middle">荷重試験</text>
+<text x="643" y="139" font-size="37" fill="#AF4A24" font-weight="700" text-anchor="middle">安定度試験</text>
+<text x="217" y="196" font-size="49" fill="#1762A2" font-weight="700" text-anchor="middle">12.5t</text>
+<text x="643" y="196" font-size="49" fill="#AF4A24" font-weight="700" text-anchor="middle">12.7t</text>
+<g transform="translate(39 231)">
+<path d="M28 175H337" stroke="#9AB0C1" stroke-width="4" fill="none"/>
+<rect x="39" y="152" width="86" height="21" fill="#DAE7F0" stroke="#112D4D" rx="4" stroke-width="3"/>
+<rect x="61" y="32" width="35" height="120" fill="#D7E5EF" stroke="#112D4D" rx="4" stroke-width="4"/>
+<path d="M63 148l31-26 -31-24 31-24 -31-24" stroke="#47617A" stroke-width="3" fill="none"/>
+<rect x="50" y="15" width="278" height="28" fill="#DAE7F0" stroke="#112D4D" rx="3" stroke-width="4"/>
+<path d="M55 40l23-22 25 22 25-22 25 22 25-22 25 22 25-22 25 22 25-22 25 22 22-22" stroke="#47617A" stroke-width="2" fill="none"/>
+<rect x="185" y="43" width="36" height="14" fill="#94AABF" stroke="#112D4D" rx="4" stroke-width="3"/>
+<path d="M203 57V97" stroke="#112D4D" stroke-width="3" fill="none"/>
+<rect x="178" y="97" width="50" height="32" fill="#DCE8F1" stroke="#112D4D" rx="3" stroke-width="3"/>
+<path d="M141 80H266m-10 -10 10 10 -10 10 M151 70l-10 10 10 10" stroke="#1762A2" stroke-width="5" fill="none"/>
+<path d="M291 155V102m-9 10 9 -10 9 10" stroke="#1762A2" stroke-width="5" fill="none"/>
+</g>
+<g transform="translate(465 231)">
+<path d="M28 175H337" stroke="#9AB0C1" stroke-width="4" fill="none"/>
+<rect x="39" y="152" width="86" height="21" fill="#DAE7F0" stroke="#112D4D" rx="4" stroke-width="3"/>
+<rect x="61" y="32" width="35" height="120" fill="#D7E5EF" stroke="#112D4D" rx="4" stroke-width="4"/>
+<path d="M63 148l31-26 -31-24 31-24 -31-24" stroke="#47617A" stroke-width="3" fill="none"/>
+<rect x="50" y="15" width="278" height="28" fill="#DAE7F0" stroke="#112D4D" rx="3" stroke-width="4"/>
+<path d="M55 40l23-22 25 22 25-22 25 22 25-22 25 22 25-22 25 22 25-22 25 22 22-22" stroke="#47617A" stroke-width="2" fill="none"/>
+<rect x="283" y="43" width="36" height="14" fill="#94AABF" stroke="#112D4D" rx="4" stroke-width="3"/>
+<path d="M301 57V132" stroke="#112D4D" stroke-width="3" fill="none"/>
+<rect x="276" y="132" width="50" height="32" fill="#DCE8F1" stroke="#112D4D" rx="3" stroke-width="3"/>
+<path d="M258 171V149m-7 8 7 -8 7 8" stroke="#AF4A24" stroke-width="4" fill="none"/>
+<path d="M276 164H262" stroke="#AF4A24" stroke-width="2" fill="none"/>
+</g>
+<text x="217" y="467" font-size="34" fill="#112D4D" font-weight="700" text-anchor="middle">荷をつって動かす</text>
+<text x="643" y="467" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">最も不利な条件で地切り</text>
+</g>
+</svg>

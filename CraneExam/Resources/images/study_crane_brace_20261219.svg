@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="542" viewBox="0 0 960 542" role="img">
+<rect width="960" height="542" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">桁を上から見ると、横の支えが見える</text>
+<text x="480" y="126" fill="#bb472b" font-size="32">走り出すときや止まるときの水平力</text>
+<path d="M260 151v56m-14 -16l14 16 14 -16" fill="none" stroke="#bb472b" stroke-width="8"/>
+<path d="M480 151v56m-14 -16l14 16 14 -16" fill="none" stroke="#bb472b" stroke-width="8"/>
+<path d="M700 151v56m-14 -16l14 16 14 -16" fill="none" stroke="#bb472b" stroke-width="8"/>
+<path d="M90 257l130 139M90 257v139" fill="none" stroke="#7793aa" stroke-width="8"/>
+<path d="M220 257l130 139M220 257v139" fill="none" stroke="#7793aa" stroke-width="8"/>
+<path d="M350 257l130 139M350 257v139" fill="none" stroke="#7793aa" stroke-width="8"/>
+<path d="M480 257l130 139M480 257v139" fill="none" stroke="#7793aa" stroke-width="8"/>
+<path d="M610 257l130 139M610 257v139" fill="none" stroke="#7793aa" stroke-width="8"/>
+<path d="M740 257l130 139M740 257v139" fill="none" stroke="#7793aa" stroke-width="8"/>
+<path d="M870 257V396" fill="none" stroke="#7793aa" stroke-width="8"/>
+<rect x="65" y="220" width="830" height="46" rx="4" fill="#dbeeff" stroke="#1464ac" stroke-width="4"/>
+<rect x="65" y="386" width="830" height="35" rx="4" fill="#ffede3" stroke="#bb472b" stroke-width="4"/>
+<text x="480" y="255" fill="#1464ac" font-size="32">主桁</text>
+<rect x="390" y="374" width="180" height="59" rx="7" fill="#ffede3" stroke="#bb472b" stroke-width="4"/>
+<text x="480" y="416" fill="#bb472b" font-size="34">補桁</text>
+<rect x="351" y="296" width="258" height="54" rx="8" fill="white" stroke="white" stroke-width="1"/>
+<text x="480" y="334" fill="#345674" font-size="31">斜めの筋かい</text>
+<text x="480" y="501" fill="#102c4b" font-size="34">三角形に組むと、横にゆがみにくい</text>
+</g>
+</svg>

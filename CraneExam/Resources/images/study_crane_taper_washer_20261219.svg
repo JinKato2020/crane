@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="501" viewBox="0 0 960 501" role="img">
+<rect width="960" height="501" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">斜めの面でも、ナットがまっすぐ当たる</text>
+<path d="M480 124V468" fill="none" stroke="#d2dde5" stroke-width="3"/>
+<text x="243" y="138" fill="#102c4b" font-size="34">平座金の場合</text>
+<text x="715" y="138" fill="#102c4b" font-size="34">勾配座金の場合</text>
+<path d="M100 236l282 54v57h-282Z" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<rect x="169" y="227" width="144" height="22" rx="3" fill="#ffeedf" stroke="#bb472b" stroke-width="4"/>
+<path d="M172 250h138v25" fill="none" stroke="#bb472b" stroke-width="3"/>
+<rect x="216" y="194" width="50" height="197" rx="2" fill="#b6cbdc" stroke="#345674" stroke-width="4"/>
+<rect x="186" y="183" width="110" height="44" rx="5" fill="#eff4f7" stroke="#345674" stroke-width="4"/>
+<rect x="186" y="347" width="110" height="36" rx="4" fill="#eff4f7" stroke="#345674" stroke-width="4"/>
+<path d="M241 175v224" fill="none" stroke="#92a8b9" stroke-width="2"/>
+<path d="M575 236l282 54v57h-282Z" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<path d="M644 228h144v49.8l-144 -27.6Z" fill="#dbeeff" stroke="#1464ac" stroke-width="5"/>
+<rect x="691" y="194" width="50" height="197" rx="2" fill="#b6cbdc" stroke="#345674" stroke-width="4"/>
+<rect x="661" y="183" width="110" height="44" rx="5" fill="#eff4f7" stroke="#345674" stroke-width="4"/>
+<rect x="661" y="347" width="110" height="36" rx="4" fill="#eff4f7" stroke="#345674" stroke-width="4"/>
+<path d="M716 175v224" fill="none" stroke="#92a8b9" stroke-width="2"/>
+<text x="241" y="449" fill="#bb472b" font-size="33">片側にすき間ができる</text>
+<text x="716" y="449" fill="#1464ac" font-size="33">厚みで傾きを埋める</text>
+</g>
+</svg>

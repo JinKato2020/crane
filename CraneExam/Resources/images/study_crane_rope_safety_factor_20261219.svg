@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img">
+<rect width="960" height="545" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">切れる強さを、かかる力で割る</text>
+<text x="151" y="211" fill="#102c4b" font-size="34">切断荷重</text>
+<text x="151" y="253" fill="#1464ac" font-size="35">60 kN</text>
+<text x="151" y="390" fill="#102c4b" font-size="32">ロープ1本の</text>
+<text x="151" y="431" fill="#102c4b" font-size="32">最大荷重</text>
+<text x="151" y="473" fill="#bb472b" font-size="35">10 kN</text>
+<rect x="297" y="177" width="96" height="97" rx="6" fill="#dceeff" stroke="#1464ac" stroke-width="3"/>
+<text x="345" y="236" fill="#1464ac" font-size="34">10</text>
+<rect x="394" y="177" width="96" height="97" rx="6" fill="#dceeff" stroke="#1464ac" stroke-width="3"/>
+<text x="442" y="236" fill="#1464ac" font-size="34">10</text>
+<rect x="491" y="177" width="96" height="97" rx="6" fill="#dceeff" stroke="#1464ac" stroke-width="3"/>
+<text x="539" y="236" fill="#1464ac" font-size="34">10</text>
+<rect x="588" y="177" width="96" height="97" rx="6" fill="#dceeff" stroke="#1464ac" stroke-width="3"/>
+<text x="636" y="236" fill="#1464ac" font-size="34">10</text>
+<rect x="685" y="177" width="96" height="97" rx="6" fill="#dceeff" stroke="#1464ac" stroke-width="3"/>
+<text x="733" y="236" fill="#1464ac" font-size="34">10</text>
+<rect x="782" y="177" width="96" height="97" rx="6" fill="#dceeff" stroke="#1464ac" stroke-width="3"/>
+<text x="830" y="236" fill="#1464ac" font-size="34">10</text>
+<rect x="297" y="380" width="96" height="97" rx="6" fill="#ffede1" stroke="#bb472b" stroke-width="3"/>
+<text x="345" y="440" fill="#bb472b" font-size="34">10</text>
+<text x="628" y="439" fill="#102c4b" font-size="61">60 ÷ 10 ＝ 6</text>
+</g>
+</svg>

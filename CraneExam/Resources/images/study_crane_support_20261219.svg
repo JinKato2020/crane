@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="586" viewBox="0 0 960 586" role="img">
+<rect width="960" height="586" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">車輪が乗る場所を見比べる</text>
+<path d="M480 104V550" fill="none" stroke="#d2dfe9" stroke-width="3"/>
+<text x="240" y="130" fill="#102c4b" font-size="35">サスペンション式</text>
+<text x="717" y="130" fill="#102c4b" font-size="35">トップランニング式</text>
+<path d="M140 175h200v20H252v108H340v20h-200v-20H228V195H140Z" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<path d="M140 303H228M252 303H340" fill="none" stroke="#bb472b" stroke-width="6"/>
+<path d="M182 278H114V364H366V278H298" fill="none" stroke="#345674" stroke-width="12"/>
+<circle cx="182" cy="278" r="23" fill="#ffe0cd" stroke="#bb472b" stroke-width="5"/>
+<circle cx="182" cy="278" r="7" fill="#bb472b" stroke="#bb472b" stroke-width="2"/>
+<circle cx="298" cy="278" r="23" fill="#ffe0cd" stroke="#bb472b" stroke-width="5"/>
+<circle cx="298" cy="278" r="7" fill="#bb472b" stroke="#bb472b" stroke-width="2"/>
+<rect x="160" y="364" width="160" height="55" rx="10" fill="#dbeeff" stroke="#1464ac" stroke-width="4"/>
+<path d="M240 419v27c-33 22 18 59 25 20" fill="none" stroke="#345674" stroke-width="8"/>
+<path d="M531 332h142v20H614v102H673v20h-142v-20H590V352H531Z" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<rect x="582" y="309" width="40" height="23" rx="2" fill="#ffe0cd" stroke="#bb472b" stroke-width="4"/>
+<circle cx="602" cy="282" r="25" fill="#ffe0cd" stroke="#bb472b" stroke-width="5"/>
+<circle cx="602" cy="282" r="7" fill="#bb472b" stroke="#bb472b" stroke-width="2"/>
+<path d="M761 332h142v20H844v102H903v20h-142v-20H820V352H761Z" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<rect x="812" y="309" width="40" height="23" rx="2" fill="#ffe0cd" stroke="#bb472b" stroke-width="4"/>
+<circle cx="832" cy="282" r="25" fill="#ffe0cd" stroke="#bb472b" stroke-width="5"/>
+<circle cx="832" cy="282" r="7" fill="#bb472b" stroke="#bb472b" stroke-width="2"/>
+<path d="M602 282V241H832V282" fill="none" stroke="#345674" stroke-width="11"/>
+<rect x="642" y="179" width="150" height="61" rx="10" fill="#dbeeff" stroke="#1464ac" stroke-width="4"/>
+<path d="M717 248v27c-33 22 18 59 25 20" fill="none" stroke="#345674" stroke-width="8"/>
+<text x="240" y="544" fill="#1464ac" font-size="32">1本の桁の下に下がる</text>
+<text x="717" y="544" fill="#1464ac" font-size="32">2本の桁の上に乗る</text>
+</g>
+</svg>

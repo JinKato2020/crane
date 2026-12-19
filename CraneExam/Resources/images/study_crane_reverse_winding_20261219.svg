@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="552" viewBox="0 0 960 552" role="img">
+<rect width="960" height="552" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">巻き下げすぎると、逆巻きになる</text>
+<path d="M320 111V475" fill="none" stroke="#d4e0e9" stroke-width="3"/>
+<path d="M640 111V475" fill="none" stroke="#d4e0e9" stroke-width="3"/>
+<text x="159" y="137" fill="#102c4b" font-size="36">巻下げ</text>
+<circle cx="159" cy="217" r="55" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="159" cy="217" r="13" fill="white" stroke="#345674" stroke-width="4"/>
+<path d="M115 166a66 66 0 0 1 88 0m-15 -2l15 2 -2 -15" fill="none" stroke="#bb472b" stroke-width="5"/>
+<path d="M104 217a55 55 0 0 1 110 0v132" fill="none" stroke="#1464ac" stroke-width="8"/>
+<path d="M214 349v15q-17 11 -8 24q10 11 26-4" fill="none" stroke="#1464ac" stroke-width="7"/>
+<path d="M245 286v51m-9 -12l9 12 9 -12" fill="none" stroke="#bb472b" stroke-width="5"/>
+<text x="159" y="506" fill="#102c4b" font-size="31">ロープを払い出す</text>
+<text x="480" y="137" fill="#102c4b" font-size="36">巻下げすぎ</text>
+<circle cx="480" cy="217" r="55" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="480" cy="217" r="13" fill="white" stroke="#345674" stroke-width="4"/>
+<path d="M436 166a66 66 0 0 1 88 0m-15 -2l15 2 -2 -15" fill="none" stroke="#bb472b" stroke-width="5"/>
+<path d="M480 272v149" fill="none" stroke="#1464ac" stroke-width="8"/>
+<circle cx="480" cy="272" r="7" fill="#bb472b" stroke="#bb472b" stroke-width="2"/>
+<path d="M480 421v15q-17 11 -8 24q10 11 26-4" fill="none" stroke="#1464ac" stroke-width="7"/>
+<text x="480" y="506" fill="#102c4b" font-size="31">ロープが出切る</text>
+<text x="800" y="137" fill="#102c4b" font-size="36">逆巻き</text>
+<circle cx="800" cy="217" r="55" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="800" cy="217" r="13" fill="white" stroke="#345674" stroke-width="4"/>
+<path d="M756 166a66 66 0 0 1 88 0m-15 -2l15 2 -2 -15" fill="none" stroke="#bb472b" stroke-width="5"/>
+<path d="M800 272a55 55 0 0 1 -55 -55v115" fill="none" stroke="#1464ac" stroke-width="8"/>
+<circle cx="800" cy="272" r="7" fill="#bb472b" stroke="#bb472b" stroke-width="2"/>
+<path d="M745 332v15q-17 11 -8 24q10 11 26-4" fill="none" stroke="#1464ac" stroke-width="7"/>
+<path d="M714 320v-51m-9 12l9 -12 9 12" fill="none" stroke="#bb472b" stroke-width="5"/>
+<text x="800" y="506" fill="#bb472b" font-size="31">反対側から巻き取る</text>
+</g>
+</svg>

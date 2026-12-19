@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="551" viewBox="0 0 860 551" role="img" aria-label="検査証の満了をまたぐ休止">
+<rect x="1" y="1" width="858" height="549" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">検査証の満了をまたぐ休止</text>
+<rect x="39" y="117" width="363" height="117" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<rect x="458" y="117" width="363" height="117" fill="#EAF5F1" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="220" y="158" font-size="32" fill="#1762A2" font-weight="700" text-anchor="middle">有効期間中に</text>
+<text x="220" y="204" font-size="42" fill="#1762A2" font-weight="700" text-anchor="middle">休止を報告</text>
+<text x="640" y="158" font-size="32" fill="#166F69" font-weight="700" text-anchor="middle">再び使う前に</text>
+<text x="640" y="204" font-size="42" fill="#166F69" font-weight="700" text-anchor="middle">使用再開検査</text>
+<path d="M102 250V309m-10 -11 10 11 10 -11" stroke="#1762A2" stroke-width="5" fill="none"/>
+<path d="M640 250V309m-10 -11 10 11 10 -11" stroke="#166F69" stroke-width="5" fill="none"/>
+<path d="M102 339H430" stroke="#1762A2" stroke-width="7" fill="none"/>
+<path d="M430 339H758" stroke="#166F69" stroke-width="7" fill="none"/>
+<circle cx="102" cy="339" r="8" fill="#1762A2"/>
+<text x="102" y="394" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">9月</text>
+<text x="102" y="434" font-size="29" fill="#47617A" font-weight="700" text-anchor="middle">休止開始</text>
+<circle cx="430" cy="339" r="8" fill="#112D4D"/>
+<text x="430" y="394" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">11月30日</text>
+<text x="430" y="434" font-size="29" fill="#47617A" font-weight="700" text-anchor="middle">検査証満了</text>
+<circle cx="758" cy="339" r="8" fill="#166F69"/>
+<text x="758" y="394" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">翌年1月</text>
+<text x="758" y="434" font-size="29" fill="#47617A" font-weight="700" text-anchor="middle">再使用の予定</text>
+<path d="M102 466v12H758v-12" stroke="#47617A" stroke-width="3" fill="none"/>
+<text x="430" y="518" font-size="29" fill="#47617A" font-weight="700" text-anchor="middle">使わない期間</text>
+</g>
+</svg>

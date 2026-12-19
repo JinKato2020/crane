@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="443" viewBox="0 0 860 443" role="img" aria-label="作業前に見る三つの箇所">
+<rect x="1" y="1" width="858" height="441" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">作業前に見る三つの箇所</text>
+<circle cx="148" cy="132" r="19" fill="#1762A2" stroke="#1762A2" stroke-width="3"/>
+<text x="148" y="143" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="148" y="351" font-size="39" fill="#112D4D" font-weight="700" text-anchor="middle">機能</text>
+<text x="148" y="393" font-size="27" fill="#47617A" font-weight="700" text-anchor="middle">装置が働くか</text>
+<circle cx="430" cy="132" r="19" fill="#1762A2" stroke="#1762A2" stroke-width="3"/>
+<text x="430" y="143" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="430" y="351" font-size="39" fill="#112D4D" font-weight="700" text-anchor="middle">レール</text>
+<text x="430" y="393" font-size="27" fill="#47617A" font-weight="700" text-anchor="middle">通り道の状態</text>
+<circle cx="712" cy="132" r="19" fill="#1762A2" stroke="#1762A2" stroke-width="3"/>
+<text x="712" y="143" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="712" y="351" font-size="39" fill="#112D4D" font-weight="700" text-anchor="middle">ロープ</text>
+<text x="712" y="393" font-size="27" fill="#47617A" font-weight="700" text-anchor="middle">通る箇所の状態</text>
+<path d="M290 112V420 M570 112V420" stroke="#DBE7EE" stroke-width="3" fill="none"/>
+<rect x="73" y="195" width="143" height="22" fill="#DCE8F1" stroke="#112D4D" rx="4" stroke-width="4"/>
+<rect x="120" y="220" width="70" height="33" fill="#DCE8F1" stroke="#112D4D" rx="5" stroke-width="4"/>
+<path d="M127 251v28" stroke="#112D4D" stroke-width="4" fill="none"/>
+<rect x="115" y="271" width="25" height="37" fill="#E9F4F8" stroke="#112D4D" rx="5" stroke-width="3"/>
+<circle cx="127" cy="282" r="3" fill="#1762A2" stroke="#1762A2" stroke-width="3"/>
+<circle cx="127" cy="295" r="3" fill="#1762A2" stroke="#1762A2" stroke-width="3"/>
+<path d="M191 254V273q0 18 15 18q12 0 15-11" stroke="#1762A2" stroke-width="5" fill="none"/>
+<path d="M342 208H518 M342 273H518" stroke="#47617A" stroke-width="6" fill="none"/>
+<rect x="396" y="216" width="68" height="49" fill="#DCE8F1" stroke="#112D4D" rx="4" stroke-width="4"/>
+<rect x="405" y="200" width="13" height="19" fill="#EAF4FB" stroke="#112D4D" rx="3" stroke-width="3"/>
+<rect x="405" y="264" width="13" height="19" fill="#EAF4FB" stroke="#112D4D" rx="3" stroke-width="3"/>
+<rect x="452" y="200" width="13" height="19" fill="#EAF4FB" stroke="#112D4D" rx="3" stroke-width="3"/>
+<rect x="452" y="264" width="13" height="19" fill="#EAF4FB" stroke="#112D4D" rx="3" stroke-width="3"/>
+<path d="M353 298h154m-11 -9 11 9 -11 9" stroke="#1762A2" stroke-width="4" fill="none"/>
+<circle cx="712" cy="238" r="41" fill="#DCE8F1" stroke="#112D4D" stroke-width="3"/>
+<circle cx="712" cy="238" r="14" fill="#FBFDFF" stroke="#112D4D" stroke-width="3"/>
+<path d="M669 197v41a43 43 0 0 0 86 0v-41" stroke="#1762A2" stroke-width="5" fill="none"/>
+<path d="M776 285h-22l-11 -16" stroke="#AF4A24" stroke-width="4" fill="none"/>
+<circle cx="742" cy="268" r="4" fill="#AF4A24" stroke="#AF4A24" stroke-width="3"/>
+</g>
+</svg>

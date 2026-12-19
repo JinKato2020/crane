@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="517" viewBox="0 0 860 517" role="img" aria-label="修理・点検中に防ぐ二つの危険">
+<rect x="1" y="1" width="858" height="515" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">修理・点検中に防ぐ二つの危険</text>
+<path d="M430 114V491" stroke="#DBE7EE" stroke-width="3" fill="none"/>
+<text x="215" y="143" font-size="36" fill="#1762A2" font-weight="700" text-anchor="middle">並置クレーンの修理</text>
+<text x="645" y="143" font-size="36" fill="#166F69" font-weight="700" text-anchor="middle">クレーン上の点検</text>
+<path d="M61 193H375M61 371H375" stroke="#47617A" stroke-width="6" fill="none"/>
+<rect x="89" y="188" width="26" height="188" fill="#D8E7F3" stroke="#112D4D" rx="4" stroke-width="3"/>
+<rect x="78" y="180" width="48" height="23" fill="#B6CEE1" stroke="#112D4D" rx="3" stroke-width="2"/>
+<rect x="78" y="360" width="48" height="23" fill="#B6CEE1" stroke="#112D4D" rx="3" stroke-width="2"/>
+<rect x="81" y="263" width="42" height="24" fill="#B6CEE1" stroke="#112D4D" rx="3" stroke-width="2"/>
+<rect x="284" y="188" width="26" height="188" fill="#D8E7F3" stroke="#112D4D" rx="4" stroke-width="3"/>
+<rect x="273" y="180" width="48" height="23" fill="#B6CEE1" stroke="#112D4D" rx="3" stroke-width="2"/>
+<rect x="273" y="360" width="48" height="23" fill="#B6CEE1" stroke="#112D4D" rx="3" stroke-width="2"/>
+<rect x="276" y="263" width="42" height="24" fill="#B6CEE1" stroke="#112D4D" rx="3" stroke-width="2"/>
+<path d="M228 175V210 M228 354V389" stroke="#AF4A24" stroke-width="9" fill="none"/>
+<path d="M134 277L203 277 M192.8 283.3L203 277 192.8 270.7" stroke="#1762A2" stroke-width="5" fill="none"/>
+<text x="218" y="432" font-size="30" fill="#1762A2" font-weight="700" text-anchor="middle">ストッパーなどで</text>
+<text x="218" y="466" font-size="31" fill="#112D4D" font-weight="700" text-anchor="middle">衝突・接触を防ぐ</text>
+<path d="M489 328H798" stroke="#47617A" stroke-width="7" fill="none"/>
+<rect x="522" y="291" width="250" height="24" fill="#D8E7F3" stroke="#112D4D" rx="4" stroke-width="3"/>
+<circle cx="546" cy="322" r="8" fill="#DEEDF3" stroke="#112D4D" stroke-width="3"/>
+<circle cx="749" cy="322" r="8" fill="#DEEDF3" stroke="#112D4D" stroke-width="3"/>
+<circle cx="564" cy="243" r="11" fill="#DCEAF2" stroke="#112D4D" stroke-width="3"/>
+<path d="M551 242q12 -19 26 0m-28 1h29 M564 255v21m0 -14l-15 14m15 -14l14 12m-14 2l-9 14m9 -14l9 14" stroke="#112D4D" stroke-width="4" fill="none"/>
+<path d="M671 318v51" stroke="#47617A" stroke-width="3" fill="none"/>
+<rect x="655" y="361" width="31" height="38" fill="#D8E7F3" stroke="#112D4D" rx="6" stroke-width="3"/>
+<rect x="608" y="213" width="167" height="55" fill="#FAEEE8" stroke="#AF4A24" rx="7" stroke-width="2"/>
+<text x="691" y="250" font-size="33" fill="#AF4A24" font-weight="700" text-anchor="middle">運転禁止</text>
+<path d="M692 269l-2 63 -13 30" stroke="#AF4A24" stroke-width="3" fill="none"/>
+<text x="645" y="432" font-size="30" fill="#166F69" font-weight="700" text-anchor="middle">運転を禁止し</text>
+<text x="645" y="466" font-size="31" fill="#112D4D" font-weight="700" text-anchor="middle">操作部に表示</text>
+</g>
+</svg>

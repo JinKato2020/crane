@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" role="img" aria-label="床上の運転者は、何について動く？">
+<rect x="1" y="1" width="858" height="518" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">床上の運転者は、何について動く？</text>
+<path d="M430 108V488" stroke="#DBE7EE" stroke-width="3" fill="none"/>
+<text x="216" y="145" font-size="39" fill="#1762A2" font-weight="700" text-anchor="middle">床上操作式</text>
+<text x="644" y="145" font-size="39" fill="#166F69" font-weight="700" text-anchor="middle">床上運転式</text>
+<path d="M50 185V391 M372 185V391" stroke="#91A9BB" stroke-width="6" fill="none"/>
+<path d="M478 185V391 M800 185V391" stroke="#91A9BB" stroke-width="6" fill="none"/>
+<rect x="45" y="253" width="332" height="31" fill="#DCE8F1" stroke="#112D4D" rx="4" stroke-width="3"/>
+<rect x="130" y="245" width="44" height="47" fill="#AAC5D8" stroke="#112D4D" rx="5" stroke-width="3"/>
+<text x="151" y="227" font-size="32" fill="#112D4D" font-weight="700" text-anchor="middle">荷</text>
+<path d="M191 270L330 270 M318.8 276.7L330 270 318.8 263.3" stroke="#1762A2" stroke-width="5" fill="none"/>
+<circle cx="152" cy="325" r="10" fill="#FBFDFF" stroke="#112D4D" stroke-width="3"/>
+<path d="M135 349q17 -22 34 0" stroke="#112D4D" stroke-width="5" fill="none"/>
+<path d="M190 338L330 338 M318.8 344.7L330 338 318.8 331.3" stroke="#1762A2" stroke-width="5" fill="none"/>
+<text x="134" y="383" font-size="27" fill="#47617A" font-weight="700" text-anchor="middle">運転者</text>
+<rect x="473" y="314" width="332" height="31" fill="#DCE8F1" stroke="#112D4D" rx="4" stroke-width="3"/>
+<rect x="473" y="210" width="332" height="31" fill="#F6FBFD" stroke="#9BB2C2" rx="4" stroke-width="3"/>
+<rect x="530" y="308" width="44" height="43" fill="#AAC5D8" stroke="#112D4D" rx="5" stroke-width="3"/>
+<path d="M623 301L623 253 M629.7 264.2L623 253 616.3 264.2" stroke="#166F69" stroke-width="5" fill="none"/>
+<circle cx="741" cy="278" r="10" fill="#FBFDFF" stroke="#112D4D" stroke-width="3"/>
+<path d="M724 302q17 -22 34 0" stroke="#112D4D" stroke-width="5" fill="none"/>
+<path d="M741 265L741 205 M747.7 216.2L741 205 734.3 216.2" stroke="#166F69" stroke-width="5" fill="none"/>
+<text x="742" y="369" font-size="27" fill="#47617A" font-weight="700" text-anchor="middle">運転者</text>
+<text x="218" y="457" font-size="34" fill="#1762A2" font-weight="700" text-anchor="middle">荷の移動に合わせる</text>
+<text x="644" y="457" font-size="32" fill="#166F69" font-weight="700" text-anchor="middle">機体全体の走行に合わせる</text>
+</g>
+</svg>

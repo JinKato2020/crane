@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="567" viewBox="0 0 960 567" role="img">
+<rect width="960" height="567" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">巻き取る長さと、荷が上がる距離</text>
+<path d="M430 109V522" fill="none" stroke="#cfdae5" stroke-width="3"/>
+<text x="215" y="132" fill="#102c4b" font-size="36">ドラムが1回転</text>
+<text x="695" y="132" fill="#102c4b" font-size="33">荷を支えるロープが4本</text>
+<circle cx="213" cy="298" r="85" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<path d="M128 298A85 85 0 1 1 298 298V360" fill="none" stroke="#1464ac" stroke-width="9"/>
+<path d="M128 298H298M128 298l16 -9m-16 9l16 9m154 -9l-16 -9m16 9l-16 9" fill="none" stroke="#345674" stroke-width="4"/>
+<text x="213" y="280" fill="#102c4b" font-size="33">直径 D</text>
+<path d="M133 193Q182 155 237 168m-16 -15l16 15 -21 9" fill="none" stroke="#bb472b" stroke-width="6"/>
+<text x="215" y="467" fill="#1464ac" font-size="34">円周 π × D だけ</text>
+<text x="215" y="511" fill="#102c4b" font-size="33">ロープを巻き取る</text>
+<rect x="473" y="182" width="438" height="20" rx="3" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<rect x="553" y="363" width="232" height="52" rx="9" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<circle cx="505" cy="240" r="40" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<circle cx="505" cy="240" r="6" fill="#345674" stroke="#345674" stroke-width="2"/>
+<circle cx="585" cy="355" r="37" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<circle cx="585" cy="355" r="5" fill="#345674" stroke="#345674" stroke-width="2"/>
+<circle cx="665" cy="241" r="37" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<circle cx="665" cy="241" r="5" fill="#345674" stroke="#345674" stroke-width="2"/>
+<circle cx="745" cy="355" r="37" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<circle cx="745" cy="355" r="5" fill="#345674" stroke="#345674" stroke-width="2"/>
+<path d="M465 240a40 40 0 0 1 80 0v115a40 40 0 0 0 80 0V241a40 40 0 0 1 80 0V355a40 40 0 0 0 80 0V202" fill="none" stroke="#1464ac" stroke-width="7"/>
+<path d="M669 415v12q-24 13 -7 25q14 7 24-8" fill="none" stroke="#345674" stroke-width="6"/>
+<path d="M839 400v-66m-11 14l11 -14 11 14" fill="none" stroke="#bb472b" stroke-width="6"/>
+<circle cx="545" cy="294" r="17" fill="white" stroke="#1464ac" stroke-width="3"/>
+<text x="545" y="303" fill="#1464ac" font-size="24">1</text>
+<circle cx="625" cy="294" r="17" fill="white" stroke="#1464ac" stroke-width="3"/>
+<text x="625" y="303" fill="#1464ac" font-size="24">2</text>
+<circle cx="705" cy="294" r="17" fill="white" stroke="#1464ac" stroke-width="3"/>
+<text x="705" y="303" fill="#1464ac" font-size="24">3</text>
+<circle cx="785" cy="294" r="17" fill="white" stroke="#1464ac" stroke-width="3"/>
+<text x="785" y="303" fill="#1464ac" font-size="24">4</text>
+<text x="695" y="511" fill="#bb472b" font-size="32">荷の上昇は巻取りの 1／4</text>
+</g>
+</svg>

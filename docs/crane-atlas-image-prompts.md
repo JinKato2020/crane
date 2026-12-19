@@ -2,6 +2,10 @@
 
 アプリに収録する画像は機種ごとの一般的な構造を描いた実写調CG。メーカー固有の型式や装備の組合せを示す資料としては扱わない。画像は内蔵の画像生成を使用。
 
+## OTAで写真を差し替える
+
+図鑑の一覧と詳細は、取得した写真の縦横比に合わせて表示する。縦長・横長・正方形への変更は、同じファイル名・拡張子のまま写真を置き換えてOTAで配信できる。新しい名前や別形式の写真に変える場合は、画像を追加し、`crane_gallery.json` の該当する `asset` を拡張子なしの新しいファイル名に変更して一緒に配信する。
+
 ## 構造資料
 
 - [コベルコ建機 クローラクレーンの構造資料](https://www.kobelcocm-global.com/products/cranes/conventional/pdf/c_crane/SL6000.pdf#page=11)
@@ -95,3 +99,12 @@ Wide landscape 3:2 editorial industrial engineering CGI, clear big machinery: a 
 - [写真「Hammerhead crane 03」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）](https://commons.wikimedia.org/wiki/File:YOKOHAMA_HAMMERHEAD_-_Hammerhead_crane_03.jpg)（[ライセンス](https://creativecommons.org/licenses/by-sa/4.0/)）
 - [横浜市の現地解説](https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=62)
 - [土木学会関東支部の認定資料](https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html)
+
+## 東京スカイツリー建設中の実機写真
+
+- [頂部の4基「Tokyo Sky Tree under construction 20101027-2.jpg」](https://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101027-2.jpg)
+- [工事現場の全景「Tokyo Sky Tree under construction 20101103.jpg」](https://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101103.jpg)
+- 写真はいずれも Namazu-tron 撮影、2010年11月3日。原画像を [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) で収録。頂部写真はファイル名の日付と実際の撮影日が異なる。
+- [IHI技報「ジブクライミングクレーン」](https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8c69156c92facd4cb1005debd3ccd85c.pdf) — 機種、基数、荷揚げと建て方の中継。
+- [IHI技報「ビル建設用クライミングクレーン JCC-V720AH」](https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8cf2ed0db71265fd3ce47911e5384c52.pdf) — 主力機の定格荷重、作業半径、揚程。
+- [大林組「タワークレーンの解体」](https://www.obayashi.co.jp/solution_technology/detail/skytree06.html) — 大型機4基と解体用クレーン3機種の手順。

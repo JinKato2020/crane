@@ -2067,11 +2067,13 @@
         "answer",
         "choices",
         "displayNo",
-        "explanation"
+        "explanation",
+        "ref",
+        "refs"
       ],
-      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消",
+      "reason": "正答肢の意味を保ったまま、正解位置の長い規則的な循環を解消 2026-12-19 ケーブルクレーンの内角側の説明に参照を修正。",
       "beforeSHA256": "3894da0f2e1a134e5fadbc0b75816bf899095ec94c637a2ca817570016058595",
-      "afterSHA256": "ba6c1c9377d3ca0bd6713654d50cfa9db91deea2a49d1a70f28a2f2d75a9e019"
+      "afterSHA256": "62fa2909097de5d141fd7842dbc7702ada71f99bdaf22462e0fc73a8bcc49bb9"
     },
     {
       "id": "4-40",
@@ -4337,11 +4339,13 @@
       "id": "9-11",
       "displayNo": 11,
       "fields": [
-        "displayNo"
+        "displayNo",
+        "ref",
+        "refs"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-19 移動先の章別問題と歩道の幅・すき間の参照先を統一。",
       "beforeSHA256": "7937a5686e61ca2f108873d28fd57948c564eaa0ccb55682b34ab8f4f4566336",
-      "afterSHA256": "b774c2c2428e043414c1943c90fc106e071ddc244b9444bf26a877c6e4222952"
+      "afterSHA256": "61e1cbf304b178bbb13589f2d75b7ce29ecfaf61e90f385d2f725b36482f8274"
     },
     {
       "id": "9-12",
@@ -5315,11 +5319,13 @@
       "id": "11-11",
       "displayNo": 11,
       "fields": [
-        "displayNo"
+        "displayNo",
+        "ref",
+        "refs"
       ],
-      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。",
+      "reason": "公式の科目順に合わせた表示番号。保存IDは変更しない。 2026-12-19 移動先の章別問題と歩道の幅・すき間の参照先を統一。",
       "beforeSHA256": "1ceaba332faa5600deec8bf73b549b260a0a33c11f1ae352571e3035bfb23543",
-      "afterSHA256": "739a02c631fadf79bb623f9f85cc9b10833b5990f7e9fdf66045b20926310f40"
+      "afterSHA256": "648b72d16e1325cc51c2f425306db1ed5d9829e25ed4066932fc97af7997cf04"
     },
     {
       "id": "11-12",

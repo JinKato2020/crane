@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="564" viewBox="0 0 960 564" role="img">
+<rect width="960" height="564" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">停電から復旧しても、急に動かない</text>
+<path d="M320 117V475" fill="none" stroke="#cedce5" stroke-width="3"/>
+<path d="M640 117V475" fill="none" stroke="#cedce5" stroke-width="3"/>
+<text x="160" y="145" fill="#102c4b" font-size="35">停電</text>
+<rect x="48" y="319" width="224" height="55" rx="10" fill="#deebf4" stroke="#345674" stroke-width="5"/>
+<circle cx="160" cy="328" r="15" fill="#91adc4" stroke="#345674" stroke-width="4"/>
+<path d="M160 325L223 222" fill="none" stroke="#345674" stroke-width="13"/>
+<circle cx="223" cy="218" r="16" fill="#345674" stroke="#345674" stroke-width="4"/>
+<path d="M160 264v35" fill="none" stroke="#96aebf" stroke-width="2"/>
+<text x="116" y="283" fill="#345674" font-size="27">0</text>
+<text x="160" y="453" fill="#345674" font-size="30">レバーが巻上げ位置</text>
+<text x="480" y="145" fill="#102c4b" font-size="35">電気が戻る</text>
+<rect x="368" y="319" width="224" height="55" rx="10" fill="#deebf4" stroke="#345674" stroke-width="5"/>
+<circle cx="480" cy="328" r="15" fill="#91adc4" stroke="#345674" stroke-width="4"/>
+<path d="M480 325L543 222" fill="none" stroke="#bb472b" stroke-width="13"/>
+<circle cx="543" cy="218" r="16" fill="#bb472b" stroke="#345674" stroke-width="4"/>
+<path d="M480 264v35" fill="none" stroke="#96aebf" stroke-width="2"/>
+<text x="436" y="283" fill="#345674" font-size="27">0</text>
+<text x="480" y="453" fill="#bb472b" font-size="30">停止したまま</text>
+<text x="800" y="145" fill="#102c4b" font-size="35">レバーを戻す</text>
+<rect x="688" y="319" width="224" height="55" rx="10" fill="#deebf4" stroke="#345674" stroke-width="5"/>
+<circle cx="800" cy="328" r="15" fill="#91adc4" stroke="#345674" stroke-width="4"/>
+<path d="M800 325L800 222" fill="none" stroke="#1464ac" stroke-width="13"/>
+<circle cx="800" cy="218" r="16" fill="#1464ac" stroke="#345674" stroke-width="4"/>
+<path d="M800 264v35" fill="none" stroke="#96aebf" stroke-width="2"/>
+<text x="756" y="283" fill="#345674" font-size="27">0</text>
+<text x="800" y="453" fill="#1464ac" font-size="30">主回路を入れられる</text>
+<text x="480" y="526" fill="#102c4b" font-size="34">ゼロに戻してから、改めて運転する</text>
+</g>
+</svg>

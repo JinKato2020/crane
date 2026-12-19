@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img">
+<rect width="960" height="550" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">ワイヤロープの点検で見る3か所</text>
+<path d="M320 122V492" fill="none" stroke="#d6e0e9" stroke-width="3"/>
+<path d="M640 122V492" fill="none" stroke="#d6e0e9" stroke-width="3"/>
+<text x="160" y="140" fill="#102c4b" font-size="31">シーブを通る部分</text>
+<text x="480" y="140" fill="#102c4b" font-size="33">端末の取付部</text>
+<text x="800" y="140" fill="#102c4b" font-size="31">エコライザの周辺</text>
+<circle cx="158" cy="317" r="64" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="158" cy="317" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<path d="M95 436V316a63 63 0 0 1 126 0V436" fill="none" stroke="#1464ac" stroke-width="11"/>
+<path d="M117 268a63 63 0 0 1 83 0" fill="none" stroke="#bb472b" stroke-width="12"/>
+<path d="M480 200v214" fill="none" stroke="#1464ac" stroke-width="13"/>
+<path d="M437 369h86l-22 64h-42Z" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<path d="M480 340v34" fill="none" stroke="#bb472b" stroke-width="12"/>
+<circle cx="480" cy="449" r="10" fill="white" stroke="#345674" stroke-width="5"/>
+<circle cx="800" cy="301" r="51" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="800" cy="301" r="15" fill="white" stroke="#345674" stroke-width="4"/>
+<path d="M750 429V300a50 50 0 0 1 100 0V429" fill="none" stroke="#1464ac" stroke-width="11"/>
+<path d="M760 272a50 50 0 0 1 81 0" fill="none" stroke="#bb472b" stroke-width="12"/>
+<text x="160" y="516" fill="#1464ac" font-size="29">曲げを繰り返す</text>
+<text x="480" y="516" fill="#1464ac" font-size="29">力が集中しやすい</text>
+<text x="800" y="516" fill="#1464ac" font-size="29">掛かっている部分</text>
+</g>
+</svg>

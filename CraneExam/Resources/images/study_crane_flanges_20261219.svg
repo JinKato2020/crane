@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="585" viewBox="0 0 960 585" role="img">
+<title>車輪のフランジとレールの断面</title>
+<rect width="960" height="585" rx="26" fill="#fff"/>
+<g text-anchor="middle" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-weight="700" fill="#102c4b">
+  <text text-anchor="middle" x="480" y="63" font-size="46">車輪のフランジ</text>
+  <text text-anchor="middle" x="480" y="112" font-size="32" fill="#4a6275">車輪とレールの断面（両つばの例）</text>
+  <path d="M240 165H720V371H648V320H312V371H240Z" fill="#c7dbe8" stroke="#345674" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M240 285H312V371H240ZM648 285H720V371H648Z" fill="#ffdccc" stroke="#ae4127" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M338 320H622V364H530V433H626V454H334V433H430V364H338Z" fill="#cbd8e3" stroke="#345674" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M338 321H622" stroke="#17648a" stroke-width="7"/>
+  <text text-anchor="middle" x="480" y="221" font-size="38">車輪</text>
+  <text text-anchor="middle" x="480" y="281" font-size="36" fill="#17648a">踏面</text>
+  <path d="M480 288V311" fill="none" stroke="#17648a" stroke-width="4"/>
+  <text text-anchor="middle" x="815" y="253" font-size="36" fill="#813622">フランジ</text>
+  <path d="M813 269H757L693 331" fill="none" stroke="#ae4127" stroke-width="4"/>
+  <text text-anchor="middle" x="152" y="415" font-size="33" fill="#345674">レール</text>
+  <path d="M223 406H329L385 356" fill="none" stroke="#345674" stroke-width="4"/>
+  <text text-anchor="middle" x="480" y="510" font-size="36">踏面はレール上を転がる</text>
+  <text text-anchor="middle" x="480" y="554" font-size="33" fill="#813622">横にずれると、つばがレールの側面に当たる</text>
+  <path fill="#ae4127" d="M692 319L685 339L705 333Z"/>
+</g>
+</svg>

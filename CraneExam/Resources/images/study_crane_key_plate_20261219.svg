@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="493" viewBox="0 0 960 493" role="img">
+<rect width="960" height="493" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">キー板は、固定軸を押さえる</text>
+<text x="255" y="131" fill="#102c4b" font-size="34">横から見る</text>
+<text x="736" y="131" fill="#102c4b" font-size="34">軸の端から見る</text>
+<path d="M480 109V464" fill="none" stroke="#d2dde5" stroke-width="3"/>
+<path d="M62 204h286v40H140v120h208v18H62Z" fill="#dce8f0" stroke="#345674" stroke-width="5"/>
+<path d="M140 244h206v22h35v-22h57v120H140Z" fill="#bfd2e1" stroke="#345674" stroke-width="5"/>
+<rect x="348" y="185" width="31" height="80" rx="3" fill="#ffdfc9" stroke="#bb472b" stroke-width="5"/>
+<path d="M390 319h61m-13 -12l13 12 -13 12" fill="none" stroke="#1464ac" stroke-width="6"/>
+<text x="257" y="445" fill="#1464ac" font-size="32">溝で抜け出しを止める</text>
+<rect x="553" y="191" width="366" height="201" rx="9" fill="#f0f6fa" stroke="#345674" stroke-width="4"/>
+<circle cx="736" cy="308" r="89" fill="#bfd2e1" stroke="#345674" stroke-width="4"/>
+<rect x="590" y="203" width="292" height="41" rx="4" fill="#ffdfc9" stroke="#bb472b" stroke-width="5"/>
+<circle cx="629" cy="225" r="9" fill="white" stroke="#bb472b" stroke-width="4"/>
+<circle cx="843" cy="225" r="9" fill="white" stroke="#bb472b" stroke-width="4"/>
+<text x="736" y="351" fill="#102c4b" font-size="33">固定軸</text>
+<text x="735" y="445" fill="#bb472b" font-size="32">キー板はボルトで固定</text>
+</g>
+</svg>

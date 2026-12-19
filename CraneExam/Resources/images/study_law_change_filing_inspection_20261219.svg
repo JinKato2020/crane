@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="523" viewBox="0 0 860 523" role="img" aria-label="変更届と変更検査は、工事の前と後">
+<rect x="1" y="1" width="858" height="521" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">変更届と変更検査は、工事の前と後</text>
+<text x="225" y="132" font-size="37" fill="#1762A2" font-weight="700" text-anchor="middle">構造部分</text>
+<text x="225" y="174" font-size="28" fill="#47617A" font-weight="700" text-anchor="middle">ガーダ・ジブ・脚・塔など</text>
+<rect x="34" y="202" width="382" height="103" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="225" y="238" font-size="27" fill="#1762A2" font-weight="700" text-anchor="middle">工事開始の30日前まで</text>
+<text x="225" y="285" font-size="42" fill="#1762A2" font-weight="700" text-anchor="middle">変更届</text>
+<path d="M225 320V365m-10 -11 10 11 10 -11" stroke="#1762A2" stroke-width="5" fill="none"/>
+<rect x="34" y="382" width="382" height="106" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="225" y="419" font-size="26" fill="#47617A" font-weight="700" text-anchor="middle">変更後</text>
+<text x="225" y="465" font-size="39" fill="#112D4D" font-weight="700" text-anchor="middle">変更検査</text>
+<text x="635" y="132" font-size="37" fill="#166F69" font-weight="700" text-anchor="middle">その他の対象部品</text>
+<text x="635" y="174" font-size="28" fill="#47617A" font-weight="700" text-anchor="middle">ブレーキ・ロープなど</text>
+<rect x="444" y="202" width="382" height="103" fill="#EAF5F1" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="635" y="238" font-size="27" fill="#166F69" font-weight="700" text-anchor="middle">工事開始の30日前まで</text>
+<text x="635" y="285" font-size="42" fill="#166F69" font-weight="700" text-anchor="middle">変更届</text>
+<path d="M635 320V365m-10 -11 10 11 10 -11" stroke="#166F69" stroke-width="5" fill="none"/>
+<rect x="444" y="382" width="382" height="106" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="635" y="419" font-size="26" fill="#47617A" font-weight="700" text-anchor="middle">変更後</text>
+<text x="635" y="465" font-size="39" fill="#112D4D" font-weight="700" text-anchor="middle">変更検査の対象外</text>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="840" viewBox="0 0 960 840" role="img">
+<rect width="960" height="840" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">二つの装置は、どこにある？</text>
+<text x="328" y="130" fill="#1464ac" font-size="33">動く台車の上</text>
+<text x="757" y="130" fill="#345674" font-size="33">ガーダ側</text>
+<path d="M50 151H910" fill="none" stroke="#c9d7e2" stroke-width="2"/>
+<text x="480" y="196" fill="#102c4b" font-size="34">クラブトロリ</text>
+<path d="M65 331H913" fill="none" stroke="#345674" stroke-width="5"/>
+<rect x="143" y="270" width="370" height="25" rx="4" fill="#aec7d9" stroke="#345674" stroke-width="4"/>
+<circle cx="189" cy="313" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="189" cy="313" r="4" fill="#345674" stroke="#345674" stroke-width="4"/>
+<circle cx="466" cy="313" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="466" cy="313" r="4" fill="#345674" stroke="#345674" stroke-width="4"/>
+<rect x="565" y="273" width="363" height="56" rx="4" fill="#e7ebee" stroke="#718697" stroke-width="4"/>
+<rect x="168" y="207" width="150" height="62" rx="10" fill="#edf6ff" stroke="#1464ac" stroke-width="4"/>
+<text x="243" y="250" fill="#1464ac" font-size="33">巻上げ</text>
+<rect x="338" y="207" width="150" height="62" rx="10" fill="#fff1e9" stroke="#bb472b" stroke-width="4"/>
+<text x="413" y="250" fill="#bb472b" font-size="33">横行</text>
+<text x="747" y="250" fill="#567087" font-size="30">なし</text>
+<path d="M50 352H910" fill="none" stroke="#c9d7e2" stroke-width="2"/>
+<text x="480" y="397" fill="#102c4b" font-size="34">セミロープトロリ</text>
+<path d="M65 532H913" fill="none" stroke="#345674" stroke-width="5"/>
+<rect x="143" y="471" width="370" height="25" rx="4" fill="#aec7d9" stroke="#345674" stroke-width="4"/>
+<circle cx="189" cy="514" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="189" cy="514" r="4" fill="#345674" stroke="#345674" stroke-width="4"/>
+<circle cx="466" cy="514" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="466" cy="514" r="4" fill="#345674" stroke="#345674" stroke-width="4"/>
+<rect x="565" y="474" width="363" height="56" rx="4" fill="#e7ebee" stroke="#718697" stroke-width="4"/>
+<rect x="253" y="408" width="150" height="62" rx="10" fill="#fff1e9" stroke="#bb472b" stroke-width="4"/>
+<text x="328" y="451" fill="#bb472b" font-size="33">横行</text>
+<rect x="672" y="408" width="150" height="62" rx="10" fill="#edf6ff" stroke="#1464ac" stroke-width="4"/>
+<text x="747" y="451" fill="#1464ac" font-size="33">巻上げ</text>
+<path d="M50 553H910" fill="none" stroke="#c9d7e2" stroke-width="2"/>
+<text x="480" y="598" fill="#102c4b" font-size="34">ロープトロリ</text>
+<path d="M65 733H913" fill="none" stroke="#345674" stroke-width="5"/>
+<rect x="143" y="672" width="370" height="25" rx="4" fill="#aec7d9" stroke="#345674" stroke-width="4"/>
+<circle cx="189" cy="715" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="189" cy="715" r="4" fill="#345674" stroke="#345674" stroke-width="4"/>
+<circle cx="466" cy="715" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="466" cy="715" r="4" fill="#345674" stroke="#345674" stroke-width="4"/>
+<rect x="565" y="675" width="363" height="56" rx="4" fill="#e7ebee" stroke="#718697" stroke-width="4"/>
+<text x="328" y="652" fill="#567087" font-size="30">なし</text>
+<rect x="587" y="609" width="150" height="62" rx="10" fill="#edf6ff" stroke="#1464ac" stroke-width="4"/>
+<text x="662" y="652" fill="#1464ac" font-size="33">巻上げ</text>
+<rect x="757" y="609" width="150" height="62" rx="10" fill="#fff1e9" stroke="#bb472b" stroke-width="4"/>
+<text x="832" y="652" fill="#bb472b" font-size="33">横行</text>
+<text x="480" y="800" fill="#102c4b" font-size="32">セミロープは、二つのうち一方を載せる</text>
+</g>
+</svg>

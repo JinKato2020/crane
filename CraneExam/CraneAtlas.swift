@@ -18,6 +18,20 @@ struct CraneAtlasFieldCase: Decodable {
     }
 }
 
+struct CraneAtlasTrivia: Decodable, Identifiable {
+    let title: String
+    let story: String
+    let sourceName: String
+    let sourceURL: URL
+
+    var id: String { title }
+
+    var isValid: Bool {
+        !title.isEmpty && !story.isEmpty && !sourceName.isEmpty
+            && sourceURL.scheme == "https" && sourceURL.host?.isEmpty == false
+    }
+}
+
 struct CraneAtlasEntry: Decodable, Identifiable {
     let id: String
     let title: String
@@ -25,6 +39,7 @@ struct CraneAtlasEntry: Decodable, Identifiable {
     let exterior: CraneAtlasFigure
     let details: [CraneAtlasFigure]
     let fieldCase: CraneAtlasFieldCase?
+    let trivia: [CraneAtlasTrivia]?
 
     var figures: [CraneAtlasFigure] { [exterior] + details }
 }
@@ -47,8 +62,11 @@ struct CraneAtlasCatalog: Decodable {
         }
 
         guard catalog.entries.allSatisfy({ entry in
-            isIdentifier(entry.id) && !entry.title.isEmpty && !entry.subtitle.isEmpty
+            let trivia = entry.trivia ?? []
+            return isIdentifier(entry.id) && !entry.title.isEmpty && !entry.subtitle.isEmpty
                 && (entry.fieldCase?.isValid ?? true)
+                && trivia.count <= 8 && Set(trivia.map(\.id)).count == trivia.count
+                && trivia.allSatisfy(\.isValid)
                 && (1...8).contains(entry.details.count)
                 && Set(entry.figures.map(\.id)).count == entry.figures.count
                 && entry.figures.allSatisfy { figure in

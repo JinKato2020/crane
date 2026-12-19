@@ -5035,16 +5035,16 @@
         "figImgExp": null,
         "ref": {
           "section": "2-2",
-          "blockID": "2-2-8747b08ac135",
-          "anchor": "立入禁止",
-          "label": "立入禁止(つり荷の下)"
+          "blockID": "2-2-7ebfc1543f70",
+          "anchor": "ケーブルクレーンのロープの内角側",
+          "label": "ケーブルクレーンのロープの内角側"
         },
         "refs": [
           {
             "section": "2-2",
-            "blockID": "2-2-8747b08ac135",
-            "anchor": "立入禁止",
-            "label": "立入禁止(つり荷の下)"
+            "blockID": "2-2-7ebfc1543f70",
+            "anchor": "ケーブルクレーンのロープの内角側",
+            "label": "ケーブルクレーンのロープの内角側"
           }
         ],
         "displayNo": 19

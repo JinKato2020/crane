@@ -231,6 +231,8 @@ def main():
     if args.append:
         save_append(path, original, bank)
     if args.plan or args.publish:
+        from figure_style import verify as verify_artwork
+        verify_artwork(RES / "images")
         release(R2(), banks, RES, args.publish)
     if args.publish:
         verify_public(banks)

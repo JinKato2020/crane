@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img">
+<rect width="960" height="510" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">ブレーキはどこに当てる？</text>
+<path d="M320 136V441" fill="none" stroke="#cbd9e4" stroke-width="3"/>
+<path d="M640 136V441" fill="none" stroke="#cbd9e4" stroke-width="3"/>
+<text x="160" y="135" fill="#102c4b" font-size="36">ブロック式</text>
+<text x="160" y="462" fill="#bb472b" font-size="35">外から押す</text>
+<text x="480" y="135" fill="#102c4b" font-size="36">バンド式</text>
+<text x="480" y="462" fill="#bb472b" font-size="35">帯で締める</text>
+<text x="800" y="135" fill="#102c4b" font-size="36">ディスク式</text>
+<text x="800" y="462" fill="#bb472b" font-size="35">円板を挟む</text>
+<circle cx="160" cy="287" r="75" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="160" cy="287" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<circle cx="480" cy="287" r="75" fill="#e6eef5" stroke="#345674" stroke-width="5"/>
+<circle cx="480" cy="287" r="17" fill="white" stroke="#345674" stroke-width="4"/>
+<path d="M97 234Q57 287 97 340M223 234Q263 287 223 340" fill="none" stroke="#bb472b" stroke-width="14"/>
+<path d="M46 287H76m-9 -9l9 9 -9 9m208 -9h-30m9 -9l-9 9 9 9" fill="none" stroke="#bb472b" stroke-width="5"/>
+<path d="M412 337a84 84 0 1 1 136 0l-23 35m-113 -35l21 34" fill="none" stroke="#bb472b" stroke-width="10"/>
+<path d="M432 383h35m-10 -10l10 10 -10 10m70 -10h-35m10 -10l-10 10 10 10" fill="none" stroke="#bb472b" stroke-width="5"/>
+<rect x="787" y="195" width="26" height="182" rx="2" fill="#e6eef5" stroke="#345674" stroke-width="4"/>
+<rect x="755" y="246" width="32" height="82" rx="5" fill="#ffe3d7" stroke="#bb472b" stroke-width="5"/>
+<rect x="813" y="246" width="32" height="82" rx="5" fill="#ffe3d7" stroke="#bb472b" stroke-width="5"/>
+<path d="M701 287h42m-10 -10l10 10 -10 10m165 -10h-42m10 -10l-10 10 10 10" fill="none" stroke="#bb472b" stroke-width="6"/>
+</g>
+</svg>

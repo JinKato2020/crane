@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="382" viewBox="0 0 860 382" role="img" aria-label="ワイヤロープの使用禁止の境目">
+<rect x="1" y="1" width="858" height="380" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">ワイヤロープの使用禁止の境目</text>
+<rect x="30" y="117" width="380" height="225" fill="#FFF3ED" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="215" y="165" font-size="33" fill="#112D4D" font-weight="700" text-anchor="middle">素線の断線</text>
+<text x="215" y="229" font-size="48" fill="#AF4A24" font-weight="700" text-anchor="middle">10％以上</text>
+<text x="215" y="299" font-size="30" fill="#AF4A24" font-weight="700" text-anchor="middle">10％ちょうどは該当</text>
+<rect x="450" y="117" width="380" height="225" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="635" y="165" font-size="33" fill="#112D4D" font-weight="700" text-anchor="middle">直径の減少</text>
+<text x="635" y="229" font-size="48" fill="#1762A2" font-weight="700" text-anchor="middle">7％を超える</text>
+<text x="635" y="299" font-size="30" fill="#1762A2" font-weight="700" text-anchor="middle">7％ちょうどは対象外</text>
+</g>
+</svg>

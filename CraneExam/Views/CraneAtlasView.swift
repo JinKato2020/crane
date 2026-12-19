@@ -3,6 +3,7 @@ import UIKit
 
 struct CraneAtlasView: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var store: ExamStore
     @State private var catalog: CraneAtlasCatalog?
 
     var body: some View {
@@ -32,19 +33,15 @@ struct CraneAtlasView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("閉じる") { dismiss() } }
             }
         }
-        .task { catalog = CraneAtlasCatalog.load() }
+        .id(store.contentRevision)
+        .task(id: store.contentRevision) { catalog = CraneAtlasCatalog.load() }
     }
 
     private func cover(_ entry: CraneAtlasEntry) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            GeometryReader { geometry in
-                CraneAtlasPhoto(asset: entry.exterior.asset) { photo in
-                    Image(uiImage: photo).resizable().scaledToFit()
-                        .frame(width: geometry.size.width, height: geometry.size.height)
-                        .clipped()
-                }
+            CraneAtlasPhoto(asset: entry.exterior.asset) { photo in
+                CraneAtlasFittedImage(photo: photo)
             }
-            .aspectRatio(1.65, contentMode: .fit)
             .accessibilityHidden(true)
 
             HStack(alignment: .center, spacing: 12) {
@@ -85,6 +82,9 @@ private struct CraneAtlasEntryView: View {
                 if let fieldCase = entry.fieldCase {
                     fieldCaseSection(fieldCase)
                 }
+                if let trivia = entry.trivia, !trivia.isEmpty {
+                    triviaSection(trivia)
+                }
                 ForEach(entry.details) { figure in
                     figureSection(figure)
                 }
@@ -113,9 +113,41 @@ private struct CraneAtlasEntryView: View {
                 .foregroundStyle(Theme.fg)
                 .fixedSize(horizontal: false, vertical: true)
             Link(destination: fieldCase.sourceURL) {
-                Label("メーカー資料・実機写真", systemImage: "arrow.up.right")
+                Label("出典・関連資料", systemImage: "arrow.up.right")
                     .font(.subheadline.weight(.semibold))
                     .frame(minHeight: 44)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func triviaSection(_ trivia: [CraneAtlasTrivia]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("なるほど！")
+                .font(.title3.bold())
+                .foregroundStyle(Theme.fg)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(trivia) { item in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(item.title)
+                        .font(.headline)
+                        .foregroundStyle(Theme.fg)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(item.story)
+                        .font(.body)
+                        .foregroundStyle(Theme.fg)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Link(destination: item.sourceURL) {
+                        Label(item.sourceName, systemImage: "arrow.up.right")
+                            .font(.footnote.weight(.semibold))
+                            .frame(minHeight: 44)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.top, 14)
+                .padding(.bottom, 4)
+                .background(Theme.fg.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -130,8 +162,7 @@ private struct CraneAtlasEntryView: View {
 
             CraneAtlasPhoto(asset: figure.asset) { photo in
                 Button { zoom = ZoomItem(figure: figure, image: photo) } label: {
-                    Image(uiImage: photo).resizable()
-                        .scaledToFit()
+                    CraneAtlasFittedImage(photo: photo)
                         .overlay(alignment: .bottomTrailing) {
                             Image(systemName: "arrow.up.left.and.arrow.down.right")
                                 .font(.system(size: 16, weight: .semibold))
@@ -152,6 +183,18 @@ private struct CraneAtlasEntryView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct CraneAtlasFittedImage: View {
+    let photo: UIImage
+
+    var body: some View {
+        // Use the delivered photograph's displayed dimensions, including its orientation.
+        Image(uiImage: photo)
+            .resizable()
+            .aspectRatio(photo.size, contentMode: .fit)
+            .frame(maxWidth: .infinity)
     }
 }
 

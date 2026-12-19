@@ -620,9 +620,14 @@ struct BlockView: View {
             }
         } else if block.style == "answer" {
             DisclosureGroup(isExpanded: $answerExpanded) {
-                MaskableText(raw: block.text ?? "", size: 16, color: Theme.fg, lineSpacingV: 7)
-                    .environment(\.quizMode, false)
-                    .padding(.top, 12)
+                VStack(alignment: .leading, spacing: 14) {
+                    if answerExpanded, let asset = block.asset {
+                        FigureImageView(assetName: asset, caption: block.caption, thumbMaxHeight: 620)
+                    }
+                    MaskableText(raw: block.text ?? "", size: 16, color: Theme.fg, lineSpacingV: 7)
+                        .environment(\.quizMode, false)
+                }
+                .padding(.top, 12)
             } label: {
                 Label(answerExpanded ? "答えと理由を閉じる" : "答えと理由を見る", systemImage: "checkmark.circle")
                     .font(.body.weight(.semibold))

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="498" viewBox="0 0 860 498" role="img" aria-label="1か所でも、ロープの通し方に注目">
+<rect x="1" y="1" width="858" height="496" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">1か所でも、ロープの通し方に注目</text>
+<path d="M430 112V467" stroke="#DBE7EE" stroke-width="3" fill="none"/>
+<text x="220" y="143" font-size="34" fill="#112D4D" font-weight="700" text-anchor="middle">荷の外側に掛ける</text>
+<text x="640" y="143" font-size="34" fill="#112D4D" font-weight="700" text-anchor="middle">輪に通す</text>
+<path d="M218 187 L246 275 V347" stroke="#112D4D" stroke-width="13" fill="none"/>
+<path d="M218 187 L246 275 V347" stroke="#92BCD5" stroke-width="6" fill="none"/>
+<rect x="66" y="270" width="308" height="74" fill="#DFEBF4" stroke="#112D4D" rx="7" stroke-width="4"/>
+<path d="M68 287H372" stroke="#47617A" stroke-width="3" fill="none"/>
+<path d="M218 187 L193 273 V335 Q193 354 212 354 H232 Q246 354 246 347" stroke="#112D4D" stroke-width="13" fill="none"/>
+<path d="M218 187 L193 273 V335 Q193 354 212 354 H232 Q246 354 246 347" stroke="#92BCD5" stroke-width="6" fill="none"/>
+<text x="220" y="409" font-size="34" fill="#AF4A24" font-weight="700" text-anchor="middle">1か所掛けに該当</text>
+<text x="220" y="459" font-size="33" fill="#112D4D" font-weight="700" text-anchor="middle">荷の下は立入禁止</text>
+<rect x="486" y="270" width="308" height="74" fill="#DFEBF4" stroke="#112D4D" rx="7" stroke-width="4"/>
+<path d="M488 287H792" stroke="#47617A" stroke-width="3" fill="none"/>
+<rect x="628" y="234" width="24" height="36" fill="#B8CEDC" stroke="#112D4D" rx="3" stroke-width="4"/>
+<rect x="610" y="258" width="60" height="12" fill="#B8CEDC" stroke="#112D4D" rx="3" stroke-width="4"/>
+<path d="M655 176 L650 220" stroke="#112D4D" stroke-width="13" fill="none"/>
+<path d="M655 176 L650 220" stroke="#92BCD5" stroke-width="6" fill="none"/>
+<circle cx="640" cy="222" r="29" fill="#B8CEDC" stroke="#112D4D" stroke-width="4"/>
+<circle cx="640" cy="222" r="16" fill="#FBFDFF" stroke="#112D4D" stroke-width="3"/>
+<path d="M625 176 L631 217 Q633 230 642 227 Q648 225 650 220" stroke="#112D4D" stroke-width="13" fill="none"/>
+<path d="M625 176 L631 217 Q633 230 642 227 Q648 225 650 220" stroke="#92BCD5" stroke-width="6" fill="none"/>
+<path d="M673 223 H738" stroke="#166F69" stroke-width="3" fill="none"/>
+<text x="730" y="204" font-size="26" fill="#166F69" font-weight="700" text-anchor="middle">アイボルト</text>
+<text x="640" y="409" font-size="34" fill="#1762A2" font-weight="700" text-anchor="middle">この条件だけ例外</text>
+<text x="640" y="459" font-size="33" fill="#112D4D" font-weight="700" text-anchor="middle">他の5条件も確認</text>
+</g>
+</svg>

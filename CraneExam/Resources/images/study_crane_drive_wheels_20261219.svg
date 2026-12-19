@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="616" viewBox="0 0 960 616" role="img">
+<title>駆動輪と遊動輪。片側サドルを横から見た例</title>
+<rect width="960" height="616" rx="26" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" fill="#102c4b">
+  <text text-anchor="middle" x="480" y="63" font-size="46">駆動輪と遊動輪</text>
+  <text text-anchor="middle" x="480" y="111" font-size="32" fill="#4a6275">片側のサドルを横から見た例</text>
+  <text text-anchor="middle" x="700" y="170" font-size="33" fill="#17648a">機体の進む向き</text>
+  <path d="M543 191H847" fill="none" stroke="#17648a" stroke-width="6"/>
+  <path d="M103 467H857V482H103Z" fill="#bdcbd8" stroke="#345674" stroke-width="4"/>
+  <text text-anchor="middle" x="112" y="448" font-size="30" fill="#345674">レール</text>
+  <rect x="144" y="281" width="672" height="79" rx="12" fill="#c7dbe8" stroke="#345674" stroke-width="5"/>
+  <text text-anchor="middle" x="535" y="329" font-size="40">サドル</text>
+  <rect x="109" y="217" width="130" height="55" rx="12" fill="#ffeddc" stroke="#ae4127" stroke-width="5"/>
+  <path d="M127 230v30m18-30v30m18-30v30m18-30v30m18-30v30m40-16h29" fill="none" stroke="#ae4127" stroke-width="4"/>
+  <rect x="268" y="214" width="95" height="65" rx="12" fill="#ffeddc" stroke="#ae4127" stroke-width="5"/>
+  <path d="M312 269V313Q310 340 257 363" fill="none" stroke="#ae4127" stroke-width="5" stroke-dasharray="8 5"/>
+  <text text-anchor="middle" x="171" y="199" font-size="34" fill="#813622">電動機</text>
+  <text text-anchor="middle" x="316" y="199" font-size="34" fill="#813622">減速機</text>
+  <circle cx="245" cy="404" r="61" fill="#ffe0cd" stroke="#ae4127" stroke-width="6"/>
+  <circle cx="715" cy="404" r="61" fill="#dae9f2" stroke="#345674" stroke-width="6"/>
+  <circle cx="245" cy="404" r="14" fill="#ae4127"/>
+  <circle cx="715" cy="404" r="14" fill="#345674"/>
+  <path d="M201 406A44 44 0 0 1 289 406" fill="none" stroke="#ae4127" stroke-width="4"/>
+  <path d="M671 406A44 44 0 0 1 759 406" fill="none" stroke="#17648a" stroke-width="4"/>
+  <text text-anchor="middle" x="245" y="538" font-size="45" fill="#813622">駆動輪</text>
+  <text text-anchor="middle" x="715" y="538" font-size="45">遊動輪（従動輪）</text>
+  <text text-anchor="middle" x="245" y="586" font-size="35">動力を受けて回る</text>
+  <text text-anchor="middle" x="715" y="586" font-size="35">移動につれて回る</text>
+  <path fill="#17648a" d="M833 177L861 191L833 205Z"/>
+  <path fill="#ae4127" d="M259 350L249 367L270 364Z M279 400L289 419L299 400Z"/>
+  <path fill="#17648a" d="M749 400L759 419L769 400Z"/>
+</g>
+</svg>

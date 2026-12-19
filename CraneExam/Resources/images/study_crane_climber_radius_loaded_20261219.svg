@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="566" viewBox="0 0 960 566" role="img">
+<rect width="960" height="566" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">荷をつると、つり具が遠くへ動くことがある</text>
+<rect x="105" y="450" width="705" height="19" rx="5" fill="#c8d8e5" stroke="#345674" stroke-width="4"/>
+<path d="M193 450V330H225V450M193 405l32 30m0 -60l-32 30m0 -60l32 30" fill="none" stroke="#345674" stroke-width="5"/>
+<path d="M208 330L429 128M225 345L429 128M429 128v289" fill="none" stroke="#1464ac" stroke-width="4" stroke-dasharray="10 9"/>
+<path d="M209 447q18 -61 38 -112Q363 237 493 165" fill="none" stroke="#bb472b" stroke-width="8"/>
+<circle cx="493" cy="165" r="9" fill="white" stroke="#bb472b" stroke-width="4"/>
+<path d="M493 175v113" fill="none" stroke="#bb472b" stroke-width="5"/>
+<rect x="456" y="300" width="74" height="49" rx="6" fill="#ffdfce" stroke="#bb472b" stroke-width="4"/>
+<path d="M493 288v12" fill="none" stroke="#bb472b" stroke-width="6"/>
+<text x="724" y="174" fill="#bb472b" font-size="34">荷をつったとき</text>
+<path d="M579 167h-72" fill="none" stroke="#bb472b" stroke-width="4"/>
+<text x="682" y="111" fill="#1464ac" font-size="31">無負荷の先端</text>
+<path d="M550 105l-104 20" fill="none" stroke="#1464ac" stroke-width="4"/>
+<path d="M429 396h64m-13 -10l13 10 -13 10" fill="none" stroke="#bb472b" stroke-width="5"/>
+<text x="652" y="407" fill="#bb472b" font-size="33">外側へずれる</text>
+<text x="479" y="532" fill="#102c4b" font-size="33">たわんだ後の作業半径で定格荷重を確認</text>
+</g>
+</svg>

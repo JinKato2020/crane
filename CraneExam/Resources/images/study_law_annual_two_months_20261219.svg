@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="437" viewBox="0 0 860 437" role="img" aria-label="年次の荷重試験を省ける時期">
+<rect x="1" y="1" width="858" height="435" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">年次の荷重試験を省ける時期</text>
+<rect x="37" y="116" width="365" height="120" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<rect x="458" y="116" width="365" height="120" fill="#EAF5F1" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="219" y="161" font-size="33" fill="#1762A2" font-weight="700" text-anchor="middle">性能検査の</text>
+<text x="219" y="205" font-size="34" fill="#1762A2" font-weight="700" text-anchor="middle">荷重試験を実施済み</text>
+<text x="640" y="161" font-size="33" fill="#166F69" font-weight="700" text-anchor="middle">検査証の</text>
+<text x="640" y="205" font-size="34" fill="#166F69" font-weight="700" text-anchor="middle">有効期間が満了</text>
+<path d="M219 246V273 M640 246V273" stroke="#47617A" stroke-width="4" fill="none"/>
+<path d="M81 281H430" stroke="#1762A2" stroke-width="7" fill="none"/>
+<path d="M430 281H779" stroke="#166F69" stroke-width="7" fill="none"/>
+<path d="M81 268V295 M779 268V295" stroke="#47617A" stroke-width="3" fill="none"/>
+<circle cx="430" cy="281" r="9" fill="#112D4D" stroke="#112D4D" stroke-width="3"/>
+<text x="211" y="336" font-size="33" fill="#1762A2" font-weight="700" text-anchor="middle">前の2か月以内</text>
+<text x="650" y="336" font-size="33" fill="#166F69" font-weight="700" text-anchor="middle">後の2か月以内</text>
+<path d="M430 301V362" stroke="#112D4D" stroke-width="3" fill="none"/>
+<text x="430" y="405" font-size="34" fill="#112D4D" font-weight="700" text-anchor="middle">年次自主検査の日</text>
+</g>
+</svg>

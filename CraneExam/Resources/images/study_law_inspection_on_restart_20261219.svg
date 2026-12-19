@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="441" viewBox="0 0 860 441" role="img" aria-label="長く使わなかった後の自主検査">
+<rect x="1" y="1" width="858" height="439" fill="#FBFDFF" stroke="#DBE7EE" rx="24" stroke-width="2"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="430" y="71" font-size="41" fill="#112D4D" font-weight="700" text-anchor="middle">長く使わなかった後の自主検査</text>
+<text x="202" y="128" font-size="28" fill="#47617A" font-weight="700" text-anchor="middle">使わない期間</text>
+<text x="618" y="128" font-size="28" fill="#47617A" font-weight="700" text-anchor="middle">再び使うとき</text>
+<rect x="28" y="159" width="354" height="110" fill="#EAF4FB" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<rect x="467" y="159" width="365" height="110" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="205" y="227" font-size="36" fill="#1762A2" font-weight="700" text-anchor="middle">1か月を超える</text>
+<path d="M397 214h55m-12 -10 12 10 -12 10" stroke="#1762A2" stroke-width="4" fill="none"/>
+<text x="650" y="227" font-size="36" fill="#1762A2" font-weight="700" text-anchor="middle">月次自主検査</text>
+<rect x="28" y="300" width="354" height="110" fill="#EAF5F1" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<rect x="467" y="300" width="365" height="110" fill="#FFFFFF" stroke="#DBE7EE" rx="18" stroke-width="2"/>
+<text x="205" y="368" font-size="36" fill="#166F69" font-weight="700" text-anchor="middle">1年を超える</text>
+<path d="M397 355h55m-12 -10 12 10 -12 10" stroke="#166F69" stroke-width="4" fill="none"/>
+<text x="650" y="368" font-size="36" fill="#166F69" font-weight="700" text-anchor="middle">年次自主検査</text>
+</g>
+</svg>

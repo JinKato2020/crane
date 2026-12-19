@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="553" viewBox="0 0 960 553" role="img">
+<rect width="960" height="553" fill="#fff"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" font-weight="700" stroke-linecap="round" stroke-linejoin="round">
+<text x="480" y="60" fill="#102c4b" font-size="40">床から少し浮いたところで止める</text>
+<path d="M480 116V476" fill="none" stroke="#ccdce8" stroke-width="3"/>
+<text x="234" y="128" fill="#102c4b" font-size="35">巻上げる前</text>
+<path d="M234 160v72" fill="none" stroke="#345674" stroke-width="7"/>
+<path d="M234 235c-21 12 -14 34 4 36c15 2 21-6 22-15" fill="none" stroke="#345674" stroke-width="8"/>
+<path d="M234 272q-65 30 -91 95m91 -95q65 30 91 95" fill="none" stroke="#1464ac" stroke-width="6"/>
+<rect x="115" y="367" width="238" height="80" rx="5" fill="#dae9f2" stroke="#345674" stroke-width="4"/>
+<path d="M71 450h326" fill="none" stroke="#688299" stroke-width="5"/>
+<text x="234" y="513" fill="#345674" font-size="34">床が荷を支えている</text>
+<text x="729" y="128" fill="#102c4b" font-size="35">地切りして停止</text>
+<path d="M729 160v67" fill="none" stroke="#345674" stroke-width="7"/>
+<path d="M729 230c-21 12 -14 34 4 36c15 2 21-6 22-15" fill="none" stroke="#345674" stroke-width="8"/>
+<path d="M729 267l-91 67m91 -67l91 67" fill="none" stroke="#1464ac" stroke-width="6"/>
+<rect x="610" y="334" width="238" height="80" rx="5" fill="#dae9f2" stroke="#345674" stroke-width="4"/>
+<path d="M566 450h326" fill="none" stroke="#688299" stroke-width="5"/>
+<text x="729" y="513" fill="#bb472b" font-size="29">荷が水平か・用具がずれていないか</text>
+<path d="M866 422V447m-6 -18l6 -7 6 7m-12 11l6 7 6-7" fill="none" stroke="#bb472b" stroke-width="4"/>
+</g>
+</svg>
