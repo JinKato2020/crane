@@ -25,6 +25,17 @@ struct ChapterPracticeView: View {
                     if byMonth {
                         PaperArchive(exams: earlier)
                     } else {
+                        // 旧版の「すべて」で中断した混合セットは、どちらの絞り込みにも属さない。
+                        ForEach(store.savedQuizzes.filter { $0.draft.chapter && $0.exam.practiceFilter == nil }) { saved in
+                            Button {
+                                session = PracticeSession(exam: saved.exam, resume: saved.draft)
+                            } label: {
+                                Label("第\(saved.draft.round)章（過去問・オリジナル）　\(saved.draft.resumeLabel)",
+                                      systemImage: "arrow.clockwise")
+                                    .font(.subheadline.bold()).foregroundColor(Theme.studyKey)
+                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            }
+                        }
                         PracticeFilterPicker(filter: $filter, questions: store.practiceChapters.flatMap(\.questions))
                         let chapters = store.practiceChapters.map { filter.subset(of: $0) }
                         ForEach(chapters) { chapter in

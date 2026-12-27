@@ -5,11 +5,12 @@ struct CraneAtlasView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: ExamStore
     @State private var catalog: CraneAtlasCatalog?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVStack(spacing: 18) {
+                LazyVStack(spacing: 12) {
                     if let catalog {
                         Text("実在のクレーン　全\(catalog.entries.count)件")
                             .font(.subheadline.weight(.semibold))
@@ -19,7 +20,7 @@ struct CraneAtlasView: View {
                         entryLinks(catalog.entries)
                         if let references = catalog.referenceEntries, !references.isEmpty {
                             DisclosureGroup("資料編　種類と構造をCGで見る") {
-                                LazyVStack(spacing: 18) {
+                                LazyVStack(spacing: 12) {
                                     Text("機体の仕組みを示すイメージCGです。仕様欄では実在する機種や港の例を紹介します。")
                                         .font(.footnote)
                                         .foregroundStyle(Theme.muted)
@@ -48,46 +49,84 @@ struct CraneAtlasView: View {
     }
 
     private func entryLinks(_ entries: [CraneAtlasEntry]) -> some View {
-        ForEach(entries) { entry in
-            NavigationLink {
-                CraneAtlasEntryView(entry: entry)
-            } label: {
-                cover(entry)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 288), spacing: 12)], spacing: 10) {
+            ForEach(entries) { entry in
+                NavigationLink {
+                    CraneAtlasEntryView(entry: entry)
+                } label: {
+                    cover(entry)
+                }
+                .buttonStyle(StudyListPressStyle())
             }
-            .buttonStyle(.plain)
         }
     }
 
     private func cover(_ entry: CraneAtlasEntry) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            CraneAtlasPhoto(asset: entry.exterior.asset) { photo in
-                CraneAtlasFittedImage(photo: photo)
-            }
-            .accessibilityHidden(true)
-
-            HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 5) {
-                    if let specifications = entry.specifications {
-                        Text(entry.exterior.credit == nil ? "構造イメージCG　\(specifications.type)" : "実写　\(specifications.type)")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color(white: 0.82))
+        let stacked = typeSize >= .xxLarge
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return Card(padding: 10) {
+            layout {
+                CraneAtlasThumbnail(asset: entry.exterior.asset)
+                    .frame(width: stacked ? 216 : 120)
+                HStack(spacing: 6) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(entry.title)
+                            .font(.subheadline.bold())
+                            .foregroundStyle(Theme.fg)
+                        if let specifications = entry.specifications {
+                            Text(entry.exterior.credit == nil ? "CG · \(specifications.type)" : specifications.type)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(Theme.studyKey)
+                        }
                     }
-                    Text(entry.title).font(.headline).foregroundStyle(.white)
-                    Text(entry.subtitle).font(.subheadline).foregroundStyle(Color(white: 0.82))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.bold())
+                        .foregroundStyle(Theme.muted)
+                        .accessibilityHidden(true)
                 }
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.bold())
-                    .foregroundStyle(Color(white: 0.82))
-                    .accessibilityHidden(true)
             }
-            .padding(16)
-            .background(Color(hex: 0x18202B))
         }
-        .background(Color(hex: 0x18202B))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+}
+
+private struct CraneAtlasThumbnail: View {
+    let asset: String
+
+    // Anchor the crop to the cranes at the top of the tower and the roof of the gate.
+    // This fraction applies only to the height that overflows the landscape frame.
+    private var verticalAnchor: CGFloat {
+        switch asset {
+        case "atlas_skytree_cranes_20101103": return 0.18
+        case "atlas_gdansk_front": return 0.04
+        default: return 0.5
+        }
+    }
+
+    var body: some View {
+        Theme.card2
+            .aspectRatio(3.0 / 2.0, contentMode: .fit)
+            .overlay {
+                GeometryReader { frame in
+                    CraneAtlasPhoto(asset: asset) { photo in
+                        let size = frame.size
+                        let overflow = max(0, size.width * photo.size.height / photo.size.width - size.height)
+                        Image(uiImage: photo)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: size.width, height: size.height, alignment: .top)
+                            .offset(y: -overflow * verticalAnchor)
+                    }
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 
@@ -104,7 +143,13 @@ private struct CraneAtlasEntryView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 26) {
-                figureSection(entry.exterior)
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(entry.subtitle)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    figureSection(entry.exterior)
+                }
                 if let specifications = entry.specifications {
                     specificationsSection(specifications)
                 }

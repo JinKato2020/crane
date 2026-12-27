@@ -14,9 +14,7 @@ private func homeSubjectName(_ s: String) -> String {
 struct HomeView: View {
     @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject var store: ExamStore
-    @EnvironmentObject var purchases: PurchaseStore
     @EnvironmentObject var router: Router
-    @State private var resumeQuiz: SavedQuiz?
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showAccuracyDetails = false
     @State private var showGuide = false
@@ -49,15 +47,6 @@ struct HomeView: View {
             .ignoresSafeArea(.container, edges: .top)
         }
         .background(Theme.bg.ignoresSafeArea())
-        .fullScreenCover(item: $resumeQuiz) { saved in
-            if saved.draft.chapter {
-                PracticeSessionView(selection: PracticeSession(exam: saved.exam, resume: saved.draft))
-            } else {
-                NavigationStack {
-                    QuizView(exam: saved.exam, timeLimitEnabled: saved.draft.limited, resume: saved.draft)
-                }.interactiveDismissDisabled()
-            }
-        }
         .sheet(isPresented: $showGuide) { ExamGuideView() }
         .sheet(isPresented: $showAnnouncements, onDismiss: {
             guard openPracticeAfterAnnouncements else { return }
@@ -80,26 +69,9 @@ struct HomeView: View {
     private var homeSummary: some View {
         Card(padding: 0) {
             VStack(spacing: 0) {
-                if let saved = store.savedQuizzes.first(where: {
-                    purchases.isPro || ($0.draft.chapter ? !$0.exam.requiresPracticePro : $0.exam.round == 1)
-                }) {
-                    if store.announcements.isEmpty {
-                        resumeRow(saved)
-                    } else if typeSize >= .xxLarge {
-                        resumeRow(saved)
-                        summaryDivider
-                        newsButton
-                    } else {
-                        HStack(spacing: 0) {
-                            resumeRow(saved)
-                            Rectangle().fill(Theme.line).frame(width: 1, height: 26)
-                            newsButton.fixedSize(horizontal: true, vertical: false)
-                        }
-                    }
-                    summaryDivider
-                } else if let latest = store.announcements.first {
+                if let latest = store.announcements.first {
                     announcementLink(headline: latest.title)
-                    summaryDivider
+                    Rectangle().fill(Theme.line).frame(height: 1).padding(.horizontal, 14)
                 }
                 accuracySummary
             }
@@ -108,45 +80,7 @@ struct HomeView: View {
         }
     }
 
-    private var summaryDivider: some View {
-        Rectangle().fill(Theme.line).frame(height: 1).padding(.horizontal, 14)
-    }
-
-    private func resumeRow(_ saved: SavedQuiz) -> some View {
-        let now = Date()
-        let expired = saved.draft.limited && saved.draft.clock(at: now).hasExpired(at: now)
-        return Button { resumeQuiz = saved } label: {
-            HStack(spacing: 7) {
-                Image(systemName: expired ? "clock" : "play.circle.fill")
-                    .font(.title3).foregroundColor(Theme.studyKey)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    if expired {
-                        Text("時間切れの結果を確認")
-                            .font(.footnote.bold()).foregroundColor(Theme.studyKey)
-                    } else {
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text("前回の続き").font(.subheadline.weight(.semibold)).foregroundColor(Theme.fg)
-                            Text("問\(saved.draft.index + 1)")
-                                .font(.footnote.bold()).monospacedDigit().foregroundColor(Theme.studyKey)
-                                .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
-                        }
-                    }
-                    Text(saved.title.replacingOccurrences(of: "　", with: " "))
-                        .font(.caption).foregroundColor(Theme.muted)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
-                }
-            }
-            .padding(.horizontal, 12).padding(.vertical, 9)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .accessibilityLabel(Text("\(saved.title)、\(saved.draft.resumeLabel)"))
-    }
-
-    private var newsButton: some View { announcementLink(headline: nil) }
-
-    private func announcementLink(headline: String?) -> some View {
+    private func announcementLink(headline: String) -> some View {
         let unread = store.announcements.filter { !store.readAnnouncementIDs.contains($0.id) }.count
         return Button { showAnnouncements = true } label: {
             HStack(spacing: 5) {
@@ -160,10 +94,13 @@ struct HomeView: View {
                         .background(Theme.selectedAnswer, in: Capsule())
                         .accessibilityLabel("未読\(unread)件")
                 }
-                if let headline, !typeSize.isAccessibilitySize {
+                if !typeSize.isAccessibilitySize {
                     Text(headline).font(.caption).foregroundColor(Theme.muted)
                         .padding(.leading, 4).lineLimit(1)
                 }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.caption2.bold()).foregroundColor(Theme.muted).accessibilityHidden(true)
             }
             .font(.footnote.weight(.medium)).foregroundColor(Theme.fg)
             .padding(.horizontal, 10).padding(.vertical, 6)

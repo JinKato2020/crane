@@ -176,7 +176,7 @@ enum PracticeFilter: String, CaseIterable {
 }
 
 extension Exam {
-    // A mixed draft saved by a previous version is still resumable from Home.
+    // Mixed drafts from earlier versions belong to neither filter.
     var practiceFilter: PracticeFilter? {
         guard let first = questions.first else { return nil }
         let kind: PracticeFilter = first.practicePaper == nil ? .original : .paper

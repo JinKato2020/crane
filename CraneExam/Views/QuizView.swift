@@ -67,7 +67,13 @@ struct QuizView: View {
             Button("今回の進み具合を破棄", role: .destructive) { leave(discard: true) }
             Button("続ける", role: .cancel) {}
         } message: {
-            Text(timeLimitEnabled ? "保存しても残り時間は減ります。再開時に期限を過ぎていた場合は自動採点します。" : "ホームから再開できます。確定した練習履歴と日別の解答数は破棄しても残ります。")
+            if timeLimitEnabled {
+                Text("「過去問」から再開できます。中断中も残り時間は減り、期限を過ぎると再開時に自動採点します。")
+            } else if mode == .chapter {
+                Text("「練習問題」から再開できます。進み具合を破棄しても、確定した練習履歴と日別の解答数は残ります。")
+            } else {
+                Text("「過去問」で同じ回を選ぶと再開できます。進み具合を破棄しても、確定した練習履歴と日別の解答数は残ります。")
+            }
         }
         .alert("未回答が\(unanswered.count)問あります", isPresented: $confirmFinish) {
             Button("未回答を見直す") { if let first = unanswered.first { jump(to: first) } }
