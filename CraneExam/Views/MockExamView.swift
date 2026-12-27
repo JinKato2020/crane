@@ -204,14 +204,14 @@ struct PastPaperList: View {
                     metaLabel("doc.text", "全\(exam.questions.count)問")
                     metaLabel("clock", (store.savedQuiz(round: exam.round, chapter: false)?.draft.limited ?? timeLimitEnabled) ? CraneExamFormat.durationLabel : "時間制限なし")
                 }
-                statusPill(locked: locked, result: result)
+                statusPill(exam: exam, locked: locked, result: result)
             }
             Spacer(minLength: 4)
         }
     }
 
     @ViewBuilder
-    private func statusPill(locked: Bool, result: ExamResult?) -> some View {
+    private func statusPill(exam: Exam, locked: Bool, result: ExamResult?) -> some View {
         if !locked, let saved = store.savedQuiz(round: exam.round, chapter: false) {
             Text("中断中　回答済み \(saved.draft.answers.count) / \(exam.questions.count)問")
                 .font(.footnote.bold()).foregroundColor(Theme.studyKey)
