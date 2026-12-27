@@ -61,6 +61,68 @@ struct VerifyQuizDrafts {
             draft.index = -1
             precondition(draft.restore(from: bank) == nil)
         }
+        try verifyLibrary(root: root, papers: papers)
         print("PASS: quiz drafts, timer, question changes, legacy results and isolated retakes")
+    }
+
+    static func verifyLibrary(root: URL, papers: [Exam]) throws {
+        let groups = PastPaperGroups(papers)
+        guard groups.earlier.allSatisfy({ $0.publishedYM != nil }) else { return }
+        let originals = try (1...4).map { n in
+            try JSONDecoder().decode(Exam.self, from: Data(contentsOf: root.appendingPathComponent("chapter_practice_\(n).json")))
+        }
+        let book = try JSONDecoder().decode(Textbook.self, from: Data(contentsOf: root.appendingPathComponent("textbook.json")))
+        let library = PracticeLibrary(originals: originals, earlier: groups.earlier)
+        let recent = Set(groups.recent.flatMap { $0.questions.map(\.no) })
+        let expected = groups.earlier.flatMap { $0.questions.map(\.no) }.sorted()
+        let all = library.chapters.flatMap(\.questions)
+        precondition(all.filter(PracticeFilter.original.includes).count == originals.flatMap(\.questions).count)
+        precondition(all.filter(PracticeFilter.paper.includes).map(\.no).sorted() == expected)
+        precondition(library.papers.flatMap { $0.questions.map(\.no) }.sorted() == expected)
+        precondition(library.papers.map(\.round) == groups.earlier.compactMap(\.publishedYM))
+        for chapter in library.chapters {
+            let sections = ChapterPracticeBank.sections(in: chapter, textbook: book)
+            precondition(sections.flatMap { $0.questions.map(\.no) }.sorted() == chapter.questions.map(\.no).sorted())
+            for section in sections {
+                let dated = section.questions.filter(PracticeFilter.paper.includes)
+                let months = dated.compactMap { $0.practicePaper?.month }
+                precondition(months == months.sorted(by: >))
+                for q in dated {
+                    precondition(!recent.contains(q.no) && q.textbookReferences.first?.section == section.id)
+                    precondition(q.practicePaper?.chapter == chapter.round)
+                }
+            }
+        }
+        for (source, paper) in zip(groups.earlier, library.papers) {
+            let session = ChapterPracticeBank.session(from: paper, questions: paper.questions)
+            precondition(session.requiresPracticePro == (source.round > 1))
+            precondition(session.questions.map(\.choices) == source.questions.map(\.choices))
+            let draft = QuizDraft(exam: session, chapterSource: paper, limited: false, now: Date())
+            precondition(draft.restore(from: paper)?.questions.count == source.questions.count)
+            var progress = ChapterPracticeProgress()
+            for q in paper.questions {
+                let chapter = q.practicePaper!.chapter
+                let bookmark = QuestionBookmarkID.practice(chapter: chapter, question: q)
+                precondition(bookmark == QuestionBookmarkID.mock(round: source.round, question: q.no))
+                progress.record(chapter: chapter, question: q.no, correct: false)
+                precondition(progress.mistakes(in: library.chapters[chapter - 1]).contains { $0.no == q.no })
+                precondition(progress.mistakes(in: paper).contains { $0.no == q.no })
+                progress.record(chapter: chapter, question: q.no, correct: true)
+            }
+            precondition(progress.unanswered(in: paper).isEmpty && progress.mistakes(in: paper).isEmpty)
+            var full = QuizDraft(exam: source, chapterSource: nil, limited: false, now: Date())
+            full.recordAsPractice = true
+            full.answers = Dictionary(uniqueKeysWithValues: source.questions.map { ($0.no, $0.answer - 1) })
+            let (result, _) = full.result(for: source, at: Date(), seconds: 60)
+            let stats = LearningAccuracy.series(mocks: [result], practiceByChapter: progress.answerCounts())
+            precondition(stats?.compactMap { $0.pct } == [50, 50, 50, 50])
+            full.recordAsPractice = nil
+            let (old, _) = full.result(for: source, at: Date(), seconds: 60)
+            var legacy = ChapterPracticeProgress()
+            legacy.includeHistory(from: old, paper: paper)
+            legacy.includeHistory(from: old, paper: paper)
+            precondition(legacy.answerCounts().isEmpty && legacy.unanswered(in: paper).isEmpty)
+            precondition(legacy.history(chapter: 1, question: paper.questions[0].no).count == 1)
+        }
     }
 }

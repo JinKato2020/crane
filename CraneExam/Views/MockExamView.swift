@@ -41,6 +41,16 @@ struct MockExamView: View {
     private var timeLimitCard: some View {
         Card(padding: 16) {
             VStack(alignment: .leading, spacing: 8) {
+                Label("時間配分を身につけよう", systemImage: "stopwatch")
+                    .font(.headline).foregroundColor(Theme.studyKey)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("本番で時間切れにならないよう、時間を測って全40問を解いてみましょう。")
+                    .font(.subheadline).foregroundColor(Theme.fg)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("10問を35分のペースで解くと、見直しに10分残せます。")
+                    .font(.subheadline.weight(.semibold)).foregroundColor(Theme.studyKey)
+                    .fixedSize(horizontal: false, vertical: true)
+                Divider().overlay(Theme.line)
                 Toggle(isOn: $timeLimitEnabled) {
                     Text("時間制限（\(CraneExamFormat.durationMinutes)分）")
                         .font(.headline).foregroundColor(Theme.fg)
@@ -89,7 +99,7 @@ struct MockExamView: View {
         let acc = store.learningAccuracy()
         return VStack(alignment: .leading, spacing: 10) {
             Text("分野別の正答率").font(.headline)
-            Text("ホームと共通です。章別練習と採点済みの過去問を合算し、過去問の未回答は不正解に含みます。")
+            Text("ホームと共通です。練習問題は章・節別と公表年月別の解答をまとめて集計します。過去問タブで受験した回は、採点時に未回答も不正解に含めます。")
                 .font(.footnote).foregroundColor(Theme.muted)
             if let acc {
                 Card {
@@ -152,6 +162,26 @@ struct PastPaperList: View {
         let r = store.latestResult(round: exam.round)
         return VStack(spacing: 13) {
             infoHeader(exam: exam, locked: locked, result: r)
+            if isPractice, !locked, let month = exam.publishedYM,
+               let source = store.practiceLibrary.papers.first(where: { $0.round == month }) {
+                let done = source.questions.count - store.practiceProgress.unanswered(in: source).count
+                NavigationLink {
+                    MonthlyPracticeView(month: month)
+                } label: {
+                    HStack {
+                        Label("問題別に練習", systemImage: "list.bullet")
+                        Spacer()
+                        Text("\(done) / \(source.questions.count)問")
+                        Image(systemName: "chevron.right")
+                    }
+                    .font(.subheadline.bold()).foregroundColor(Theme.studyKey)
+                    .frame(minHeight: 44)
+                }
+                if let saved = store.savedQuiz(round: month, chapter: true) {
+                    Text("問題別の練習を中断中　\(saved.draft.resumeLabel)")
+                        .font(.footnote).foregroundColor(Theme.muted)
+                }
+            }
             startButton(exam: exam, locked: locked)
         }
         .padding(16)
@@ -207,7 +237,7 @@ struct PastPaperList: View {
     @ViewBuilder
     private func startButton(exam: Exam, locked: Bool) -> some View {
         if locked {
-            Button { showPaywall = true } label: { primaryLabel(isPractice ? "練習を始める" : "過去問を解く", icon: "lock.fill") }
+            Button { showPaywall = true } label: { primaryLabel(isPractice ? "全\(exam.questions.count)問を解く" : "過去問を解く", icon: "lock.fill") }
                 .buttonStyle(.plain)
         } else {
             let saved = store.savedQuiz(round: exam.round, chapter: false)
@@ -215,7 +245,7 @@ struct PastPaperList: View {
                 run = PaperRun(exam: saved?.exam ?? exam, draft: saved?.draft,
                                limited: saved?.draft.limited ?? timeLimitEnabled)
             } label: {
-                primaryLabel(saved?.draft.resumeLabel ?? (isPractice ? "練習を始める" : "過去問を解く"),
+                primaryLabel(saved?.draft.resumeLabel ?? (isPractice ? "全\(exam.questions.count)問を解く" : "過去問を解く"),
                              icon: saved == nil ? "play.fill" : "arrow.clockwise")
             }.buttonStyle(.plain)
         }

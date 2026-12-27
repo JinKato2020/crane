@@ -7,6 +7,7 @@ struct QuizDraft: Codable, Identifiable {
     let round: Int
     let chapter: Bool
     let limited: Bool
+    var recordAsPractice: Bool? = nil
     let startedAt: Date
     let signature: Data
     let numbers: [Int]
@@ -99,6 +100,7 @@ struct QuizDraft: Codable, Identifiable {
         result.attemptID = id
         result.responses = answers
         result.paperSignature = signature
+        result.recordedInPractice = recordAsPractice
         return (result, score.wrongRefs)
     }
 
@@ -112,7 +114,7 @@ struct SavedQuiz: Identifiable {
     let draft: QuizDraft
     let exam: Exam
     var id: UUID { draft.id }
-    var title: String { draft.chapter ? "第\(exam.round)章　\(exam.title)" : exam.paperTitle }
+    var title: String { draft.chapter ? exam.practiceTitle : exam.paperTitle }
 }
 
 struct AttemptReview {

@@ -9,30 +9,40 @@ struct PracticeSession: Identifiable {
 
 struct ChapterPracticeView: View {
     @EnvironmentObject private var store: ExamStore
-    @Environment(\.dismiss) private var dismiss
+    @State private var byMonth = false
     @State private var session: PracticeSession?
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("章ごとに練習できます。1問ごとに解説と教材を確認しましょう。")
-                        .font(.subheadline).foregroundColor(Theme.muted)
-                    ForEach(store.practiceChapters) { chapter in
-                        NavigationLink {
-                            PracticeSectionsView(chapterID: chapter.round, session: $session)
-                        } label: {
-                            chapterCard(chapter)
-                        }
-                        .buttonStyle(StudyListPressStyle())
-                    }
-                    if store.practiceChapters.isEmpty {
-                        Text("練習問題を読み込めませんでした。設定から教材の更新をお試しください。")
-                            .foregroundColor(Theme.muted)
-                    }
                     let earlier = store.paperGroups.earlier
-                    if !earlier.isEmpty || !store.wrongs.isEmpty {
-                        SectionHead(title: "過去問の練習").padding(.top, 10)
+                    Picker("問題の並び方", selection: $byMonth) {
+                        Text("章・節別").tag(false)
+                        Text("公表年月別").tag(true)
+                    }.pickerStyle(.segmented)
+                    if byMonth {
+                        PaperArchive(exams: earlier)
+                    } else {
+                        let total = store.practiceChapters.reduce(0) { $0 + $1.questions.count }
+                        let papers = store.practiceLibrary.papers.reduce(0) { $0 + $1.questions.count }
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text("全\(total)問").font(.title2.bold()).foregroundColor(Theme.fg)
+                            Text("オリジナル \(total - papers)問　過去問 \(papers)問")
+                                .font(.subheadline).foregroundColor(Theme.muted)
+                        }
+                        ForEach(store.practiceChapters) { chapter in
+                            NavigationLink {
+                                PracticeSectionsView(chapterID: chapter.round, session: $session)
+                            } label: {
+                                chapterCard(chapter)
+                            }
+                            .buttonStyle(StudyListPressStyle())
+                        }
+                        if store.practiceChapters.isEmpty {
+                            Text("練習問題を読み込めませんでした。設定から教材の更新をお試しください。")
+                                .foregroundColor(Theme.muted)
+                        }
                     }
                     if !store.wrongs.isEmpty {
                         NavigationLink { PastMistakesView() } label: {
@@ -41,7 +51,6 @@ struct ChapterPracticeView: View {
                                 .frame(maxWidth: .infinity, minHeight: 44)
                         }
                     }
-                    if !earlier.isEmpty { PaperArchive(exams: earlier) }
                     if !store.retiredExamsWithResults.isEmpty {
                         DisclosureGroup("旧版の受験記録") {
                             ForEach(store.retiredExamsWithResults) { exam in
@@ -76,6 +85,8 @@ struct ChapterPracticeView: View {
         let subject = chapter.questions.first?.subject
         return StudyListRow(number: chapter.round, title: chapter.title,
                             tint: Theme.subjectColor(subject ?? ""), isChapter: true) {
+            Text("全\(total)問　過去問 \(chapter.questions.filter { $0.practicePaper != nil }.count)問")
+                .font(.caption).foregroundStyle(Theme.muted)
             if let saved = store.savedQuiz(round: chapter.round, chapter: true) {
                 Text("中断中　\(saved.draft.resumeLabel)").font(.footnote.bold()).foregroundColor(Theme.studyKey)
             }
@@ -121,7 +132,7 @@ private struct PracticeSectionsView: View {
                         }
                     }
                     if store.savedQuiz(round: chapter.round, chapter: true) == nil {
-                        batchActions(chapter)
+                        PracticeActions(source: chapter, questions: chapter.questions, session: $session)
                     }
                 }
                 .padding(16)
@@ -140,41 +151,12 @@ private struct PracticeSectionsView: View {
         return StudyListRow(number: section.ordinal, title: section.title,
                             tint: Theme.subjectColor(subject ?? ""),
                             accessory: section.questions.isEmpty ? nil : "chevron.right") {
-            Text(section.questions.isEmpty ? "問題なし" : "全\(section.questions.count)問 · 回答済み \(answered)問")
+            let past = section.questions.filter { $0.practicePaper != nil }.count
+            Text(section.questions.isEmpty ? "問題なし" : "全\(section.questions.count)問（過去問\(past)問） · 回答済み \(answered)問")
                 .font(.caption).foregroundStyle(Theme.muted)
         }
     }
 
-    private func batchActions(_ chapter: Exam) -> some View {
-        let unanswered = store.practiceProgress.unanswered(in: chapter)
-        let mistakes = store.practiceProgress.mistakes(in: chapter)
-        let pendingLabel = unanswered.isEmpty ? "もう一度全\(chapter.questions.count)問を解く" : "未回答の\(unanswered.count)問を解く"
-        return Card {
-            VStack(spacing: 8) {
-                Button {
-                    start(chapter, questions: unanswered.isEmpty ? chapter.questions : unanswered)
-                } label: {
-                    Text(unanswered.count == chapter.questions.count ? "章の全\(chapter.questions.count)問を解く" : pendingLabel)
-                        .font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 44)
-                        .foregroundColor(Color(hex: 0x241703)).background(Theme.gold)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                }
-                .buttonStyle(.plain)
-                if !mistakes.isEmpty {
-                    Button { start(chapter, questions: mistakes) } label: {
-                        Label("間違えた\(mistakes.count)問を解き直す", systemImage: "arrow.counterclockwise")
-                            .font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 44)
-                            .foregroundColor(Theme.accent2)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-    }
-
-    private func start(_ chapter: Exam, questions: [Question]) {
-        session = PracticeSession(exam: ChapterPracticeBank.session(from: chapter, questions: questions))
-    }
 }
 
 private struct PracticeQuestionsView: View {
@@ -184,86 +166,16 @@ private struct PracticeQuestionsView: View {
     @EnvironmentObject private var store: ExamStore
 
     var body: some View {
-        ScrollView {
+        Group {
             if let chapter = store.practiceChapters.first(where: { $0.round == chapterID }),
                let section = ChapterPracticeBank.sections(in: chapter, textbook: store.textbook).first(where: { $0.id == sectionID }) {
-                VStack(alignment: .leading, spacing: 12) {
-                    if let ordinal = section.ordinal {
-                        Text("第\(chapterID)章 · 第\(ordinal)節")
-                            .font(.caption.bold()).foregroundColor(Theme.accent2)
-                    }
-                    Text(section.title)
-                        .font(.title2.bold()).foregroundColor(Theme.fg)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("全\(section.questions.count)問")
-                        .font(.caption).foregroundColor(Theme.muted)
-                    LazyVStack(spacing: 0) {
-                        ForEach(Array(section.questions.enumerated()), id: \.element.no) { index, question in
-                            if index > 0 { Divider() }
-                            ZStack(alignment: .bottomTrailing) {
-                                Button {
-                                    let exam = ChapterPracticeBank.session(from: chapter, questions: [question])
-                                    session = PracticeSession(exam: exam, individualNumber: index + 1)
-                                } label: {
-                                    questionRow(question, number: index + 1)
-                                }
-                                .buttonStyle(.plain)
-                                QuestionBookmarkButton(id: QuestionBookmarkID.practice(chapter: chapterID, question: question))
-                            }
-                        }
-                    }
-                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
-                }
-                .padding(12)
+                PracticeQuestionList(source: chapter, section: section, session: $session)
             } else {
                 Text("この節の問題は現在ありません。")
                     .font(.subheadline).foregroundColor(Theme.muted).padding(16)
             }
         }
-        .background(Theme.bg.ignoresSafeArea())
-        .navigationTitle("問題一覧")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func questionRow(_ question: Question, number: Int) -> some View {
-        let history = store.practiceProgress.history(chapter: chapterID, question: question.no)
-        let label = Text("問題\(number)").font(.subheadline.bold()).foregroundColor(Theme.fg)
-        return VStack(alignment: .leading, spacing: 0) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 5) {
-                    label
-                    historyLabels(history)
-                }
-                .fixedSize(horizontal: true, vertical: false)
-                VStack(alignment: .leading, spacing: 4) {
-                    label
-                    historyLabels(history)
-                }
-            }
-            Text(question.text.split(whereSeparator: \.isWhitespace).joined(separator: " "))
-                .font(.subheadline).foregroundColor(Theme.muted)
-                .lineLimit(1)
-                .frame(minHeight: 44, alignment: .leading)
-                .padding(.trailing, 44)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 9)
-        .padding(.top, 11)
-        .contentShape(Rectangle())
-    }
-
-    @ViewBuilder
-    private func historyLabels(_ history: [PracticeAttempt]) -> some View {
-        if history.isEmpty {
-            Text("未回答").font(.caption).foregroundColor(Theme.muted)
-        } else {
-            HStack(spacing: 4) {
-                ForEach(Array(history.enumerated()), id: \.offset) { _, attempt in
-                    PracticeOutcomeBadge(correct: attempt.correct, date: attempt.answeredAt)
-                }
-            }
-        }
+        .navigationTitle("問題一覧").navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -291,6 +203,7 @@ struct PracticeOutcomeBadge: View {
 struct PracticeSessionView: View {
     @State private var run: PracticeSession
     let returnTitle: String
+    @EnvironmentObject private var purchases: PurchaseStore
 
     init(selection: PracticeSession, returnTitle: String = "問題一覧") {
         _run = State(initialValue: selection)
@@ -298,13 +211,16 @@ struct PracticeSessionView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            QuizView(exam: run.exam, mode: .chapter, timeLimitEnabled: false,
-                     individualQuestionNumber: run.individualNumber, individualReturnTitle: returnTitle, resume: run.resume) { mistakes in
-                let retry = ChapterPracticeBank.session(from: run.exam, questions: mistakes)
-                run = PracticeSession(exam: retry)
+        if run.exam.requiresPracticePro && !purchases.isPro {
+            PaywallView()
+        } else {
+            NavigationStack {
+                QuizView(exam: run.exam, mode: .chapter, timeLimitEnabled: false,
+                         individualQuestionNumber: run.individualNumber, individualReturnTitle: returnTitle, resume: run.resume) { mistakes in
+                    let retry = ChapterPracticeBank.session(from: run.exam, questions: mistakes)
+                    run = PracticeSession(exam: retry)
+                }.id(run.id)
             }
-            .id(run.id)
         }
     }
 }
@@ -319,7 +235,7 @@ struct ChapterPracticeResultView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                Text("第\(exam.round)章　\(exam.title)").font(.headline).foregroundColor(Theme.fg)
+                Text(exam.practiceTitle).font(.headline).foregroundColor(Theme.fg)
                 Ring(progress: Double(correct) / Double(exam.questions.count), size: 132,
                      label: "\(correct)", sub: "/ \(exam.questions.count)問 正解")
                     .accessibilityElement(children: .ignore)

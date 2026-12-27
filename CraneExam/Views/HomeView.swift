@@ -23,7 +23,7 @@ struct HomeView: View {
             VStack(spacing: 0) {
                 hero
                 VStack(spacing: 13) {
-                    if let saved = store.savedQuizzes.first(where: { $0.draft.chapter || $0.exam.round == 1 || purchases.isPro }) {
+                    if let saved = store.savedQuizzes.first(where: { purchases.isPro || ($0.draft.chapter ? !$0.exam.requiresPracticePro : $0.exam.round == 1) }) {
                         continueButton(saved)
                     }
                     countdownCard
@@ -282,7 +282,7 @@ struct HomeView: View {
                             .frame(maxWidth: .infinity)
                         growthLegend(twoW: twoW, oneM: oneM, nowColor: nowColor)
                     }
-                    Text("章別練習と採点済みの過去問を合算。過去問の未回答は不正解に含みます。")
+                    Text("練習問題は章・節別と公表年月別の解答をまとめて集計します。過去問タブで受験した回は、採点時に未回答も不正解に含めます。")
                         .font(.footnote).foregroundColor(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {

@@ -41,7 +41,9 @@ final class ExamStore: ObservableObject {
               let exams = try? JSONDecoder().decode([Exam].self, from: data) else { return [] }
         return exams
     }
-    @Published private(set) var practiceChapters: [Exam] = []
+    @Published private(set) var practiceLibrary = PracticeLibrary(originals: [], earlier: [])
+    var practiceChapters: [Exam] { practiceLibrary.chapters }
+    var practiceSources: [Exam] { practiceChapters + practiceLibrary.papers }
     @Published private(set) var practiceProgress = ChapterPracticeProgress()
     @Published private(set) var announcements: [Announcement] = []
     @Published private(set) var readAnnouncementIDs: Set<String> = []
@@ -80,6 +82,7 @@ final class ExamStore: ObservableObject {
         loadHomeHeroes()
         loadAnnouncements()
         load()
+        includeArchivedResults()
         restoreQuizzes()
         // OTA: 裏で棚(R2)の最新コンテンツを取り込み、更新があれば同じ起動中に反映する。
         // 通信断などで失敗しても内蔵データで動く(壊れない)。反映は次回起動 or ここでの再読込。
@@ -116,6 +119,7 @@ final class ExamStore: ObservableObject {
             loadTextbook()
             loadHomeHeroes()
             loadAnnouncements()
+            includeArchivedResults()
             restoreQuizzes()
             contentRevision += 1
         }
@@ -190,7 +194,7 @@ final class ExamStore: ObservableObject {
     }
 
     private func loadPracticeChapters() {
-        practiceChapters = ChapterPracticeBank.chapterNumbers.compactMap { chapter in
+        let originals: [Exam] = ChapterPracticeBank.chapterNumbers.compactMap { chapter in
             let name = ChapterPracticeBank.resource(chapter)
             if let data = ContentOTA.contentData(key: "content/\(name).json", bundledResource: name),
                let bank = ChapterPracticeBank.decode(data, chapter: chapter) { return bank }
@@ -198,6 +202,21 @@ final class ExamStore: ObservableObject {
                   let bundled = try? Data(contentsOf: url) else { return nil }
             return ChapterPracticeBank.decode(bundled, chapter: chapter)
         }
+        practiceLibrary = PracticeLibrary(originals: originals, earlier: paperGroups.earlier)
+    }
+
+    private func includeArchivedResults() {
+        var history = practiceProgress
+        for paper in practiceLibrary.papers {
+            guard let source = paper.questions.first?.practicePaper else { continue }
+            let records = results.filter { $0.round == source.round && $0.recordedInPractice != true && $0.responses != nil }
+            guard !records.isEmpty else { continue }
+            let signature = QuizDraft.signature(of: paper)
+            for record in records where record.paperSignature == signature {
+                history.includeHistory(from: record, paper: paper)
+            }
+        }
+        practiceProgress = history
     }
 
     func recordPracticeAnswer(chapter: Int, question: Int, correct: Bool) {
@@ -255,6 +274,11 @@ final class ExamStore: ObservableObject {
     func saveResult(_ r: ExamResult, wrongRefs: [WrongRef]) {
         if let id = r.attemptID, results.contains(where: { $0.attemptID == id }) { return }
         results.append(r)
+        if r.recordedInPractice != true,
+           let paper = practiceLibrary.papers.first(where: { $0.questions.first?.practicePaper?.round == r.round }),
+           r.paperSignature == QuizDraft.signature(of: paper) {
+            practiceProgress.includeHistory(from: r, paper: paper)
+        }
         for w in wrongRefs where !wrongs.contains(w) { wrongs.append(w) }
         save()
     }
@@ -369,7 +393,7 @@ extension ExamStore {
         guard let data = UserDefaults.standard.data(forKey: "cr_quiz_drafts_v1"),
               let drafts = try? JSONDecoder().decode([QuizDraft].self, from: data) else { return }
         savedQuizzes = drafts.compactMap { draft in
-            let sources = draft.chapter ? practiceChapters : exams
+            let sources = draft.chapter ? practiceSources : exams
             guard !results.contains(where: { $0.attemptID == draft.id }),
                   let source = sources.first(where: { $0.round == draft.round }),
                   let exam = draft.restore(from: source) else { return nil }

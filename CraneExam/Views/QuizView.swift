@@ -109,7 +109,7 @@ struct QuizView: View {
             // 上部
             VStack(spacing: 3) {
                 if !typeSize.isAccessibilitySize {
-                    Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : mode == .review ? exam.title : exam.paperTitle)
+                    Text(mode == .chapter ? exam.practiceTitle : mode == .review ? exam.title : exam.paperTitle)
                         .font(.footnote.bold()).foregroundColor(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -289,9 +289,13 @@ struct QuizView: View {
             store.rememberStudy(StudyPlace(kind: .exam, title: exam.paperTitle, examRound: exam.round))
         }
         if resumable {
-            let source = mode == .chapter ? store.practiceChapters.first(where: { $0.round == exam.round }) : nil
+            let source = mode == .chapter ? store.practiceSources.first(where: { $0.round == exam.round }) : nil
             guard mode != .chapter || source != nil else { dismiss(); return }
-            let session = resume ?? QuizDraft(exam: exam, chapterSource: source, limited: timeLimitEnabled, now: now)
+            var session = resume ?? QuizDraft(exam: exam, chapterSource: source, limited: timeLimitEnabled, now: now)
+            if resume == nil, mode == .full, !timeLimitEnabled, exam.publishedYM != nil,
+               store.paperGroups.earlier.contains(where: { $0.round == exam.round }) {
+                session.recordAsPractice = true
+            }
             draft = session
             index = session.index
             submittedAnswers = session.answers
@@ -369,7 +373,11 @@ struct QuizView: View {
         if first && mode != .review {
             store.recordAnswers(1)
             if mode == .chapter {
-                store.recordPracticeAnswer(chapter: exam.round, question: q.no, correct: sel == q.answer - 1)
+                store.recordPracticeAnswer(chapter: q.practicePaper?.chapter ?? exam.round,
+                                           question: q.no, correct: sel == q.answer - 1)
+            } else if draft?.recordAsPractice == true,
+                      let chapter = PracticeLibrary.chapter(for: q) {
+                store.recordPracticeAnswer(chapter: chapter, question: q.no, correct: sel == q.answer - 1)
             }
         }
     }

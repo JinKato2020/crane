@@ -70,6 +70,20 @@ struct ChapterPracticeProgress: Codable {
         addToDay(chapter: chapter, correct: correct, at: date)
     }
 
+    // Before the unified practice list, paper answers were stored only on the result.
+    // Merge their display history without adding anything to the daily totals.
+    mutating func includeHistory(from result: ExamResult, paper: Exam) {
+        guard result.recordedInPractice != true, let responses = result.responses else { return }
+        for q in paper.questions {
+            guard let source = q.practicePaper, let pick = responses[q.no] else { continue }
+            var recent = history(chapter: source.chapter, question: q.no)
+            guard !recent.contains(where: { $0.answeredAt == result.date }) else { continue }
+            recent.append(PracticeAttempt(correct: pick == q.answer - 1, answeredAt: result.date))
+            recent.sort { ($0.answeredAt ?? .distantPast) > ($1.answeredAt ?? .distantPast) }
+            attempts[source.chapter, default: [:]][q.no] = Array(recent.prefix(2))
+        }
+    }
+
     private mutating func addToDay(chapter: Int, correct: Bool, at date: Date) {
         dailyCounts[Self.dayKey(date), default: [:]][chapter, default: PracticeAnswerCount()].add(correct)
     }
@@ -97,11 +111,11 @@ struct ChapterPracticeProgress: Codable {
     }
 
     func unanswered(in chapter: Exam) -> [Question] {
-        chapter.questions.filter { history(chapter: chapter.round, question: $0.no).isEmpty }
+        chapter.questions.filter { history(chapter: $0.practicePaper?.chapter ?? chapter.round, question: $0.no).isEmpty }
     }
 
     func mistakes(in chapter: Exam) -> [Question] {
-        chapter.questions.filter { history(chapter: chapter.round, question: $0.no).first?.correct == false }
+        chapter.questions.filter { history(chapter: $0.practicePaper?.chapter ?? chapter.round, question: $0.no).first?.correct == false }
     }
 }
 
@@ -123,12 +137,12 @@ struct BookmarkedPracticeQuestion: Identifiable {
 enum LearningAccuracy {
     static func series(mocks: [ExamResult], practiceByChapter: [Int: PracticeAnswerCount])
         -> [(name: String, pct: Int?)]? {
-        let chapterSubjects = ["クレーンに関する知識", "関係法令", "原動機・電気", "力学"]
+        let chapterSubjects = PracticeLibrary.subjects
         var totals: [String: PracticeAnswerCount] = [:]
         for (index, subject) in chapterSubjects.enumerated() {
             totals[subject] = practiceByChapter[index + 1]
         }
-        for mock in mocks {
+        for mock in mocks where mock.recordedInPractice != true {
             for (subject, counts) in mock.perSubject where counts.count >= 2 {
                 var count = totals[subject] ?? PracticeAnswerCount()
                 count.correct += counts[0]
@@ -142,6 +156,74 @@ enum LearningAccuracy {
             return (subject, Int(percent.rounded()))
         }
         return axes.contains { $0.pct != nil } ? axes : nil
+    }
+}
+
+enum PracticeFilter: String, CaseIterable {
+    case all = "すべて"
+    case original = "オリジナル"
+    case paper = "過去問"
+
+    func includes(_ question: Question) -> Bool {
+        switch self {
+        case .all: return true
+        case .original: return question.practicePaper == nil
+        case .paper: return question.practicePaper != nil
+        }
+    }
+}
+
+extension Exam {
+    var practiceTitle: String {
+        if let month = questions.first?.practicePaper?.month, round == month {
+            return "過去問　\(month / 100)年\(month % 100)月"
+        }
+        return "第\(round)章　\(title)"
+    }
+
+    var requiresPracticePro: Bool { questions.contains { $0.practicePaper?.requiresPro == true } }
+}
+
+/// Two indices over the same IDs. The recent four are never supplied to this library.
+struct PracticeLibrary {
+    let chapters: [Exam]
+    let papers: [Exam]
+
+    static let subjects = ["クレーンに関する知識", "関係法令", "原動機・電気", "力学"]
+
+    static func chapter(for question: Question) -> Int? {
+        subjects.firstIndex(of: question.subject).map { $0 + 1 }
+    }
+
+    init(originals: [Exam], earlier: [Exam]) {
+        var added: [Int: [Question]] = [:]
+        var used = Set(originals.flatMap { $0.questions.map(\.no) })
+        var indexed: [Exam] = []
+        for paper in earlier.sorted(by: { ($0.publishedYM ?? 0) > ($1.publishedYM ?? 0) }) {
+            guard let month = paper.publishedYM else { continue }
+            var questions: [Question] = []
+            for var question in paper.questions {
+                guard let chapter = Self.chapter(for: question),
+                      used.insert(question.no).inserted else { continue }
+                question.practicePaper = PracticePaper(round: paper.round, month: month, chapter: chapter)
+                added[chapter, default: []].append(question)
+                questions.append(question)
+            }
+            if !questions.isEmpty {
+                indexed.append(Exam(round: month, title: paper.title, questions: questions, publishedYM: month))
+            }
+        }
+        papers = indexed
+        chapters = originals.map { bank in
+            Exam(round: bank.round, title: bank.title, questions: bank.questions + (added[bank.round] ?? []))
+        }
+    }
+
+    static func ordered(_ left: Question, _ right: Question) -> Bool {
+        let a = left.practicePaper?.month ?? Int.max
+        let b = right.practicePaper?.month ?? Int.max
+        if a != b { return a > b }
+        return left.practicePaper == nil ? left.no < right.no : left.numberForDisplay < right.numberForDisplay
     }
 }
 
@@ -165,7 +247,7 @@ enum ChapterPracticeBank {
         }
         let unassigned = "_unassigned"
         // The first usable link is the main topic. Secondary links stay available in the explanation.
-        let grouped = Dictionary(grouping: chapter.questions.sorted { $0.no < $1.no }) { question in
+        let grouped = Dictionary(grouping: chapter.questions.sorted(by: PracticeLibrary.ordered)) { question in
             for ref in question.textbookReferences {
                 if let id = ref.blockID, let current = sectionForBlock[id] { return current }
                 if sectionIDs.contains(ref.section) { return ref.section }
@@ -185,7 +267,9 @@ enum ChapterPracticeBank {
         guard !keys.isEmpty else { return [] }
         return chapters.flatMap { chapter in
             sections(in: chapter, textbook: textbook).flatMap { section in
-                section.questions.enumerated().compactMap { index, question in
+                section.questions.enumerated().compactMap { index, question -> BookmarkedPracticeQuestion? in
+                    // Published questions already appear under 過去問 in the bookmark sheet.
+                    guard question.practicePaper == nil else { return nil }
                     let item = BookmarkedPracticeQuestion(chapter: chapter, sectionOrdinal: section.ordinal,
                                                           number: index + 1, question: question)
                     return keys.contains(item.id) ? item : nil
@@ -197,7 +281,7 @@ enum ChapterPracticeBank {
     static func session(from chapter: Exam, questions: [Question]) -> Exam {
         let shuffled = questions.map { question -> Question in
             // Former mock questions can refer to their numbered choices in the explanation.
-            guard question.sourceMock == nil else { return question }
+            guard question.sourceMock == nil, question.practicePaper == nil else { return question }
             let order = question.choices.indices.shuffled()
             var copy = question
             copy.choices = order.map { question.choices[$0] }

@@ -123,10 +123,21 @@ struct PastPaperGroups {
     }
 }
 
+/// Identification for a published question when it is included in a chapter session.
+struct PracticePaper: Codable {
+    let round: Int
+    let month: Int
+    let chapter: Int
+
+    var label: String { "\(month / 100)年\(month % 100)月" }
+    var requiresPro: Bool { round > 1 }
+}
+
 /// 1問
 struct Question: Codable, Identifiable {
     let no: Int
     let sourceMock: MockQuestionOrigin?
+    var practicePaper: PracticePaper? = nil
     /// 表示番号と保存用IDを分離し、科目順の変更で既存のしおり・誤答履歴をずらさない。
     let displayNo: Int?
     let subject: String
@@ -164,6 +175,9 @@ enum QuestionBookmarkID {
     }
 
     static func practice(chapter: Int, question: Question) -> String {
+        if let paper = question.practicePaper {
+            return mock(round: paper.round, question: question.no)
+        }
         // Use the existing bookmark for a question moved from a mock exam.
         if let origin = question.sourceMock {
             return mock(round: origin.round, question: origin.question)
@@ -195,6 +209,8 @@ struct ExamResult: Codable, Identifiable {
     var attemptID: UUID? = nil
     var responses: [Int: Int]? = nil
     var paperSignature: Data? = nil
+    // Untimed archive attempts already contributed once, at each confirmation.
+    var recordedInPractice: Bool? = nil
     var id: String { "\(round)-\(Int(date.timeIntervalSince1970))" }
     var percent: Int { total == 0 ? 0 : Int((Double(correct) / Double(total) * 100).rounded()) }
     var examScore: Int {
