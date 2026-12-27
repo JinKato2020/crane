@@ -30,6 +30,7 @@ struct TextRefButton: View {
 /// 閉じるボタンで呼び出し元へ戻る。教材内の参照ではラベルを変更できる。
 struct TextbookRefSheet: View {
     @EnvironmentObject var store: ExamStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.dismiss) private var dismiss
     let ref: TextRef
     var closeLabel: String = "問題に戻る"
@@ -48,7 +49,16 @@ struct TextbookRefSheet: View {
         NavigationStack {
             Group {
                 if let f = found {
-                    sectionBody(f.chapter, f.section)
+                    if purchases.isPro || StudyPreview.sectionIDs.contains(f.section.id) {
+                        sectionBody(f.chapter, f.section)
+                    } else {
+                        VStack(spacing: 12) {
+                            Text(f.section.title).font(.headline).foregroundColor(Theme.fg)
+                            ProAccessButton(title: "Proでこの節を読む")
+                        }
+                        .padding(20)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 } else {
                     VStack(spacing: 10) {
                         Image(systemName: "book.closed").font(.system(size: 34)).foregroundColor(Theme.faint)

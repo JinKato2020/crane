@@ -97,6 +97,11 @@ jobs:
         run: |
           VER="${{ needs.version.outputs.version }}"
           BLD=$(grep -m1 'CURRENT_PROJECT_VERSION:' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+          # 1.2系では旧版の日付形式の番号を引き継がず、1.2.1 (1001) から採番する。
+          if [[ "$VER" == 1.2.* ]]; then
+            BASE=$(grep -m1 'MARKETING_VERSION:' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
+            BLD=$((BLD + ${VER##*.} - ${BASE##*.}))
+          fi
           echo "VER=$VER" >> "$GITHUB_ENV"
           echo "BLD=$BLD" >> "$GITHUB_ENV"
           echo "::notice title=Reserved::v$VER"
@@ -105,6 +110,7 @@ jobs:
       # project.yml の値は“下限(フロア)”として使い、CI が上書きする。これにより、承認済みの表示版での再提出(90062)や
       # 同一ビルド番号(90382系)を仕組みとして防ぐ。API取得に失敗しても project.yml の値でフォールバックしビルドは止めない。
       - name: Resolve build number from App Store Connect (自動採番・同じ版で二度とビルドしない)
+        if: ${{ !startsWith(needs.version.outputs.version, '1.2.') }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

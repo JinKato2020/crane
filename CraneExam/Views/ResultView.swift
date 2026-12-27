@@ -4,6 +4,8 @@ import SwiftUI
 struct ResultView: View {
     let exam: Exam
     let result: ExamResult
+    @EnvironmentObject private var store: ExamStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var detail: Question?
@@ -19,7 +21,12 @@ struct ResultView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
                 summary
-                if let attempt = AttemptReview(result: result, exam: exam) {
+                if !purchases.isPro && !store.studyPreview.paperRounds.contains(exam.round) {
+                    ProAccessButton(title: "Proでこの回の解答と解説を見る")
+                } else if let attempt = AttemptReview(result: result, exam: exam) {
+                    if !purchases.isPro {
+                        ProAccessButton(title: "Proでほかの公表回にも挑戦する")
+                    }
                     review(attempt)
                 } else {
                     Text("この記録には現在の問題に対応する解答の内訳がありません。")

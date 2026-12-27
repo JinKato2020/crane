@@ -4,6 +4,7 @@ import SwiftUI
 /// 過去問も章別の問題も、正解を隠した状態で解き直せる。
 struct BookmarkView: View {
     @EnvironmentObject var store: ExamStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.dismiss) private var dismiss
     @State private var practiceSession: PracticeSession?
 
@@ -54,6 +55,7 @@ struct BookmarkView: View {
     }
 
     private func practiceRow(_ item: BookmarkedPracticeQuestion) -> some View {
+        let locked = !purchases.isPro && !store.studyPreview.includes(item.question, chapter: item.chapter.round)
         let chapter = "第\(item.chapter.round)章"
         let section = item.sectionOrdinal.map { " · 第\($0)節" } ?? ""
         return Card(padding: 12) {
@@ -65,7 +67,7 @@ struct BookmarkView: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("\(chapter)\(section) · 問題\(item.number)")
                             .font(.subheadline.bold()).foregroundColor(Theme.fg)
-                        Text(item.question.text)
+                        Text(locked ? "Proで解放" : item.question.text)
                             .font(.subheadline).foregroundColor(Theme.muted)
                             .lineLimit(2)
                     }

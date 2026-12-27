@@ -31,6 +31,7 @@ final class ExamStore: ObservableObject {
         feedbackOpportunityAt = date
     }
     @Published private(set) var paperGroups = PastPaperGroups([])
+    private(set) var studyPreview = StudyPreview(groups: PastPaperGroups([]), originals: [])
     var exams: [Exam] { paperGroups.recent + paperGroups.earlier }
     // 過去の受験成績・誤答・ブックマークの参照に使う。
     private let retiredExams = ExamStore.archivedExams("retired_exams")
@@ -202,6 +203,7 @@ final class ExamStore: ObservableObject {
                   let bundled = try? Data(contentsOf: url) else { return nil }
             return ChapterPracticeBank.decode(bundled, chapter: chapter)
         }
+        studyPreview = StudyPreview(groups: paperGroups, originals: originals)
         practiceLibrary = PracticeLibrary(originals: originals, earlier: paperGroups.earlier)
     }
 

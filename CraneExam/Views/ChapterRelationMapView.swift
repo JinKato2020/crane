@@ -33,7 +33,7 @@ struct ChapterRelationMapView: View {
             Text("第\(selectedChapter)章の相関図は Pro で解放")
                 .font(.system(size: 15, weight: .bold)).foregroundColor(Theme.fg)
                 .multilineTextAlignment(.center)
-            Text("無料プランでは第1章の相関図をご覧いただけます。")
+            Text("現在は第1章の相関図をご覧いただけます。")
                 .font(.system(size: 12.5)).foregroundColor(Theme.muted)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Button { showPaywall = true } label: {

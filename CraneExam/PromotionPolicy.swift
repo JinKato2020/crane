@@ -1,10 +1,20 @@
 import Foundation
 
-/// 無料公開の終了時は enrollmentOpen=false とし、実際の終了日時を必ず設定する。
-/// 終了前に取得したApple Accountは、再インストール・機種変更後も対象。
+/// 切替前に取得したApple Accountは再インストール・機種変更後も対象。
 enum PromotionPolicy {
-    static let enrollmentOpen = true
-    static let enrollmentEndsAt: Date? = nil
+    static let enrollmentOpen = false
+    static let enrollmentEndsAt = ISO8601DateFormatter().date(from: "2026-12-27T14:00:00Z")
+    // 切替決定からストア公開までに旧版を初めて取得した場合も保護する。
+    // iOS の originalAppVersion は初回の CFBundleVersion。1.2.1以降の
+    // 1001等を旧版とみなさないよう、旧版の日付形式の範囲に限定する。
+    static let legacyBuilds = 202610090722..<202612272300
+
+    static func preservesAccess(originalBuild: String, originalPurchaseDate: Date, production: Bool) -> Bool {
+        guard production else { return false }
+        if qualifies(originalPurchaseDate: originalPurchaseDate) { return true }
+        guard let build = Int(originalBuild) else { return false }
+        return legacyBuilds.contains(build)
+    }
 
     static func qualifies(originalPurchaseDate: Date,
                           enrollmentOpen: Bool = PromotionPolicy.enrollmentOpen,

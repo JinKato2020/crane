@@ -3,6 +3,7 @@ import SwiftUI
 struct PaperArchive: View {
     let exams: [Exam]
     @EnvironmentObject private var store: ExamStore
+    @EnvironmentObject private var purchases: PurchaseStore
 
     var body: some View {
         let groups = Dictionary(grouping: exams) { ($0.publishedYM ?? 0) / 100 }
@@ -37,6 +38,14 @@ struct PaperArchive: View {
                                 Text(title).font(.headline).foregroundColor(Theme.fg)
                                 Text(papers.compactMap { $0.publishedYM.map { "\($0 % 100)月" } }.joined(separator: "・"))
                                     .font(.subheadline).foregroundColor(Theme.studyKey)
+                                if !purchases.isPro {
+                                    if let month = papers.first(where: { store.studyPreview.paperRounds.contains($0.round) })?.publishedYM {
+                                        Text("\(month % 100)月分は全40問に挑戦できます")
+                                            .font(.footnote).foregroundColor(Theme.studyKey)
+                                    } else {
+                                        Label("Proで解放", systemImage: "lock.fill").font(.footnote).foregroundColor(Theme.muted)
+                                    }
+                                }
                                 if !questions.isEmpty {
                                     Text("回答済み \(answered) / \(questions.count)問").font(.footnote).foregroundColor(Theme.muted)
                                 }

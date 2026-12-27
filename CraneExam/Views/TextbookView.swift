@@ -114,7 +114,6 @@ struct ChapterSectionsView: View {
     @EnvironmentObject private var store: ExamStore
     @EnvironmentObject private var purchases: PurchaseStore
     @State private var showPaywall = false
-    private let freeSections = 4   // 無料は各章の先頭4節まで
     private let initialChapter: TBChapter
 
     init(chapter: TBChapter) { initialChapter = chapter }
@@ -137,7 +136,7 @@ struct ChapterSectionsView: View {
                 .padding(.bottom, 1)
 
                 ForEach(Array(chapter.sections.enumerated()), id: \.element.id) { idx, sec in
-                    let locked = idx >= freeSections && !purchases.isPro
+                    let locked = !purchases.isPro && !StudyPreview.sectionIDs.contains(sec.id)
                     if locked {
                         Button { showPaywall = true } label: {
                             sectionRow(number: idx + 1, title: sec.title, locked: true)
@@ -145,7 +144,7 @@ struct ChapterSectionsView: View {
                         .buttonStyle(StudyListPressStyle())
                     } else {
                         NavigationLink {
-                            SectionPagerView(chapter: chapter, start: idx)
+                            SectionPagerView(chapter: chapter, start: sec.id)
                         } label: {
                             sectionRow(number: idx + 1, title: sec.title, locked: false)
                         }
@@ -153,8 +152,8 @@ struct ChapterSectionsView: View {
                     }
                 }
 
-                if !purchases.isPro && chapter.sections.count > freeSections {
-                    Text("無料プランでは各章の先頭\(freeSections)節まで読めます。\(freeSections + 1)節目以降は Pro で解放されます。")
+                if !purchases.isPro {
+                    Text("鍵のない節では、図解と暗記クイズを利用できます。Proですべての節が開きます。")
                         .font(.system(size: 11.5)).foregroundColor(Theme.accent2)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 2).padding(.top, 2)
@@ -185,80 +184,79 @@ struct ChapterSectionsView: View {
 struct SectionPagerView: View {
     @EnvironmentObject private var store: ExamStore
     @EnvironmentObject private var purchases: PurchaseStore
-    private let freeSections = 4   // 無料は各章の先頭4節まで
     private let initialChapter: TBChapter
-    @State private var index: Int
+    @State private var selectedID: String
 
     private var chapter: TBChapter {
         store.textbook?.chapters.first(where: { $0.id == initialChapter.id }) ?? initialChapter
     }
 
-    /// 実際にページ送りできる節（無料は先頭4節まで）。
+    /// 連続していない節も、目次と同じIDで開く。
     private var secs: [TBSection] {
-        let all = chapter.sections
-        return purchases.isPro ? all : Array(all.prefix(freeSections))
+        chapter.sections.filter { purchases.isPro || StudyPreview.sectionIDs.contains($0.id) }
     }
 
-    init(chapter: TBChapter, start: Int) {
+    init(chapter: TBChapter, start: String) {
         initialChapter = chapter
-        _index = State(initialValue: start)
+        _selectedID = State(initialValue: start)
     }
 
     var body: some View {
+        let pages = secs
+        let index = pages.firstIndex { $0.id == selectedID } ?? 0
         VStack(spacing: 0) {
             // 進捗ヘッダー
             HStack(spacing: 10) {
                 Button {
-                    if index > 0 { withAnimation { index -= 1 } }
+                    if index > 0 { withAnimation { selectedID = pages[index - 1].id } }
                 } label: {
                     Image(systemName: "chevron.left").font(.system(size: 14, weight: .bold))
                 }
                 .disabled(index == 0).foregroundColor(index == 0 ? Theme.faint : Theme.accent2)
 
                 Spacer()
-                Text("\(index + 1) / \(secs.count) 節")
+                Text("第\((chapter.sections.firstIndex { $0.id == selectedID } ?? index) + 1)節 / 全\(chapter.sections.count)節")
                     .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
                 Spacer()
 
                 Button {
-                    if index < secs.count - 1 { withAnimation { index += 1 } }
+                    if index + 1 < pages.count { withAnimation { selectedID = pages[index + 1].id } }
                 } label: {
                     Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold))
                 }
-                .disabled(index == secs.count - 1)
-                .foregroundColor(index == secs.count - 1 ? Theme.faint : Theme.accent2)
+                .disabled(index + 1 >= pages.count)
+                .foregroundColor(index + 1 >= pages.count ? Theme.faint : Theme.accent2)
             }
             .padding(.horizontal, 16).padding(.vertical, 9)
             .background(Theme.raise)
             .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
 
             // 節本文(ページ=スワイプ移動)
-            TabView(selection: $index) {
-                ForEach(Array(secs.enumerated()), id: \.offset) { i, sec in
+            TabView(selection: $selectedID) {
+                ForEach(Array(pages.enumerated()), id: \.element.id) { i, sec in
                     SectionContentView(section: sec,
                                        position: i + 1,
-                                       total: secs.count)
+                                       total: pages.count)
                         .id("\(sec.id)-\(store.contentRevision)")
-                        .tag(i)
+                        .tag(sec.id)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .animation(.easeInOut, value: index)
+            .animation(.easeInOut, value: selectedID)
         }
         .background(Theme.bg.ignoresSafeArea())
         .navigationTitle("第\(chapter.id)章")
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: secs.count) { count in
-            index = min(index, max(0, count - 1))
+        .onChange(of: pages.map(\.id)) { ids in
+            if !ids.contains(selectedID), let first = ids.first { selectedID = first }
         }
         .onAppear { rememberSection() }
-        .onChange(of: index) { _ in rememberSection() }
+        .onChange(of: selectedID) { _ in rememberSection() }
         .trackStudyCompletion(kind: .textbook)
     }
 
     private func rememberSection() {
-        guard secs.indices.contains(index) else { return }
-        let section = secs[index]
+        guard let section = secs.first(where: { $0.id == selectedID }) else { return }
         store.rememberStudy(StudyPlace(kind: .textbook, title: section.title,
                                        chapterID: chapter.id, sectionID: section.id))
     }
@@ -266,6 +264,7 @@ struct SectionPagerView: View {
 
 /// 1節ぶんの本文(スクロール)
 struct SectionContentView: View {
+    @EnvironmentObject private var purchases: PurchaseStore
     let section: TBSection
     let position: Int
     let total: Int
@@ -343,12 +342,16 @@ struct SectionContentView: View {
                         .id(i)
                 }
 
-                HStack(spacing: 6) {
-                    Image(systemName: "hand.draw").font(.system(size: 11)).foregroundColor(Theme.faint)
-                    Text(position < total ? "スワイプで次の節へ" : "この章の最後の節です")
-                        .font(.system(size: 11)).foregroundColor(Theme.faint)
+                if position == total && !purchases.isPro {
+                    ProAccessButton(title: "Proですべての節を読む")
+                } else {
+                    HStack(spacing: 6) {
+                        Image(systemName: "hand.draw").font(.system(size: 11)).foregroundColor(Theme.faint)
+                        Text(position < total ? "スワイプで次の節へ" : "この章の最後の節です")
+                            .font(.system(size: 11)).foregroundColor(Theme.faint)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 20)
                 }
-                .frame(maxWidth: .infinity).padding(.vertical, 20)
             }
             .padding(.horizontal, 20).padding(.vertical, 22)
         }

@@ -435,7 +435,7 @@ struct GlossaryChapterView: View {
                     .accessibilityValue(category.isEmpty ? "すべての分野" : category)
                 }
                 if !lockedIDs.isEmpty {
-                    Text("無料プランでは各章の先頭10項目まで。残りは Pro で解放できます。")
+                    Text("各章の先頭10項目を閲覧できます。すべての用語を読むには Pro が必要です。")
                         .font(.subheadline).foregroundColor(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }

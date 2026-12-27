@@ -3,6 +3,26 @@ import Foundation
 @main
 struct PromotionVerification {
     static func main() {
+        guard !PromotionPolicy.enrollmentOpen, let switchDate = PromotionPolicy.enrollmentEndsAt else {
+            preconditionFailure("Access policy must have a cutoff")
+        }
+        let first = PromotionPolicy.legacyBuilds.upperBound
+        precondition(PromotionPolicy.preservesAccess(originalBuild: "202610090722",
+            originalPurchaseDate: switchDate.addingTimeInterval(86400), production: true))
+        for build in ["1001", "1002", "1003", "1.0", ""] {
+            precondition(!PromotionPolicy.preservesAccess(originalBuild: build,
+                originalPurchaseDate: switchDate.addingTimeInterval(86400), production: true))
+        }
+        precondition(PromotionPolicy.preservesAccess(originalBuild: String(first - 1),
+            originalPurchaseDate: switchDate.addingTimeInterval(86400), production: true))
+        precondition(!PromotionPolicy.preservesAccess(originalBuild: String(first),
+            originalPurchaseDate: switchDate, production: true))
+        precondition(!PromotionPolicy.preservesAccess(originalBuild: String(first + 1),
+            originalPurchaseDate: switchDate.addingTimeInterval(60), production: true))
+        precondition(!PromotionPolicy.preservesAccess(originalBuild: "1.0",
+            originalPurchaseDate: switchDate.addingTimeInterval(-1), production: false))
+        precondition(PromotionPolicy.preservesAccess(originalBuild: "1.0",
+            originalPurchaseDate: switchDate.addingTimeInterval(-1), production: true))
         let start = Date(timeIntervalSince1970: 1_000_000)
         let end = start.addingTimeInterval(100_000)
         // 募集中／終了後の既存取得者／終了時刻以降の新規取得者。

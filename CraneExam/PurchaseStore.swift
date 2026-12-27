@@ -18,21 +18,20 @@ final class PurchaseStore: ObservableObject {
     @Published private(set) var hasPaidPro = false
     @Published private(set) var hasLifetimeFreeAccess: Bool
     var isPro: Bool { hasPaidPro || hasLifetimeFreeAccess }
-    private let lifetimeKey = "cr_lifetime_free_access_v1"
+    private static let lifetimeKey = "cr_lifetime_free_access_v1"
     /// 販売中の Offering(RevenueCat の "current" offering)
     @Published var currentOffering: Offering?
     /// 購入/復元の処理中
-    @Published var isWorking = false
+    @Published var isWorking = true
     /// 画面に出すお知らせ(エラー・復元結果など)
     @Published var message: String?
 
     init() {
-        hasLifetimeFreeAccess = PromotionPolicy.enrollmentOpen
-            || UserDefaults.standard.bool(forKey: "cr_lifetime_free_access_v1")
-        if PromotionPolicy.enrollmentOpen {
-            UserDefaults.standard.set(true, forKey: lifetimeKey)
-        }
+        // TestFlight では旧テスト版が記録したフラグを使わず、本番用の記録も消さない。
+        let sandbox = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        hasLifetimeFreeAccess = !sandbox && UserDefaults.standard.bool(forKey: Self.lifetimeKey)
         Task {
+            defer { isWorking = false }
             await refresh()
             if !isPro { await loadOfferings() }
         }
@@ -46,13 +45,15 @@ final class PurchaseStore: ObservableObject {
         }
     }
 
-    /// Apple署名を検証した初回取得日で、無料公開終了後の再取得も復元する。
+    /// 署名検証済みの初回取得情報で旧版ユーザーの権利を復元する。
     private func restoreFreeAccess() async {
         guard let result = try? await AppTransaction.shared,
               case .verified(let transaction) = result,
-              PromotionPolicy.qualifies(originalPurchaseDate: transaction.originalPurchaseDate) else { return }
+              PromotionPolicy.preservesAccess(originalBuild: transaction.originalAppVersion,
+                                              originalPurchaseDate: transaction.originalPurchaseDate,
+                                              production: transaction.environment == .production) else { return }
         hasLifetimeFreeAccess = true
-        UserDefaults.standard.set(true, forKey: lifetimeKey)
+        UserDefaults.standard.set(true, forKey: Self.lifetimeKey)
     }
 
     /// 販売商品(default offering)を読み込む
@@ -72,13 +73,17 @@ final class PurchaseStore: ObservableObject {
 
     /// 購入する
     func buyPro() async {
-        guard !isPro else { return }
-        guard let pkg = proPackage else {
-            message = "商品を読み込めませんでした。通信環境を確認し、少し待って再度お試しください。"
-            return
-        }
+        guard !isPro, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
+        guard let pkg = proPackage else {
+            // 初回読込に失敗した場合は価格の再表示だけを行い、購入には進まない。
+            await loadOfferings()
+            if proPackage == nil {
+                message = "商品を読み込めませんでした。通信環境を確認し、少し待って再度お試しください。"
+            }
+            return
+        }
         do {
             let result = try await Purchases.shared.purchase(package: pkg)
             if result.userCancelled { return }
@@ -90,11 +95,12 @@ final class PurchaseStore: ObservableObject {
 
     /// 購入を復元する(機種変更・再インストール時)
     func restore() async {
+        guard !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
         await restoreFreeAccess()
         if hasLifetimeFreeAccess {
-            message = "無期限の無料利用が有効です。教材・過去問・用語・相関図をすべて使えます。"
+            message = "クレーン Pro の利用権が有効です。教材・過去問・用語集・相関図をすべて利用できます。"
             return
         }
         if let info = try? await Purchases.shared.restorePurchases() {

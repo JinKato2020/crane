@@ -190,7 +190,49 @@ extension Exam {
         return "第\(round)章　\(title)"
     }
 
-    var requiresPracticePro: Bool { questions.contains { $0.practicePaper?.requiresPro == true } }
+}
+
+/// 教材の読込時に一度だけ決定する。並べ替えや絞り込みで対象を増やさない。
+struct StudyPreview {
+    static let sectionIDs: Set<String> = [
+        "1-1", "1-4", "2-0", "2-5", "3-1", "3-2", "4-1", "4-7"
+    ]
+    static let originalsPerChapter = 20
+    let paperRounds: Set<Int>
+    private let originalNumbers: [Int: Set<Int>]
+
+    init(groups: PastPaperGroups, originals: [Exam]) {
+        // 配信で新しい公表回が追加されても、各一覧の最新1回を対象にする。
+        paperRounds = Set([groups.recent.first?.round, groups.earlier.first?.round].compactMap { $0 })
+        var samples: [Int: Set<Int>] = [:]
+        for chapter in originals {
+            // 各節から順に1問ずつ。教材を読める節を優先し、同じ節では問題番号順。
+            let grouped = Dictionary(grouping: chapter.questions) { $0.textbookReferences.first?.section ?? "" }
+            let sections = grouped.keys.sorted { a, b in
+                let first = Self.sectionIDs.contains(a)
+                return first == Self.sectionIDs.contains(b) ? a < b : first
+            }
+            let lists = sections.map { (grouped[$0] ?? []).map(\.no).sorted() }
+            var ids = Set<Int>()
+            for index in 0..<Self.originalsPerChapter {
+                for list in lists where list.indices.contains(index) && ids.count < Self.originalsPerChapter {
+                    ids.insert(list[index])
+                }
+                if ids.count == Self.originalsPerChapter { break }
+            }
+            samples[chapter.round] = ids
+        }
+        originalNumbers = samples
+    }
+
+    func includes(_ question: Question, chapter: Int) -> Bool {
+        if let paper = question.practicePaper { return paperRounds.contains(paper.round) }
+        return originalNumbers[chapter]?.contains(question.no) == true
+    }
+
+    func includes(session: Exam) -> Bool {
+        session.questions.allSatisfy { includes($0, chapter: session.round) }
+    }
 }
 
 /// Two indices over the same IDs. The recent four are never supplied to this library.

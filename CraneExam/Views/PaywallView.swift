@@ -1,5 +1,20 @@
 import SwiftUI
 
+/// 学習中に自動表示せず、利用者が選んだときだけ購入画面を開く。
+struct ProAccessButton: View {
+    let title: String
+    @State private var showPaywall = false
+
+    var body: some View {
+        Button { showPaywall = true } label: {
+            Label(title, systemImage: "lock.fill")
+                .font(.subheadline.bold()).foregroundColor(Theme.studyKey)
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .sheet(isPresented: $showPaywall) { PaywallView() }
+    }
+}
+
 /// Pro(買い切り)購入画面。過去問タブ・設定から .sheet で提示する。
 struct PaywallView: View {
     @EnvironmentObject var purchases: PurchaseStore
@@ -7,14 +22,21 @@ struct PaywallView: View {
 
     @EnvironmentObject private var store: ExamStore
 
-    private var benefits: [String] { [
-        "過去問 全\(store.exams.count)回分を解放（練習問題にある回を含む）",
-        "教材 全4章のすべての節を制限なく閲覧",
-        "用語集 全4章のすべての用語を閲覧",
-        "相関図 第1〜4章をすべて閲覧",
-        "何度でも挑戦でき、成績・弱点も記録",
-        "一度の購入でずっと使える(買い切り・定期課金なし)"
-    ] }
+    private var benefits: [String] {
+        let papers = store.exams
+        let originalCount = store.practiceChapters.reduce(0) {
+            $0 + $1.questions.filter(PracticeFilter.original.includes).count
+        }
+        let chapters = store.textbook?.chapters ?? []
+        return [
+            "過去問 全\(papers.count)回分・\(papers.reduce(0) { $0 + $1.questions.count })問",
+            "オリジナル練習問題 全\(originalCount)問",
+            "図解教材 全\(chapters.count)章・\(chapters.reduce(0) { $0 + $1.sections.count })節と暗記クイズ",
+            "用語集 全\(chapters.reduce(0) { $0 + ($1.glossary?.count ?? 0) })項目",
+            "第1〜4章の相関図",
+            "一度の購入でずっと使える（定期課金なし）"
+        ]
+    }
 
     var body: some View {
         ScrollView {
@@ -66,9 +88,10 @@ struct PaywallView: View {
                 Button {
                     Task { await purchases.restore() }
                 } label: {
-                    Text("購入を復元")
+                    Text("利用権を復元")
                         .font(.system(size: 13, weight: .semibold)).foregroundColor(Theme.accent2)
                 }
+                .disabled(purchases.isWorking)
 
                 Text("お支払いは Apple ID に請求されます。買い切りのため定期課金はありません。")
                     .font(.system(size: 11)).foregroundColor(Theme.faint)
@@ -91,9 +114,9 @@ struct PaywallView: View {
     }
 
     private var buttonTitle: String {
-        if purchases.hasLifetimeFreeAccess { return "無期限無料で利用できます" }
-        if purchases.isPro { return "購入済み" }
+        if purchases.hasPaidPro { return "購入済み" }
+        if purchases.isPro { return "クレーン Pro 有効" }
         if let p = purchases.priceText { return "\(p) で解放(買い切り)" }
-        return "Pro を購入"
+        return purchases.isWorking ? "利用権と価格を確認中" : "価格を再読み込み"
     }
 }

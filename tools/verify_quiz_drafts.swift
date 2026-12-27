@@ -91,6 +91,14 @@ struct VerifyQuizDrafts {
         }
         let book = try JSONDecoder().decode(Textbook.self, from: Data(contentsOf: root.appendingPathComponent("textbook.json")))
         let library = PracticeLibrary(originals: originals, earlier: groups.earlier)
+        let preview = StudyPreview(groups: groups, originals: originals)
+        let expectedRounds = Set([groups.recent.first?.round, groups.earlier.first?.round].compactMap { $0 })
+        precondition(preview.paperRounds == expectedRounds && expectedRounds.count == 2)
+        let selected = book.chapters.flatMap(\.sections).filter { StudyPreview.sectionIDs.contains($0.id) }
+        precondition(selected.count == 8)
+        for chapter in book.chapters {
+            precondition(chapter.sections.filter { StudyPreview.sectionIDs.contains($0.id) }.count == 2)
+        }
         let recent = Set(groups.recent.flatMap { $0.questions.map(\.no) })
         let expected = groups.earlier.flatMap { $0.questions.map(\.no) }.sorted()
         let all = library.chapters.flatMap(\.questions)
@@ -102,6 +110,15 @@ struct VerifyQuizDrafts {
         for chapter in library.chapters {
             let paper = PracticeFilter.paper.subset(of: chapter)
             let original = PracticeFilter.original.subset(of: chapter)
+            let samples = original.questions.filter { preview.includes($0, chapter: chapter.round) }
+            precondition(samples.count == 20)
+            precondition(!preview.includes(session: original))
+            let trial = ChapterPracticeBank.session(from: chapter, questions: samples)
+            precondition(preview.includes(session: trial))
+            let saved = QuizDraft(exam: trial, chapterSource: chapter, limited: false, now: Date())
+            guard let restored = saved.restore(from: chapter) else { preconditionFailure("preview restore") }
+            precondition(preview.includes(session: restored))
+            precondition(paper.questions.filter { preview.includes($0, chapter: chapter.round) }.count == 10)
             precondition(paper.questions.count + original.questions.count == chapter.questions.count)
             precondition(paper.practiceFilter == .paper && original.practiceFilter == .original)
             precondition(chapter.practiceFilter == nil)
@@ -120,7 +137,7 @@ struct VerifyQuizDrafts {
         }
         for (source, paper) in zip(groups.earlier, library.papers) {
             let session = ChapterPracticeBank.session(from: paper, questions: paper.questions)
-            precondition(session.requiresPracticePro == (source.round > 1))
+            precondition(preview.includes(session: session) == (source.round == groups.earlier.first?.round))
             precondition(session.questions.map(\.choices) == source.questions.map(\.choices))
             let draft = QuizDraft(exam: session, chapterSource: paper, limited: false, now: Date())
             precondition(draft.restore(from: paper)?.questions.count == source.questions.count)

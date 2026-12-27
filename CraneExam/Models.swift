@@ -130,7 +130,6 @@ struct PracticePaper: Codable {
     let chapter: Int
 
     var label: String { "\(month / 100)年\(month % 100)月" }
-    var requiresPro: Bool { round > 1 }
 }
 
 /// Keys are the actual choice or statement text. Numbers change when a practice

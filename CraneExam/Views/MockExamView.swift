@@ -158,7 +158,7 @@ struct PastPaperList: View {
     }
 
     private func examRow(_ exam: Exam) -> some View {
-        let locked = exam.round > 1 && !purchases.isPro
+        let locked = !purchases.isPro && !store.studyPreview.paperRounds.contains(exam.round)
         let r = store.latestResult(round: exam.round)
         return VStack(spacing: 13) {
             infoHeader(exam: exam, locked: locked, result: r)

@@ -13,7 +13,7 @@ struct PastQuestionRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var title: String { store.paperLabel(round: round, question: question) }
-    private var locked: Bool { round > 1 && !purchases.isPro }
+    private var locked: Bool { !purchases.isPro && !store.studyPreview.paperRounds.contains(round) }
 
     var body: some View {
         Card(padding: 14) {
@@ -24,7 +24,7 @@ struct PastQuestionRow: View {
                     Spacer()
                     QuestionBookmarkButton(id: QuestionBookmarkID.mock(round: round, question: question.no))
                 }
-                Text(question.text).font(.subheadline).foregroundColor(Theme.muted).lineLimit(3)
+                Text(locked ? "Proで解放" : question.text).font(.subheadline).foregroundColor(Theme.muted).lineLimit(3)
                 let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
                 layout {
                     Button {

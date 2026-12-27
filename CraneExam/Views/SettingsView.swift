@@ -187,7 +187,7 @@ struct SettingsView: View {
                 HStack(spacing: 12) {
                     iconBox("crown.fill")
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(purchases.hasLifetimeFreeAccess ? "無期限無料で利用できます" : "クレーン Pro 有効")
+                        Text("クレーン Pro 有効")
                             .font(.subheadline.bold()).foregroundColor(Theme.fg)
                         Text("教材・過去問・用語・相関図をすべて解放")
                             .font(.caption).foregroundColor(Theme.faint)

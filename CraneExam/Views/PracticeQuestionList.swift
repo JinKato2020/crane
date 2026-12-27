@@ -10,7 +10,7 @@ struct PracticeActions: View {
     @State private var paywall = false
 
     var body: some View {
-        let available = questions.filter { purchases.isPro || $0.practicePaper?.requiresPro != true }
+        let available = questions.filter { purchases.isPro || store.studyPreview.includes($0, chapter: source.round) }
         let subset = Exam(round: source.round, title: source.title, questions: available)
         let missing = store.practiceProgress.unanswered(in: subset)
         let wrong = store.practiceProgress.mistakes(in: subset)
@@ -19,12 +19,12 @@ struct PracticeActions: View {
             VStack(spacing: 8) {
                 if available.isEmpty {
                     Button { paywall = true } label: {
-                        Label("過去問をProで解放", systemImage: "lock.fill")
+                        Label("この問題をProで解放", systemImage: "lock.fill")
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                 } else {
                     if limited {
-                        Text("無料で解ける\(available.count)問が対象です。")
+                        Text("全\(questions.count)問のうち、現在解ける\(available.count)問が対象です。")
                             .font(.footnote).foregroundColor(Theme.muted)
                     }
                     let target = missing.isEmpty ? available : missing
@@ -77,7 +77,8 @@ struct PracticeQuestionList: View {
     var body: some View {
         let questions = section?.questions ?? source.questions
         let visible = questions.filter { filter.includes($0) }
-        let done = visible.filter { !history($0).isEmpty }.count
+        let available = visible.filter { purchases.isPro || store.studyPreview.includes($0, chapter: source.round) }
+        let done = available.filter { !history($0).isEmpty }.count
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 if let section {
@@ -91,13 +92,16 @@ struct PracticeQuestionList: View {
                     Text("章・節別と解答履歴を共有しています。")
                         .font(.footnote).foregroundColor(Theme.muted)
                 }
-                Text("回答済み \(done) / \(visible.count)問")
-                    .font(.subheadline).foregroundColor(Theme.muted)
+                if !available.isEmpty {
+                    Text("回答済み \(done) / \(available.count)問")
+                        .font(.subheadline).foregroundColor(Theme.muted)
+                }
                 if visible.isEmpty {
                     Text("この節には「\(filter.rawValue)」の問題がありません。")
                         .font(.subheadline).foregroundColor(Theme.muted)
                 } else {
-                    if let saved = store.savedQuiz(round: source.round, chapter: true, filter: filter) {
+                    if let saved = store.savedQuiz(round: source.round, chapter: true, filter: filter),
+                       purchases.isPro || store.studyPreview.includes(session: saved.exam) {
                         Button {
                             session = PracticeSession(exam: saved.exam, resume: saved.draft)
                         } label: {
@@ -129,7 +133,7 @@ struct PracticeQuestionList: View {
 
     private func row(_ q: Question, number: Int) -> some View {
         let attempts = history(q)
-        let locked = q.practicePaper?.requiresPro == true && !purchases.isPro
+        let locked = !purchases.isPro && !store.studyPreview.includes(q, chapter: source.round)
         let title = q.practicePaper.map { "過去問　\($0.label)　問\(q.numberForDisplay)" } ?? "問題\(number)"
         let parts = q.text.split(separator: "\n", maxSplits: 1)
         let stem = q.practicePaper != nil && parts.count == 2 && parts[0].contains("公表") ? String(parts[1]) : q.text

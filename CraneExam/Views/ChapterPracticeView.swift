@@ -9,6 +9,7 @@ struct PracticeSession: Identifiable {
 
 struct ChapterPracticeView: View {
     @EnvironmentObject private var store: ExamStore
+    @EnvironmentObject private var purchases: PurchaseStore
     @State private var byMonth = false
     @State private var filter: PracticeFilter = .paper
     @State private var session: PracticeSession?
@@ -84,15 +85,17 @@ struct ChapterPracticeView: View {
     }
 
     private func chapterCard(_ chapter: Exam) -> some View {
-        let unanswered = store.practiceProgress.unanswered(in: chapter)
-        let mistakes = store.practiceProgress.mistakes(in: chapter)
-        let total = chapter.questions.count
+        let available = chapter.questions.filter { purchases.isPro || store.studyPreview.includes($0, chapter: chapter.round) }
+        let subset = Exam(round: chapter.round, title: chapter.title, questions: available)
+        let unanswered = store.practiceProgress.unanswered(in: subset)
+        let mistakes = store.practiceProgress.mistakes(in: subset)
+        let total = available.count
         let answered = total - unanswered.count
         let correct = answered - mistakes.count
         let subject = chapter.questions.first?.subject
         return StudyListRow(number: chapter.round, title: chapter.title,
                             tint: Theme.subjectColor(subject ?? ""), isChapter: true) {
-            Text("\(filter.rawValue) \(total)問")
+            Text(total == chapter.questions.count ? "\(filter.rawValue) \(total)問" : "\(filter.rawValue) 全\(chapter.questions.count)問のうち\(total)問に挑戦できます")
                 .font(.caption).foregroundStyle(Theme.muted)
             if let saved = store.savedQuiz(round: chapter.round, chapter: true, filter: filter) {
                 Text("中断中　\(saved.draft.resumeLabel)").font(.footnote.bold()).foregroundColor(Theme.studyKey)
@@ -111,6 +114,7 @@ private struct PracticeSectionsView: View {
     @Binding var session: PracticeSession?
     @Binding var filter: PracticeFilter
     @EnvironmentObject private var store: ExamStore
+    @EnvironmentObject private var purchases: PurchaseStore
 
     var body: some View {
         ScrollView {
@@ -120,7 +124,9 @@ private struct PracticeSectionsView: View {
                                         tint: Theme.subjectColor(chapter.questions.first?.subject ?? ""))
                     PracticeFilterPicker(filter: $filter, questions: chapter.questions)
                     let subset = filter.subset(of: chapter)
-                    if let saved = store.savedQuiz(round: chapter.round, chapter: true, filter: filter) {
+                    let saved = store.savedQuiz(round: chapter.round, chapter: true, filter: filter)
+                    let canResume = saved.map { purchases.isPro || store.studyPreview.includes(session: $0.exam) } ?? false
+                    if let saved, canResume {
                         Button {
                             session = PracticeSession(exam: saved.exam, resume: saved.draft)
                         } label: {
@@ -141,7 +147,7 @@ private struct PracticeSectionsView: View {
                     if subset.questions.isEmpty {
                         Text("この章には「\(filter.rawValue)」の問題がありません。")
                             .font(.subheadline).foregroundColor(Theme.muted)
-                    } else if store.savedQuiz(round: chapter.round, chapter: true, filter: filter) == nil {
+                    } else if !canResume {
                         PracticeActions(source: chapter, questions: subset.questions, session: $session)
                     }
                 }
@@ -154,14 +160,19 @@ private struct PracticeSectionsView: View {
     }
 
     private func sectionRow(_ section: PracticeSection) -> some View {
-        let answered = section.questions.filter {
+        let available = section.questions.filter { purchases.isPro || store.studyPreview.includes($0, chapter: chapterID) }
+        let answered = available.filter {
             !store.practiceProgress.history(chapter: chapterID, question: $0.no).isEmpty
         }.count
         let subject = store.practiceChapters.first { $0.round == chapterID }?.questions.first?.subject
         return StudyListRow(number: section.ordinal, title: section.title,
                             tint: Theme.subjectColor(subject ?? "")) {
-            Text(section.questions.isEmpty ? "\(filter.rawValue)なし" : "回答済み \(answered) / \(section.questions.count)問")
-                .font(.caption).foregroundStyle(Theme.muted)
+            if available.isEmpty && !section.questions.isEmpty {
+                Label("Proで解放", systemImage: "lock.fill").font(.caption).foregroundStyle(Theme.muted)
+            } else {
+                Text(section.questions.isEmpty ? "\(filter.rawValue)なし" : "回答済み \(answered) / \(available.count)問")
+                    .font(.caption).foregroundStyle(Theme.muted)
+            }
         }
     }
 
@@ -212,6 +223,7 @@ struct PracticeOutcomeBadge: View {
 struct PracticeSessionView: View {
     @State private var run: PracticeSession
     let returnTitle: String
+    @EnvironmentObject private var store: ExamStore
     @EnvironmentObject private var purchases: PurchaseStore
 
     init(selection: PracticeSession, returnTitle: String = "問題一覧") {
@@ -220,7 +232,7 @@ struct PracticeSessionView: View {
     }
 
     var body: some View {
-        if run.exam.requiresPracticePro && !purchases.isPro {
+        if !purchases.isPro && !store.studyPreview.includes(session: run.exam) {
             PaywallView()
         } else {
             NavigationStack {
@@ -235,6 +247,7 @@ struct PracticeSessionView: View {
 }
 
 struct ChapterPracticeResultView: View {
+    @EnvironmentObject private var purchases: PurchaseStore
     let exam: Exam
     let correct: Int
     let mistakes: [Question]
@@ -258,6 +271,9 @@ struct ChapterPracticeResultView: View {
                             .foregroundColor(Color(hex: 0x241703)).background(Theme.gold)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
+                }
+                if !purchases.isPro {
+                    ProAccessButton(title: "Proですべての練習問題を解く")
                 }
                 Button("完了") { dismiss() }
                     .frame(minHeight: 44).foregroundColor(Theme.accent2)
