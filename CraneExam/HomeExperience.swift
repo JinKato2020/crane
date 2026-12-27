@@ -50,7 +50,7 @@ struct HomeHeroCatalog: Codable, Equatable {
 enum StudyKind: String, Codable, CaseIterable {
     case textbook, glossary, exam
     var label: String {
-        switch self { case .textbook: return "教材"; case .glossary: return "用語"; case .exam: return "模試" }
+        switch self { case .textbook: return "教材"; case .glossary: return "用語"; case .exam: return "過去問" }
     }
     var symbol: String {
         switch self { case .textbook: return "book"; case .glossary: return "character.book.closed"; case .exam: return "doc.text" }

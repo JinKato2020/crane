@@ -52,7 +52,7 @@ struct QuizView: View {
         .toolbar(.hidden, for: .tabBar)
         .onAppear {
             if mode == .full {
-                store.rememberStudy(StudyPlace(kind: .exam, title: "模擬試験 第\(exam.round)回", examRound: exam.round))
+                store.rememberStudy(StudyPlace(kind: .exam, title: exam.paperTitle, examRound: exam.round))
             }
             if clock == nil { clock = MockExamClock(limited: timeLimitEnabled, startedAt: Date()) }
             updateClock()
@@ -79,7 +79,7 @@ struct QuizView: View {
                             .font(.system(size: 13, weight: .bold))
                     }.foregroundColor(Theme.muted)
                     Spacer()
-                    Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : "第\(exam.round)回 模擬試験")
+                    Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : exam.paperTitle)
                         .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
                     Spacer()
                     HStack(spacing: 5) {
@@ -153,9 +153,9 @@ struct QuizView: View {
                     }
                     .padding(16)
                 }
-                .id(mode == .chapter ? q.no : 0)
+                .id(q.no)
                 .onChange(of: answered) { revealed in
-                    if mode == .chapter && revealed {
+                    if !timeLimitEnabled && revealed {
                         withAnimation { proxy.scrollTo("explanation", anchor: .top) }
                     }
                 }

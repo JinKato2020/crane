@@ -18,7 +18,7 @@ struct RootView: View {
             ChapterPracticeView()
                 .tabItem { Label("練習問題", systemImage: "pencil") }.tag(Router.practiceTab)
             MockExamView()
-                .tabItem { Label("模試・成績", systemImage: "doc.text.fill") }.tag(2)
+                .tabItem { Label("過去問", systemImage: "doc.text.fill") }.tag(2)
             SettingsView()
                 .tabItem { Label("設定", systemImage: "gearshape.fill") }.tag(4)
         }

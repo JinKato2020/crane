@@ -43,7 +43,7 @@ struct ResultView: View {
             .padding(16)
         }
         .background(Theme.bg.ignoresSafeArea())
-        .navigationTitle("模擬試験 結果")
+        .navigationTitle("過去問の結果")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $detail) { d in
             QuestionDetailView(round: d.round, q: d.q).environmentObject(store)
@@ -70,7 +70,7 @@ struct ResultView: View {
     private var hero: some View {
         Card(padding: 18) {
             VStack(spacing: 8) {
-                Text("第\(exam.round)回 模擬試験 · \(dateStr(result.date))")
+                Text("\(exam.paperTitle) · \(dateStr(result.date))")
                     .font(.system(size: 12)).foregroundColor(Theme.muted)
                 Ring(progress: Double(result.examScore) / 100, size: 128, line: 12,
                      label: "\(result.examScore)", sub: "点 / 100")

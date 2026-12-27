@@ -2,7 +2,8 @@ import Foundation
 
 /// 科目免除のない学科試験。案内と模試で同じ時間を表示する。
 enum CraneExamFormat {
-    static let mockRoundCount = 8
+    static let originalRounds = 1...8  // 既存の成績やブックマークが参照するID
+    static let recentPaperCount = 4
     static let durationMinutes = 150
     static let durationLabel = "2時間30分"
     static let durationSeconds = durationMinutes * 60
@@ -53,12 +54,73 @@ struct MockExamScore {
     }
 }
 
-/// 1回分の模擬試験
+/// 1回分の問題セット
 struct Exam: Codable, Identifiable {
     let round: Int
     let title: String
     let questions: [Question]
+    // 追加分は公表年月（YYYYMM）を保存用IDにも使い、旧版の9〜12回と区別する。
+    var publishedYM: Int? = nil
     var id: Int { round }
+
+    var publicationLabel: String? {
+        if let ym = publishedYM { return "\(ym / 100)年\(ym % 100)月公表" }
+        guard let end = title.range(of: "公表") else { return nil }
+        return String(title[..<end.upperBound])
+    }
+
+    var paperTitle: String {
+        publicationLabel.map { "過去問　" + $0 } ?? "演習問題 第\(round)回"
+    }
+}
+
+/// 保存用の番号は並び順から独立させる。旧形式は従来の回順で表示する。
+struct PastPaperGroups {
+    let recent: [Exam]
+    let earlier: [Exam]
+
+    init(_ exams: [Exam]) {
+        let ordered = exams.sorted {
+            let left = $0.publishedYM ?? 0
+            let right = $1.publishedYM ?? 0
+            return left == right ? $0.round < $1.round : left > right
+        }
+        recent = Array(ordered.prefix(CraneExamFormat.recentPaperCount))
+        earlier = Array(ordered.dropFirst(CraneExamFormat.recentPaperCount))
+    }
+
+    static func decode(_ data: Data) -> PastPaperGroups? {
+        guard let exams = try? JSONDecoder().decode([Exam].self, from: data) else { return nil }
+        let ids = Set(exams.map(\.round))
+        let original = CraneExamFormat.originalRounds
+        guard ids.count == exams.count, ids.isSuperset(of: original) else { return nil }
+        // 旧形式の内蔵教材・旧OTAでは移動済みの第9〜12回を再掲載しない。
+        if exams.allSatisfy({ $0.publishedYM == nil }) {
+            guard ids.allSatisfy({ (1...12).contains($0) }) else { return nil }
+            return PastPaperGroups(exams.filter { original.contains($0.round) })
+        }
+        var dates = Set<Int>()
+        for exam in exams {
+            guard let ym = exam.publishedYM, (190001...999912).contains(ym),
+                  (1...12).contains(ym % 100), dates.insert(ym).inserted,
+                  (original.contains(exam.round) || exam.round == ym),
+                  exam.questions.count == 40, Set(exam.questions.map(\.no)).count == 40,
+                  exam.questions.map(\.numberForDisplay) == Array(1...40) else { return nil }
+            for subject in SUBJECTS {
+                guard exam.questions.filter({ $0.subject == subject }).count == 10 else { return nil }
+            }
+            for q in exam.questions {
+                guard q.no > 0, !q.text.isEmpty, !q.explanation.isEmpty,
+                      q.choices.count == 5, Set(q.choices).count == 5,
+                      !q.choices.contains(""), (1...5).contains(q.answer) else { return nil }
+                if q.choiceRows != nil || q.choiceHeaders != nil {
+                    guard let headers = q.choiceHeaders, !headers.isEmpty, let rows = q.choiceRows,
+                          rows.count == 5, rows.allSatisfy({ $0.count == headers.count }) else { return nil }
+                }
+            }
+        }
+        return PastPaperGroups(exams)
+    }
 }
 
 /// 1問

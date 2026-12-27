@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// ブックマーク一覧（ホームから独立した画面として開く）。
-/// 模試の保存済み問題を見返し、章別の保存済み問題を解き直す。
+/// 過去問の保存済み問題を見返し、章別の保存済み問題を解き直す。
 struct BookmarkView: View {
     @EnvironmentObject var store: ExamStore
     @Environment(\.dismiss) private var dismiss
@@ -30,7 +30,7 @@ struct BookmarkView: View {
                         ForEach(practice) { practiceRow($0) }
                     }
                     if !mock.isEmpty {
-                        SectionHead(title: "模試", trailing: "\(mock.count)問")
+                        SectionHead(title: "過去問", trailing: "\(mock.count)問")
                         ForEach(mock) { item in
                             QCard(round: item.round, q: item.q,
                                   tagColor: Theme.accent2, tagText: "保存済",

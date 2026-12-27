@@ -7,7 +7,46 @@ struct MockExamVerification {
         let root = URL(fileURLWithPath: CommandLine.arguments[1])
         let exams = try JSONDecoder().decode([Exam].self,
             from: Data(contentsOf: root.appendingPathComponent("exams.json")))
-        precondition(exams.map(\.round) == Array(1...CraneExamFormat.mockRoundCount))
+        precondition(exams.map(\.round) == Array(CraneExamFormat.originalRounds))
+        // OTAの配列順が変わっても公表順を維持し、章別練習用の並べ替えは行わない。
+        let groups = PastPaperGroups(Array(exams.reversed()))
+        precondition(groups.recent.map(\.round) == [1, 2, 3, 4])
+        precondition(groups.earlier.map(\.round) == [5, 6, 7, 8])
+        precondition(PastPaperGroups([]).recent.isEmpty)
+        precondition(PastPaperGroups(Array(exams.prefix(3))).earlier.isEmpty)
+        for (before, after) in zip(exams, groups.recent + groups.earlier) {
+            precondition(before.questions.map(\.no) == after.questions.map(\.no))
+            precondition(before.questions.map(\.choices) == after.questions.map(\.choices))
+        }
+        let dated = Exam(round: 5, title: "2024年10月公表 過去問（再構成）", questions: [])
+        precondition(dated.paperTitle == "過去問　2024年10月公表")
+        let legacy = Exam(round: 1, title: "第1回 模擬試験", questions: [])
+        precondition(legacy.paperTitle == "演習問題 第1回")
+        // 旧形式から移行し、新旧両方向への追加、履歴と誤配信の防止を確認。
+        func decode(_ items: [Exam]) throws -> PastPaperGroups? {
+            PastPaperGroups.decode(try JSONEncoder().encode(items))
+        }
+        let legacyGroups = try decode(exams)
+        precondition(legacyGroups?.earlier.count == 4)
+        let months = [202610, 202604, 202510, 202504, 202410, 202404, 202310, 202304]
+        let datedPapers = zip(exams, months).map { exam, month in
+            Exam(round: exam.round, title: exam.title, questions: exam.questions, publishedYM: month)
+        }
+        func paper(_ ym: Int) -> Exam {
+            Exam(round: ym, title: "過去問", questions: exams[0].questions, publishedYM: ym)
+        }
+        let more = try decode([paper(202210), paper(202704)] + datedPapers)
+        precondition(more?.recent.map(\.round) == [202704, 1, 2, 3])
+        precondition(more?.earlier.map(\.round) == [4, 5, 6, 7, 8, 202210])
+        precondition(more?.earlier.first?.paperTitle == "過去問　2025年4月公表")
+        let oldOnly = try decode(datedPapers + [paper(202210)])
+        precondition(oldOnly?.earlier.count == 5 && oldOnly?.recent.count == 4)
+        for invalid in [paper(202613), paper(202610), datedPapers[0], legacy,
+                        Exam(round: 9, title: "旧版", questions: exams[0].questions, publishedYM: 202210),
+                        Exam(round: 202210, title: "不足", questions: [], publishedYM: 202210)] {
+            let rejected = try decode(datedPapers + [invalid])
+            precondition(rejected == nil)
+        }
         let start = Date(timeIntervalSince1970: 1_000_000)
         let limited = MockExamClock(limited: true, startedAt: start)
         let unlimited = MockExamClock(limited: false, startedAt: start)

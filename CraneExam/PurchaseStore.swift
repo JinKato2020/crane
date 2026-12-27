@@ -94,7 +94,7 @@ final class PurchaseStore: ObservableObject {
         defer { isWorking = false }
         await restoreFreeAccess()
         if hasLifetimeFreeAccess {
-            message = "無期限の無料利用が有効です。教材・模試・用語・相関図をすべて使えます。"
+            message = "無期限の無料利用が有効です。教材・過去問・用語・相関図をすべて使えます。"
             return
         }
         if let info = try? await Purchases.shared.restorePurchases() {

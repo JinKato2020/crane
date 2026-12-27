@@ -97,8 +97,7 @@ enum TestFlightOTA {
             guard let book = try? JSONDecoder().decode(Textbook.self, from: data) else { return false }
             return book.chapters.map(\.id) == [1,2,3,4] && book.chapters.allSatisfy { !$0.sections.isEmpty }
         case "content/exams.json":
-            guard let exams = try? JSONDecoder().decode([Exam].self, from: data) else { return false }
-            return Set(exams.map(\.round)).isSuperset(of: 1...CraneExamFormat.mockRoundCount)
+            return PastPaperGroups.decode(data) != nil
         case "content/home_heroes.json": return HomeHeroCatalog.decode(data) != nil
         case AnnouncementCatalog.key: return AnnouncementCatalog.decode(data) != nil
         case CraneAtlasCatalog.key: return CraneAtlasCatalog.decode(data) != nil

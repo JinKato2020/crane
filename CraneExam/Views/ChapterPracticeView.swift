@@ -15,7 +15,7 @@ struct ChapterPracticeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("練習したい章を選んでください。1問ごとに解説と教材を確認できます。")
+                    Text("章ごとに練習できます。1問ごとに解説と教材を確認しましょう。")
                         .font(.subheadline).foregroundColor(Theme.muted)
                     ForEach(store.practiceChapters) { chapter in
                         NavigationLink {
@@ -28,6 +28,27 @@ struct ChapterPracticeView: View {
                     if store.practiceChapters.isEmpty {
                         Text("練習問題を読み込めませんでした。設定から教材の更新をお試しください。")
                             .foregroundColor(Theme.muted)
+                    }
+                    let earlier = store.paperGroups.earlier
+                    if !earlier.isEmpty {
+                        SectionHead(title: "以前の過去問", trailing: "\(earlier.count)回分")
+                            .padding(.top, 10)
+                        Text("時間制限なしで、1問ずつ正解と解説を確認できます。")
+                            .font(.subheadline).foregroundColor(Theme.muted)
+                        PastPaperList(exams: earlier, timeLimitEnabled: false, isPractice: true)
+                    }
+                    if !store.retiredExamsWithResults.isEmpty {
+                        DisclosureGroup("旧版の受験記録") {
+                            ForEach(store.retiredExamsWithResults) { exam in
+                                if let result = store.latestResult(round: exam.round) {
+                                    NavigationLink("第\(exam.round)回 · \(result.examScore)点") {
+                                        ResultView(exam: exam, result: result)
+                                    }
+                                    .frame(minHeight: 44)
+                                }
+                            }
+                        }
+                        .padding(.top, 8)
                     }
                 }
                 .padding(16)
@@ -55,7 +76,7 @@ struct ChapterPracticeView: View {
         return StudyListRow(number: chapter.round, title: chapter.title,
                             tint: Theme.subjectColor(subject ?? ""), isChapter: true) {
             if let mockAccuracy {
-                Text("模試での正答率 \(mockAccuracy)％").font(.caption).foregroundStyle(Theme.muted)
+                Text("過去問での正答率 \(mockAccuracy)％").font(.caption).foregroundStyle(Theme.muted)
             }
             ProgressView(value: Double(correct), total: Double(total))
                 .tint(Theme.good).accessibilityLabel("直近の解答で正解した問題")

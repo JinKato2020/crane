@@ -1,18 +1,20 @@
 import SwiftUI
 
-/// Pro(買い切り)購入画面。模試タブ・設定から .sheet で提示する。
+/// Pro(買い切り)購入画面。過去問タブ・設定から .sheet で提示する。
 struct PaywallView: View {
     @EnvironmentObject var purchases: PurchaseStore
     @Environment(\.dismiss) private var dismiss
 
-    private let benefits = [
-        "模擬試験 全\(CraneExamFormat.mockRoundCount)回(\(CraneExamFormat.mockRoundCount * 40)問)がすべて解放",
+    @EnvironmentObject private var store: ExamStore
+
+    private var benefits: [String] { [
+        "過去問 全\(store.exams.count)回分を解放（練習問題にある回を含む）",
         "教材 全4章のすべての節を制限なく閲覧",
         "用語集 全4章のすべての用語を閲覧",
         "相関図 第1〜4章をすべて閲覧",
         "何度でも挑戦でき、成績・弱点も記録",
         "一度の購入でずっと使える(買い切り・定期課金なし)"
-    ]
+    ] }
 
     var body: some View {
         ScrollView {
@@ -29,7 +31,7 @@ struct PaywallView: View {
                     .font(.system(size: 46)).foregroundColor(Theme.accent2)
                 Text("クレーン Pro")
                     .font(.system(size: 26, weight: .heavy)).foregroundColor(Theme.fg)
-                Text("教材・模試・用語・相関図をすべて解放して、本番に備えましょう。")
+                Text("教材・過去問・用語・相関図をすべて解放して、本番に備えましょう。")
                     .font(.system(size: 14)).foregroundColor(Theme.muted)
                     .multilineTextAlignment(.center)
 

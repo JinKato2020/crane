@@ -221,7 +221,7 @@ struct HomeView: View {
         }
     }
 
-    // 模試と章別練習の分野別正答率を「現在／2週前／1ヶ月前」で比較する。
+    // 過去問と章別練習の分野別正答率を「現在／2週前／1ヶ月前」で比較する。
     private var growthCard: some View {
         let now = store.learningAccuracy()
         let cal = Calendar.current
@@ -236,11 +236,11 @@ struct HomeView: View {
         return Card {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Label("分野別の実力", systemImage: "chart.pie.fill")
+                    Label("分野別の正答率", systemImage: "chart.pie.fill")
                         .font(.system(size: 15, weight: .bold)).foregroundColor(Theme.fg)
                     Spacer()
                     if !store.results.isEmpty {
-                        Text(mockPass ? "模試：合格圏" : "模試：弱点あり")
+                        Text(mockPass ? "過去問：合格圏" : "過去問：弱点あり")
                             .font(.system(size: 12, weight: .heavy)).foregroundColor(mockColor)
                             .padding(.horizontal, 9).padding(.vertical, 4)
                             .background(mockColor.opacity(0.14)).clipShape(Capsule())
@@ -250,7 +250,7 @@ struct HomeView: View {
                     GrowthRadar(now: now, twoW: twoW, oneM: oneM, nowColor: nowColor)
                         .frame(maxWidth: .infinity)
                     growthLegend(twoW: twoW, oneM: oneM, nowColor: nowColor)
-                    Text("練習問題と模試の解答から集計。解答データのない分野は「—」で表示します。")
+                    Text("練習問題と過去問の解答から集計。解答データのない分野は「—」で表示します。")
                         .font(.system(size: 11)).foregroundColor(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
@@ -263,7 +263,7 @@ struct HomeView: View {
     private var growthEmpty: some View {
         VStack(spacing: 7) {
             Image(systemName: "chart.dots.scatter").font(.system(size: 26)).foregroundColor(Theme.faint)
-            Text("練習問題や模試を解くと、分野別の正答率がここに表示されます。")
+            Text("練習問題や過去問を解くと、分野別の正答率がここに表示されます。")
                 .font(.system(size: 12)).foregroundColor(Theme.muted)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }

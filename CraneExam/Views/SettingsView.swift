@@ -176,7 +176,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(purchases.hasLifetimeFreeAccess ? "無期限無料で利用できます" : "クレーン Pro 有効")
                             .font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                        Text("教材・模試\(CraneExamFormat.mockRoundCount)回・用語・相関図をすべて解放")
+                        Text("教材・過去問・用語・相関図をすべて解放")
                             .font(.system(size: 11)).foregroundColor(Theme.faint)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -190,7 +190,7 @@ struct SettingsView: View {
                         iconBox("crown.fill")
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Proにアップグレード").font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                            Text("模擬試験 全\(CraneExamFormat.mockRoundCount)回を解放(買い切り)").font(.system(size: 11)).foregroundColor(Theme.faint)
+                            Text("過去問 全\(store.exams.count)回分を解放（練習問題内の回を含む）").font(.system(size: 11)).foregroundColor(Theme.faint)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundColor(Theme.faint)

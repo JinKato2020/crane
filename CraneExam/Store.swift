@@ -30,7 +30,8 @@ final class ExamStore: ObservableObject {
         UserDefaults.standard.set(try? JSONEncoder().encode(studyActivity), forKey: "cr_study_activity")
         feedbackOpportunityAt = date
     }
-    @Published private(set) var exams: [Exam] = []
+    @Published private(set) var paperGroups = PastPaperGroups([])
+    var exams: [Exam] { paperGroups.recent + paperGroups.earlier }
     // 過去の受験成績・誤答・ブックマークの参照に使う。
     private let retiredExams: [Exam] = {
         guard let url = Bundle.main.url(forResource: "retired_exams", withExtension: "json"),
@@ -172,11 +173,8 @@ final class ExamStore: ObservableObject {
 
     private func loadExams() {
         guard let data = ContentOTA.contentData(key: "content/exams.json", bundledResource: "exams"),
-              let decoded = try? JSONDecoder().decode([Exam].self, from: data) else {
-            exams = []; return
-        }
-        exams = decoded.filter { (1...CraneExamFormat.mockRoundCount).contains($0.round) }
-            .sorted { $0.round < $1.round }
+              let decoded = PastPaperGroups.decode(data) else { return }
+        paperGroups = decoded
     }
 
     private func loadPracticeChapters() {
@@ -224,6 +222,10 @@ final class ExamStore: ObservableObject {
 
     func exam(_ round: Int) -> Exam? {
         exams.first { $0.round == round } ?? retiredExams.first { $0.round == round }
+    }
+
+    func paperLabel(round: Int) -> String {
+        exam(round)?.publicationLabel ?? "第\(round)回"
     }
 
     var retiredExamsWithResults: [Exam] {
@@ -316,12 +318,8 @@ final class ExamStore: ObservableObject {
     var totalAnswered: Int { results.reduce(0) { $0 + $1.total } }
     var totalCorrect: Int { results.reduce(0) { $0 + $1.correct } }
     var accuracy: Int { totalAnswered == 0 ? 0 : Int((Double(totalCorrect) / Double(totalAnswered) * 100).rounded()) }
-    var examsTaken: Int {
-        Set(results.map(\.round)).intersection(exams.map(\.round)).count
-    }
-    /// 現在受験できる模試の総数。
-    var examTotal: Int { exams.count }
-    var progress: Int { examTotal == 0 ? 0 : Int((Double(examsTaken) / Double(examTotal) * 100).rounded()) }
+    var recentPaperRounds: Set<Int> { Set(paperGroups.recent.map(\.round)) }
+    var recentPapersTaken: Int { Set(results.map(\.round)).intersection(recentPaperRounds).count }
 
     /// 指定回で「間違えた問題」を問題番号順に返す（成績の復習用）
     func wrongQuestions(round: Int) -> [Question] {
@@ -331,9 +329,10 @@ final class ExamStore: ObservableObject {
     }
 
     /// 分野別の正答率。asOf を渡すと「その日時までに受けた模試」だけで計算する（過去時点の実力＝成長比較用）。既定(nil)は全期間＝現在。
-    func subjectAccuracy(asOf date: Date? = nil) -> [(name: String, pct: Int)] {
+    func subjectAccuracy(asOf date: Date? = nil, rounds: Set<Int>? = nil) -> [(name: String, pct: Int)] {
         var agg: [String: [Int]] = [:]
         for r in results where (date == nil || r.date <= date!) {
+            if let rounds, !rounds.contains(r.round) { continue }
             for (s, v) in r.perSubject {
                 var cur = agg[s] ?? [0, 0]; cur[0] += v[0]; cur[1] += v[1]; agg[s] = cur
             }

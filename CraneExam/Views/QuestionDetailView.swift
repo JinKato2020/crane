@@ -14,7 +14,7 @@ struct QuestionDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
-                        Text("第\(round)回 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
+                        Text("\(store.paperLabel(round: round)) 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
                             .font(.system(size: 13, weight: .bold)).foregroundColor(Theme.muted)
                         Spacer()
                         QuestionBookmarkButton(id: QuestionBookmarkID.mock(round: round, question: q.no))
