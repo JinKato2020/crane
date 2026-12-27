@@ -17,6 +17,10 @@ def check_patterns(resources=RESOURCES, overrides=None):
     exams = json.loads((resources / 'exams.json').read_bytes())
     if not all(e.get('publishedYM') for e in exams) or not exams:
         raise ValueError('同梱する過去問には公表年月が必要です')
+    # 同梱版の収録範囲を保証。過去の配信先との章別重複チェックには強制しない。
+    from verify_past_papers import ANSWER_KEYS
+    if not set(ANSWER_KEYS) <= {exam['publishedYM'] for exam in exams}:
+        raise ValueError('2014年4月から2026年10月までの過去問が不足しています')
     practice = [banks[n] if n in banks else json.loads(
         (resources / f'chapter_practice_{n}.json').read_bytes()) for n in range(1, 5)]
     check_groups(exams, practice, inventory, resources)
