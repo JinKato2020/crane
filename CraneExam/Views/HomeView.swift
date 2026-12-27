@@ -2,6 +2,15 @@ import SwiftUI
 
 private typealias RadarSeries = [(name: String, pct: Int?)]
 
+private func homeSubjectName(_ s: String) -> String {
+    switch s {
+    case "クレーンに関する知識": return "クレーン"
+    case "原動機・電気":       return "電気"
+    case "関係法令":           return "法令"
+    default:                   return s
+    }
+}
+
 struct HomeView: View {
     @Environment(\.colorScheme) private var colorScheme
     @EnvironmentObject var store: ExamStore
@@ -9,6 +18,7 @@ struct HomeView: View {
     @EnvironmentObject var router: Router
     @State private var resumeQuiz: SavedQuiz?
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var showAccuracyDetails = false
     @State private var showGuide = false
     @State private var showAnnouncements = false
     @State private var openPracticeAfterAnnouncements = false
@@ -19,28 +29,25 @@ struct HomeView: View {
     @AppStorage("cr_exam_date") private var examEpoch: Double = 0   // 試験日(0=未設定, timeIntervalSince1970)
     @State private var showDateSheet = false
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                hero
-                VStack(spacing: 13) {
-                    if let saved = store.savedQuizzes.first(where: { purchases.isPro || ($0.draft.chapter ? !$0.exam.requiresPracticePro : $0.exam.round == 1) }) {
-                        continueButton(saved)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    hero(topInset: proxy.safeAreaInsets.top)
+                    VStack(spacing: 13) {
+                        homeSummary
+                        cardsGrid
+                        guideCard
+                        streakCard
+                        motivationFooter
                     }
-                    countdownCard
-                    if let latest = store.announcements.first {
-                        announcementCard(latest)
-                    }
-                    growthCard
-                    cardsGrid
-                    guideCard
-                    streakCard
-                    motivationFooter
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
                 }
-                .padding(16)
             }
+            // Extend the photograph itself behind the status bar. Keep the bottom safe area for the tabs.
+            .ignoresSafeArea(.container, edges: .top)
         }
-        // Extend the photograph itself behind the status bar. Keep the bottom safe area for the tabs.
-        .ignoresSafeArea(.container, edges: .top)
         .background(Theme.bg.ignoresSafeArea())
         .fullScreenCover(item: $resumeQuiz) { saved in
             if saved.draft.chapter {
@@ -70,62 +77,99 @@ struct HomeView: View {
         .sheet(isPresented: $showDateSheet) { ExamDateSheet(examEpoch: $examEpoch) }
     }
 
-    private func continueButton(_ saved: SavedQuiz) -> some View {
-        Button { resumeQuiz = saved } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "play.circle.fill").font(.title)
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("前回の続きから").font(.headline)
-                    Text(saved.title).font(.subheadline)
-                    Text(saved.draft.resumeLabel).font(.subheadline.bold())
+    private var homeSummary: some View {
+        Card(padding: 0) {
+            VStack(spacing: 0) {
+                if let saved = store.savedQuizzes.first(where: {
+                    purchases.isPro || ($0.draft.chapter ? !$0.exam.requiresPracticePro : $0.exam.round == 1)
+                }) {
+                    if store.announcements.isEmpty {
+                        resumeRow(saved)
+                    } else if typeSize >= .xxLarge {
+                        resumeRow(saved)
+                        summaryDivider
+                        newsButton
+                    } else {
+                        HStack(spacing: 0) {
+                            resumeRow(saved)
+                            Rectangle().fill(Theme.line).frame(width: 1, height: 26)
+                            newsButton.fixedSize(horizontal: true, vertical: false)
+                        }
+                    }
+                    summaryDivider
+                } else if let latest = store.announcements.first {
+                    announcementLink(headline: latest.title)
+                    summaryDivider
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").accessibilityHidden(true)
+                accuracySummary
             }
+            .buttonStyle(.plain)
             .multilineTextAlignment(.leading)
-            .foregroundColor(Color(hex: 0x241703))
-            .padding(16).background(Theme.gold, in: RoundedRectangle(cornerRadius: 16))
-        }.buttonStyle(.plain)
+        }
     }
 
-    private func announcementCard(_ latest: Announcement) -> some View {
-        let unreadCount = store.announcements.filter { !store.readAnnouncementIDs.contains($0.id) }.count
-        return Button { showAnnouncements = true } label: {
-            Card(padding: 13) {
-                HStack(alignment: .center, spacing: 12) {
-                    Image(systemName: "bell.fill")
-                        .foregroundColor(Theme.accent2)
-                        .frame(width: 34, height: 34)
-                        .background(Theme.selectedAnswer, in: RoundedRectangle(cornerRadius: 9))
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("お知らせ")
-                            .font(.caption)
-                            .foregroundColor(Theme.muted)
-                        Text(latest.title)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundColor(Theme.fg)
-                            .multilineTextAlignment(.leading)
+    private var summaryDivider: some View {
+        Rectangle().fill(Theme.line).frame(height: 1).padding(.horizontal, 14)
+    }
+
+    private func resumeRow(_ saved: SavedQuiz) -> some View {
+        let now = Date()
+        let expired = saved.draft.limited && saved.draft.clock(at: now).hasExpired(at: now)
+        return Button { resumeQuiz = saved } label: {
+            HStack(spacing: 7) {
+                Image(systemName: expired ? "clock" : "play.circle.fill")
+                    .font(.title3).foregroundColor(Theme.studyKey)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    if expired {
+                        Text("時間切れの結果を確認")
+                            .font(.footnote.bold()).foregroundColor(Theme.studyKey)
+                    } else {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text("前回の続き").font(.subheadline.weight(.semibold)).foregroundColor(Theme.fg)
+                            Text("問\(saved.draft.index + 1)")
+                                .font(.footnote.bold()).monospacedDigit().foregroundColor(Theme.studyKey)
+                                .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
+                        }
                     }
-                    Spacer(minLength: 0)
-                    if unreadCount > 0 {
-                        Text("未読 \(unreadCount)")
-                            .font(.caption.weight(.semibold))
-                            .foregroundColor(Theme.fg)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 4)
-                            .background(Theme.selectedAnswer, in: Capsule())
-                            .fixedSize()
-                    }
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundColor(Theme.muted)
-                        .accessibilityHidden(true)
+                    Text(saved.title.replacingOccurrences(of: "　", with: " "))
+                        .font(.caption).foregroundColor(Theme.muted)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 }
-                .contentShape(Rectangle())
             }
+            .padding(.horizontal, 12).padding(.vertical, 9)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .accessibilityLabel(Text("\(saved.title)、\(saved.draft.resumeLabel)"))
+    }
+
+    private var newsButton: some View { announcementLink(headline: nil) }
+
+    private func announcementLink(headline: String?) -> some View {
+        let unread = store.announcements.filter { !store.readAnnouncementIDs.contains($0.id) }.count
+        return Button { showAnnouncements = true } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "bell").foregroundColor(Theme.muted).accessibilityHidden(true)
+                Text("お知らせ").layoutPriority(1)
+                if unread > 0 {
+                    Text("\(unread)")
+                        .font(.caption2.bold()).monospacedDigit()
+                        .padding(.horizontal, 5)
+                        .frame(minWidth: 19, minHeight: 19)
+                        .background(Theme.selectedAnswer, in: Capsule())
+                        .accessibilityLabel("未読\(unread)件")
+                }
+                if let headline, !typeSize.isAccessibilitySize {
+                    Text(headline).font(.caption).foregroundColor(Theme.muted)
+                        .padding(.leading, 4).lineLimit(1)
+                }
+            }
+            .font(.footnote.weight(.medium)).foregroundColor(Theme.fg)
+            .padding(.horizontal, 10).padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
     }
 
     // 外観別の写真とオーバーレイで、ホームの背景と文字の読みやすさをそろえる。
@@ -167,23 +211,24 @@ struct HomeView: View {
     }
 
     // 描き足した空をスマホ上端まで表示。fitでクレーンの先端を含めた画像全体を保つ。
-    private var hero: some View {
+    private func hero(topInset: CGFloat) -> some View {
         ZStack(alignment: .bottomLeading) {
             Image("Hero")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(maxWidth: .infinity)
             LinearGradient(
-                colors: [Color.black.opacity(0.18), Color.clear, Theme.bg],
+                colors: [Color.black.opacity(0.18), Color.clear,
+                         colorScheme == .dark ? Theme.bg : Color.black.opacity(0.84)],
                 startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 4) {
                 Text("KNOWLEDGE BUILDS TOMORROW")
                     .font(.system(size: 10, weight: .semibold)).tracking(2)
-                    .foregroundColor(Theme.accent2)
+                    .foregroundColor(Color(hex: 0xFFCB5B))
                 Text("クレーン・デリック運転士 試験対策")
                     .font(.system(size: 20, weight: .heavy))
                     .foregroundColor(.white)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1).minimumScaleFactor(0.8)
                 Text("確かな知識で、安全な現場をつくる。")
                     .font(.system(size: 12)).foregroundColor(.white.opacity(0.85))
             }
@@ -191,9 +236,20 @@ struct HomeView: View {
             .padding(16)
         }
         .frame(maxWidth: .infinity)
+        .overlay(alignment: .topLeading) {
+            // The boom tip and wire sit at 46% of the photo width. Keep
+            // the whole date control in the clear sky to their left.
+            GeometryReader { photo in
+                dateButton
+                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    .frame(width: min(94, photo.size.width * 0.28))
+                    .padding(.leading, 16)
+                    .padding(.top, max(topInset + 6, photo.size.height * 0.30))
+            }
+        }
     }
 
-    // 試験までの残り日数（ヒーロー直下に大きく表示）。未設定ならタップで設定を促す。
+    // 暦日で比較し、時刻による残り日数のずれを防ぐ。
     private var examDate: Date? { examEpoch > 0 ? Date(timeIntervalSince1970: examEpoch) : nil }
     private var daysLeft: Int? {
         guard let d = examDate else { return nil }
@@ -207,99 +263,134 @@ struct HomeView: View {
         f.dateFormat = "yyyy年M月d日(E)"
         return f.string(from: d)
     }
-    private var inkColor: Color { Color(hex: 0x241703) }   // ゴールド地に合う濃茶文字
-
-    private var countdownCard: some View {
-        Button { showDateSheet = true } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "calendar")
-                    .font(.system(size: 20, weight: .bold)).foregroundColor(inkColor)
-                    .frame(width: 46, height: 46)
-                    .background(Color.white.opacity(0.28)).clipShape(RoundedRectangle(cornerRadius: 12))
-                countdownBody
-                Spacer(minLength: 6)
-                Image(systemName: daysLeft == nil ? "plus.circle.fill" : "pencil.circle.fill")
-                    .font(.system(size: 18, weight: .bold)).foregroundColor(inkColor.opacity(0.75))
-            }
-            .padding(15)
-            .frame(maxWidth: .infinity)
-            .background(Theme.gold)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-        }
-    }
-
-    @ViewBuilder private var countdownBody: some View {
-        if let n = daysLeft {
-            VStack(alignment: .leading, spacing: 2) {
-                if n > 0 {
-                    HStack(alignment: .firstTextBaseline, spacing: 5) {
-                        Text("試験まで").font(.system(size: 12, weight: .bold)).foregroundColor(inkColor.opacity(0.8))
-                        Text("あと\(n)日").font(.system(size: 22, weight: .heavy)).foregroundColor(inkColor)
-                    }
-                } else if n == 0 {
-                    Text("試験当日です").font(.system(size: 20, weight: .heavy)).foregroundColor(inkColor)
-                } else {
-                    Text("試験日は過ぎました").font(.system(size: 17, weight: .heavy)).foregroundColor(inkColor)
+    private var dateButton: some View {
+        let days = daysLeft
+        return Button { showDateSheet = true } label: {
+            VStack(spacing: 2) {
+                HStack(spacing: 4) {
+                    Image(systemName: "calendar").accessibilityHidden(true)
+                    Text((days ?? 0) <= 0 ? "試験日" : "試験まで")
                 }
-                if let d = examDate {
-                    Text(examDateText(d)).font(.system(size: 11.5, weight: .semibold)).foregroundColor(inkColor.opacity(0.8))
-                }
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("試験日を設定").font(.system(size: 16, weight: .heavy)).foregroundColor(inkColor)
-                Text("残り日数をここに大きく表示します").font(.system(size: 11.5, weight: .semibold)).foregroundColor(inkColor.opacity(0.8))
-            }
-        }
-    }
-
-    // 過去問と章別練習の分野別正答率を「現在／2週前／1ヶ月前」で比較する。
-    private var growthCard: some View {
-        let now = store.learningAccuracy()
-        let cal = Calendar.current
-        let d2w = cal.date(byAdding: .day, value: -14, to: Date()) ?? Date()
-        let d1m = cal.date(byAdding: .month, value: -1, to: Date()) ?? Date()
-        let twoW = store.learningAccuracy(through: d2w)
-        let oneM = store.learningAccuracy(through: d1m)
-        let nowColor = Theme.studyKey
-        return Card {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Label("分野別の正答率", systemImage: "chart.pie.fill")
-                        .font(.headline).foregroundColor(Theme.fg)
-                    Spacer()
-                }
-                if let now {
-                    if typeSize.isAccessibilitySize {
-                        ForEach(now, id: \.name) { item in
-                            VStack(alignment: .leading) {
-                                Text(item.name).font(.headline)
-                                Text(item.pct.map { "\($0)％" } ?? "未回答").font(.body)
-                            }
+                .font(.caption2.weight(.semibold)).foregroundColor(.white)
+                Group {
+                    if let n = days, n > 0 {
+                        HStack(alignment: .firstTextBaseline, spacing: 2) {
+                            Text(String(n)).font(.title3.bold()).monospacedDigit()
+                            Text("日")
                         }
                     } else {
-                        GrowthRadar(now: now, twoW: twoW, oneM: oneM, nowColor: nowColor)
-                            .frame(maxWidth: .infinity)
-                        growthLegend(twoW: twoW, oneM: oneM, nowColor: nowColor)
+                        Text(days == 0 ? "今日" : (days == nil ? "設定する" : "次を設定"))
                     }
-                    Text("練習問題は章・節別と公表年月別の解答をまとめて集計します。過去問タブで受験した回は、採点時に未回答も不正解に含めます。")
-                        .font(.footnote).foregroundColor(Theme.muted)
-                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.footnote.bold()).foregroundColor(Color(hex: 0xFFCB5B))
+                .frame(minHeight: 24)
+            }
+            .lineLimit(1).minimumScaleFactor(0.65)
+            .padding(.horizontal, 5).padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(Color(hex: 0x081524).opacity(0.78), in: RoundedRectangle(cornerRadius: 13))
+            .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(.white.opacity(0.24), lineWidth: 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(Text(examDate.map(examDateText) ?? "未設定"))
+        .accessibilityHint("試験日を設定します")
+    }
+
+    // 集計は従来と同じ。過去の時点の集計は、詳細を開いたときだけ行う。
+    @ViewBuilder private var accuracySummary: some View {
+        if let now = store.learningAccuracy() {
+            VStack(alignment: .leading, spacing: 0) {
+                Button {
+                    showAccuracyDetails.toggle()
+                } label: {
+                    HStack(spacing: 5) {
+                        Text("分野別の正答率")
+                            .font(.subheadline.weight(.semibold)).foregroundColor(Theme.fg)
+                        Spacer(minLength: 0)
+                        Text(showAccuracyDetails ? "閉じる" : "詳細")
+                            .font(.footnote.weight(.medium))
+                        Image(systemName: showAccuracyDetails ? "chevron.up" : "chevron.down")
+                            .font(.caption2.bold()).accessibilityHidden(true)
+                    }
+                    .foregroundColor(Theme.studyKey)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityValue(showAccuracyDetails ? "展開中" : "折りたたみ中")
+                if showAccuracyDetails {
+                    accuracyDetails(now)
                 } else {
-                    growthEmpty
+                    let columns = Array(repeating: GridItem(.flexible(), spacing: 20),
+                                        count: typeSize >= .xxLarge ? 1 : 2)
+                    LazyVGrid(columns: columns, spacing: 10) {
+                        ForEach(now, id: \.name) { item in
+                            accuracyMeter(item.name, percent: item.pct)
+                        }
+                    }
                 }
             }
+            .padding(.horizontal, 14).padding(.bottom, 14)
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("分野別の正答率")
+                    .font(.subheadline.weight(.semibold)).foregroundColor(Theme.fg)
+                Text("練習問題や過去問を解くと表示されます。")
+                    .font(.footnote).foregroundColor(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14).padding(.vertical, 10)
         }
     }
 
-    private var growthEmpty: some View {
-        VStack(spacing: 7) {
-            Image(systemName: "chart.dots.scatter").font(.system(size: 26)).foregroundColor(Theme.faint)
-            Text("練習問題や過去問を解くと、分野別の正答率がここに表示されます。")
-                .font(.system(size: 12)).foregroundColor(Theme.muted)
-                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+    private func accuracyMeter(_ name: String, percent: Int?) -> some View {
+        let value = percent.map { "\($0)%" } ?? "未回答"
+        let tint = percent.map { $0 < 40 ? Theme.warn : Theme.studyKey } ?? Theme.muted
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(homeSubjectName(name)).font(.footnote.weight(.medium)).foregroundColor(Theme.fg)
+                Spacer(minLength: 0)
+                Text(value).font(.footnote.bold()).monospacedDigit()
+                    .foregroundColor(percent == nil ? Theme.muted : Theme.fg)
+            }
+            ProgressView(value: Double(percent ?? 0), total: 100)
+                .progressViewStyle(.linear).tint(tint)
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 18)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(name))
+        .accessibilityValue(Text(value))
+    }
+
+    private func accuracyDetails(_ now: RadarSeries) -> some View {
+        let cal = Calendar.current
+        let today = Date()
+        let twoW = cal.date(byAdding: .day, value: -14, to: today).flatMap { store.learningAccuracy(through: $0) }
+        let oneM = cal.date(byAdding: .month, value: -1, to: today).flatMap { store.learningAccuracy(through: $0) }
+        return VStack(alignment: .leading, spacing: 10) {
+            if typeSize.isAccessibilitySize {
+                ForEach(now, id: \.name) { item in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(item.name).font(.headline)
+                        Text(item.pct.map { "現在 \($0)%" } ?? "未回答")
+                        if let pct = twoW?.first(where: { $0.name == item.name })?.pct {
+                            Text("2週前 \(pct)%")
+                        }
+                        if let pct = oneM?.first(where: { $0.name == item.name })?.pct {
+                            Text("1ヶ月前 \(pct)%")
+                        }
+                    }
+                    .font(.footnote).foregroundColor(Theme.fg)
+                }
+            } else {
+                GrowthRadar(now: now, twoW: twoW, oneM: oneM, nowColor: Theme.studyKey)
+                    .frame(maxWidth: .infinity)
+                growthLegend(twoW: twoW, oneM: oneM, nowColor: Theme.studyKey)
+            }
+            Text("練習問題は章・節別と公表年月別の解答をまとめて集計します。過去問タブで受験した回は、採点時に未回答も不正解に含めます。")
+                .font(.footnote).foregroundColor(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private enum LegendStyle { case solid, dashed, dotted }
@@ -461,18 +552,10 @@ private struct GrowthRadar: View {
         Canvas { ctx, sz in drawChart(&ctx, size: sz) }
             .frame(width: size, height: size)
             .accessibilityLabel(Text(now.map { axis in
-                shortName(axis.name) + " " + (axis.pct.map { "\($0)パーセント" } ?? "データなし")
+                homeSubjectName(axis.name) + " " + (axis.pct.map { "\($0)パーセント" } ?? "データなし")
             }.joined(separator: "、")))
     }
 
-    private func shortName(_ s: String) -> String {
-        switch s {
-        case "クレーンに関する知識": return "クレーン"
-        case "原動機・電気":       return "電気"
-        case "関係法令":           return "法令"
-        default:                   return s
-        }
-    }
     private func axisPoint(cx: Double, cy: Double, radius: Double, i: Int, n: Int, frac: Double) -> CGPoint {
         let ang: Double = -Double.pi / 2 + 2 * Double.pi * Double(i) / Double(n)
         return CGPoint(x: cx + cos(ang) * radius * frac, y: cy + sin(ang) * radius * frac)
@@ -556,7 +639,7 @@ private struct GrowthRadar: View {
             let ly = cy + sin(ang) * (radius + 16)
             let percent = now[i].pct
             let scoreColor = percent.map { $0 < 40 ? Theme.warn : nowColor } ?? Theme.muted
-            let nameText = Text(shortName(now[i].name)).font(.system(size: 12, weight: .bold)).foregroundColor(Theme.fg)
+            let nameText = Text(homeSubjectName(now[i].name)).font(.system(size: 12, weight: .bold)).foregroundColor(Theme.fg)
             let pctText = Text(percent.map { "\($0)%" } ?? "—")
                 .font(.system(size: 12.5, weight: .heavy)).foregroundColor(scoreColor)
             ctx.draw(nameText, at: CGPoint(x: lx, y: ly - 7))

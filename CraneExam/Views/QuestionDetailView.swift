@@ -70,10 +70,6 @@ struct QuestionDetailView: View {
 
     private var explanationBox: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if !q.explanation.hasPrefix("答え　") {
-                Text("正解 (\(q.answer))")
-                    .font(.subheadline.bold()).foregroundColor(Theme.good)
-            }
             AnswerExplanation(question: q)
             if let fe = q.figImgExp, !fe.isEmpty {
                 FigureImageView(assetName: fe, thumbMaxHeight: 230)

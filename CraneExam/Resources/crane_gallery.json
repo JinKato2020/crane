@@ -4,7 +4,7 @@
     {
       "id": "tokyo-skytree-climbing-cranes",
       "title": "東京スカイツリーを建てた4基",
-      "subtitle": "施工 大林組｜製造 IHI運搬機械",
+      "subtitle": "IHI運搬機械 × 大林組　鉄骨を空中で中継した4基",
       "fieldCase": {
         "location": "東京・押上｜東京スカイツリー塔体工事",
         "story": "工事を担ったのは大林組。クレーンはIHI運搬機械製で、JCC-V720AHが3基、JCC-V600AIIが1基です。第1展望台より上では4基すべてを展望台の屋上に置き、2基が地上から鉄骨を揚げ、もう2基が受け取って塔体を組む「中継方式」を採りました。\n\n写真で高い位置に見える2基は、鉄骨を組み立てる担当。塔が伸びるたびにマスト（支柱）を継ぎ足して、自分たちの作業位置を上げました。",
@@ -14,14 +14,14 @@
         "id": "exterior",
         "title": "2010年11月、塔体を囲む4基",
         "asset": "atlas_skytree_cranes_20101103",
-        "caption": "長いマストの左右2基に加え、中央手前と左下にもジブが見えます。先端からつり下がるフックをたどると、4基を見分けやすくなります。2010年11月3日撮影。\n\n写真「Tokyo Sky Tree under construction 20101027-2.jpg」／Namazu-tron（Wikimedia Commons、CC BY-SA 3.0、原画像）\nhttps://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101027-2.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/"
+        "caption": "手前の展望台から、まず左右の高いマストをたどってみましょう。塔の右手前と左下にも短いジブが見えます。高い2基は鉄骨を組む役、低い2基は地上から鉄骨を揚げる役です。2010年11月3日撮影。\n\n写真「Tokyo Sky Tree under construction 20101027-2.jpg」／Namazu-tron（Wikimedia Commons、CC BY-SA 3.0、回転情報を含むExifを除去）\nhttps://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101027-2.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/"
       },
       "details": [
         {
           "id": "roof-relay-and-removal",
           "title": "地上と塔体をつないだ、屋上の中継点",
           "asset": "atlas_skytree_site_20101103",
-          "caption": "建設中の塔の全景です。第1展望台の屋上は地上約375 m。そこが地上から届く鉄骨の受け渡し場所でした。2010年11月3日撮影。\n\n写真「Tokyo Sky Tree under construction 20101103.jpg」／Namazu-tron（Wikimedia Commons、CC BY-SA 3.0、原画像）\nhttps://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101103.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/"
+          "caption": "建設中の塔の全景です。第1展望台の屋上は地上約375 m。そこが地上から届く鉄骨の受け渡し場所でした。2010年11月3日撮影。\n\n写真「Tokyo Sky Tree under construction 20101103.jpg」／Namazu-tron（Wikimedia Commons、CC BY-SA 3.0、回転情報を含むExifを除去）\nhttps://commons.wikimedia.org/wiki/File:Tokyo_Sky_Tree_under_construction_20101103.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/"
         }
       ],
       "trivia": [
@@ -53,8 +53,16 @@
             "value": "IHI運搬機械"
           },
           {
-            "label": "施工",
+            "label": "建設対象",
+            "value": "東京スカイツリーの塔体"
+          },
+          {
+            "label": "施工会社",
             "value": "大林組"
+          },
+          {
+            "label": "機種と台数",
+            "value": "JCC-V720AH × 3基、JCC-V600AII × 1基"
           },
           {
             "label": "最大定格荷重",
@@ -79,8 +87,107 @@
         ],
         "note": "揚程はフックを上下できる距離です。4基のうち3基がこの型式で、残り1基はJCC-V600AIIです。",
         "sourceName": "IHI技報の仕様表",
-        "sourceURL": "https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8cf2ed0db71265fd3ce47911e5384c52.pdf#page=3"
+        "sourceURL": "https://www.ihi.co.jp/technology/techinfo/contents_no/__icsFiles/afieldfile/2023/06/17/8cf2ed0db71265fd3ce47911e5384c52.pdf#page=3",
+        "additionalSources": [
+          {
+            "title": "大林組の建設記録",
+            "url": "https://www.obayashi.co.jp/solution_technology/skytree_index.html"
+          }
+        ]
       }
+    },
+    {
+      "id": "tokyo-gate-bridge-musashi",
+      "title": "東京ゲートブリッジを架けた「武蔵」",
+      "subtitle": "3隻でつり上げた約6,800トンの橋桁",
+      "exterior": {
+        "id": "exterior",
+        "title": "海の上で、橋桁を3隻で支える",
+        "asset": "atlas_gate_bridge_lift",
+        "caption": "赤と白の腕を見比べてください。左の格子状の腕が「海翔」、中央が「第50吉田号」、右が「武蔵」です。三角形を連ねた橋桁の両端が、海から立つ橋脚の上にそろっています。\n\n写真「東京港臨海道路Ⅱ期事業（東京ゲートブリッジ）」関東地方整備局ウェブサイト『東京港湾事務所』37頁より写真を抽出（PDL 1.0）\nhttps://www.pa.ktr.mlit.go.jp/kyoku/history/pdf/2-3.tokyo.pdf#page=4\nhttps://www.ktr.mlit.go.jp/guide/copyright.html"
+      },
+      "details": [
+        {
+          "id": "completed",
+          "title": "橋の両側に残る三角形",
+          "asset": "atlas_gate_bridge_fuji",
+          "caption": "橋の中央から岸へ目を移すと、道路の下に連続した三角形が見えます。この部分が側径間のトラスです。完成後の姿から、3隻が力を合わせてつった部材の大きさを想像してみてください。\n\n写真「東京港臨海道路Ⅱ期事業（東京ゲートブリッジ）」関東地方整備局ウェブサイト『東京港湾事務所』36頁より写真を抽出（PDL 1.0）\nhttps://www.pa.ktr.mlit.go.jp/kyoku/history/pdf/2-3.tokyo.pdf#page=3\nhttps://www.ktr.mlit.go.jp/guide/copyright.html"
+        }
+      ],
+      "specifications": {
+        "type": "起重機船（フローティングクレーン）",
+        "scope": "「武蔵」の架設当時の仕様と担当工事",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "石川島播磨重工業（現・IHI）"
+          },
+          {
+            "label": "建設対象",
+            "value": "東京ゲートブリッジの側径間トラス"
+          },
+          {
+            "label": "施工会社",
+            "value": "川田工業、宮地・日立JV（トラス部）"
+          },
+          {
+            "label": "船主",
+            "value": "深田サルベージ建設"
+          },
+          {
+            "label": "つり上げ能力",
+            "value": "3,700 t"
+          },
+          {
+            "label": "船体の長さ",
+            "value": "107 m"
+          },
+          {
+            "label": "船体の幅",
+            "value": "49 m"
+          },
+          {
+            "label": "船体の深さ",
+            "value": "8 m"
+          },
+          {
+            "label": "一緒につった船",
+            "value": "第50吉田号（3,700 t）、海翔（4,100 t）"
+          }
+        ],
+        "note": "約6,800 tは3隻でつった橋桁の重さです。「武蔵」単独のつり上げ能力は工事報告の表1に基づいています。",
+        "sourceName": "日本橋梁建設協会の使用船舶一覧",
+        "sourceURL": "https://www.jasbc.or.jp/images/imageparts/title/release/ronbun/2011/H23_05.pdf#page=2",
+        "additionalSources": [
+          {
+            "title": "IHIの起重機船納入記録",
+            "url": "https://www.ihi.co.jp/all_news/2003/other/1189977_1851.html"
+          },
+          {
+            "title": "日本橋梁建設協会の鋼桁架設工事報告",
+            "url": "https://www.jasbc.or.jp/technique/files/nijihashi76.pdf#page=65"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "東京港・中央防波堤外側と若洲の間",
+        "story": "陸で組んだ橋桁を台船に載せて、海上の橋脚まで運びました。そこで「武蔵」などの起重機船3隻が、一つの橋桁を一緒につる「相づり」で台船から持ち上げ、橋脚に据えました。",
+        "sourceURL": "https://www.jasbc.or.jp/images/imageparts/title/release/ronbun/2011/H23_05.pdf#page=4"
+      },
+      "trivia": [
+        {
+          "title": "重さは3等分すればいい？",
+          "story": "船ごとに持ち上げる位置が違うため、橋桁が少し傾くだけで、あるフックに荷重が集中することがあります。そこで各フック、船ごとの合計、3隻全体の合計を計測し、本部と3隻が同じ画面で変化を追いました。",
+          "sourceName": "架設時の荷重管理",
+          "sourceURL": "https://www.jasbc.or.jp/images/imageparts/title/release/ronbun/2011/H23_05.pdf#page=5"
+        },
+        {
+          "title": "上空にも越えられない境界があった",
+          "story": "近くには羽田空港があります。海面から高く伸びるクレーンが航空機のための高さ制限を超えないよう、船の位置に応じて、制限までどれだけ余裕があるかを監視しました。",
+          "sourceName": "工事報告の高度・位置管理",
+          "sourceURL": "https://www.jasbc.or.jp/images/imageparts/title/release/ronbun/2011/H23_05.pdf#page=6"
+        }
+      ]
     },
     {
       "id": "yokohama-hammerhead",
@@ -136,8 +243,16 @@
         "scope": "横浜港・新港ふ頭に残る実機",
         "items": [
           {
-            "label": "製造",
-            "value": "英国コーワンス・シェルドン社"
+            "label": "メーカー",
+            "value": "コーワンス・シェルドン社（英国）"
+          },
+          {
+            "label": "用途",
+            "value": "横浜港・新港ふ頭で鋼材などを船積み・陸揚げ"
+          },
+          {
+            "label": "施工会社",
+            "value": "据付工事の施工者は不詳（土木学会の記録）"
           },
           {
             "label": "製作／設置",
@@ -170,13 +285,19 @@
         ],
         "note": "43 mは、塔の左右に伸びる腕を両端まで測った長さです。約18 mは旋回半径。長い腕の全長と、回転の中心からの距離を区別すると、機体の大きさをつかめます。",
         "sourceName": "土木学会の機体資料",
-        "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
+        "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html",
+        "additionalSources": [
+          {
+            "title": "横浜ハンマーヘッドの歴史",
+            "url": "https://www.hammerhead.co.jp/history/"
+          }
+        ]
       }
     },
     {
       "id": "liebherr-710-hc-l-singapore",
-      "title": "Liebherr 710 HC-L 32/64 Litronic",
-      "subtitle": "シンガポール · 48階のビルを内側から建てる",
+      "title": "シンガポールの高層ビルを内側から建てた2基",
+      "subtitle": "Liebherr 710 HC-L　48階建ての現場で内部を上昇（イメージCG）",
       "fieldCase": {
         "location": "シンガポール／IOI Central Boulevard Towers",
         "story": "敷地に余裕がない都心の現場で、2台の710 HC-Lが48階建ての工事を担当しました。建物の中にクレーンの塔を通し、工事の進み具合に合わせてクレーン自体を建物の上へ引き上げる「内部クライミング」を採用。メーカーは2022年の工事紹介で、10段階のクライミングで最大245 mの塔高さに達する計画を紹介しています。",
@@ -205,6 +326,18 @@
             "value": "Liebherr"
           },
           {
+            "label": "建設対象",
+            "value": "IOI Central Boulevard Towers（シンガポール）"
+          },
+          {
+            "label": "施工会社",
+            "value": "Hexacon Construction"
+          },
+          {
+            "label": "型式",
+            "value": "710 HC-L 32/64 Litronic × 2基"
+          },
+          {
             "label": "最大つり上げ能力",
             "value": "64 t"
           },
@@ -219,9 +352,479 @@
         ],
         "note": "シンガポールの現場で使ったジブの長さは40 mと45 mです。",
         "sourceName": "Liebherrの製品仕様",
-        "sourceURL": "https://www.liebherr.com/ja-jp/p/82114-4491033"
+        "sourceURL": "https://www.liebherr.com/ja-jp/p/82114-4491033",
+        "additionalSources": [
+          {
+            "title": "Hexaconの施工実績",
+            "url": "https://www.hexacon.com.sg/commercial"
+          }
+        ]
       }
     },
+    {
+      "id": "nagasaki-giant-cantilever",
+      "title": "長崎造船所のジャイアント・カンチレバークレーン",
+      "subtitle": "長崎港の夜に浮かぶ、明治生まれの電動クレーン",
+      "exterior": {
+        "id": "exterior",
+        "title": "照明に浮かび上がる鉄骨の三角形",
+        "caption": "水面に映る金色の光をたどると、塔から左右に伸びる腕が見えます。長い側と短い側で、鉄骨の組み方はどう違うでしょう。\n\n写真「Mitsubishi Nagasaki Giant Cantilever Crane at Night.jpg」／Marine-Blue（Wikimedia Commons、CC BY-SA 4.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Mitsubishi_Nagasaki_Giant_Cantilever_Crane_at_Night.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+        "asset": "atlas_nagasaki_night"
+      },
+      "details": [
+        {
+          "id": "detail",
+          "title": "昼の長崎港で、塔と腕の境目を探す",
+          "caption": "塔の真上に、水平な腕を支える円形の部分が見えます。ここを中心に上部が旋回し、岸壁と船の間で荷を運びました。\n\n写真「Mitsubishi Nagasaki Giant Cantilever Crane.jpg」／Marine-Blue（Wikimedia Commons、CC BY-SA 4.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Mitsubishi_Nagasaki_Giant_Cantilever_Crane.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+          "asset": "atlas_nagasaki_day"
+        }
+      ],
+      "specifications": {
+        "type": "電動旋回式カンチレバークレーン",
+        "scope": "長崎造船所で船積みを担った機体の建造時の仕様",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Appleby’s（スコットランド）"
+          },
+          {
+            "label": "施工会社",
+            "value": "Motherwell Bridge Corporation（英国）"
+          },
+          {
+            "label": "用途",
+            "value": "蒸気タービンや大型プロペラの船積み"
+          },
+          {
+            "label": "建造年",
+            "value": "1909年（明治42年）"
+          },
+          {
+            "label": "定格荷重",
+            "value": "150 t"
+          },
+          {
+            "label": "ジブ全長",
+            "value": "73 m"
+          },
+          {
+            "label": "使用鋼材",
+            "value": "約1,000 t"
+          }
+        ],
+        "note": "写真は上部構造を降ろす前の記録です。ジブ全長は、旋回中心からフックまでの作業半径とは異なります。",
+        "sourceName": "世界遺産推薦書の機体記録",
+        "sourceURL": "https://whc.unesco.org/uploads/nominations/1484.pdf#page=127",
+        "additionalSources": [
+          {
+            "title": "長崎市の解説資料",
+            "url": "https://www.city.nagasaki.lg.jp/uploaded/attachment/3594.pdf#page=1"
+          },
+          {
+            "title": "三菱重工の工事記録",
+            "url": "https://www.mhi.com/jp/notice/notice_261212.html"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "長崎県長崎市｜三菱重工業 長崎造船所",
+        "story": "船を造る工場のそばで、蒸気タービンなどの大きな機械を船に積み込みました。この型式の電動クレーンが英国の外に設置されたのは、長崎が初めてです。",
+        "sourceURL": "https://whc.unesco.org/uploads/nominations/1484.pdf#page=127"
+      },
+      "trivia": [
+        {
+          "title": "大きな腕を船に降ろした日",
+          "story": "2026年12月12日、三菱重工は詳しい構造調査のために、クレーンの上部構造をバージ船の上に降ろしました。",
+          "sourceName": "三菱重工の発表",
+          "sourceURL": "https://www.mhi.com/jp/notice/notice_261212.html"
+        }
+      ]
+    },
+    {
+      "id": "sleipnir",
+      "title": "洋上で1万5,300トンをつった「スレイプニル」",
+      "subtitle": "左右に1万トン級のクレーンを載せた半潜水式の船",
+      "exterior": {
+        "id": "exterior",
+        "title": "船名を挟んで並ぶ2つの旋回体",
+        "caption": "赤い機械室が船の左右に一つずつ見えます。船名の下に広がるすき間にも注目してください。水面から立ち上がる柱が大きな甲板を支えています。\n\n写真「SLEIPNIR (50575845877).jpg」／kees torn（Wikimedia Commons、CC BY-SA 2.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:SLEIPNIR_(50575845877).jpg\nhttps://creativecommons.org/licenses/by-sa/2.0/",
+        "asset": "atlas_sleipnir_stern"
+      },
+      "details": [
+        {
+          "id": "detail",
+          "title": "横から見えるブームとワイヤ",
+          "caption": "右側のブームを先端までたどると、下へ伸びる細いワイヤが見えます。角度を変えて見ると、左右のクレーンが独立した機械であることが分かります。\n\n写真「SLEIPNIR (49703118673).jpg」／kees torn（Wikimedia Commons、CC BY-SA 2.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:SLEIPNIR_(49703118673).jpg\nhttps://creativecommons.org/licenses/by-sa/2.0/",
+          "asset": "atlas_sleipnir_lights"
+        }
+      ],
+      "specifications": {
+        "type": "半潜水式起重機船",
+        "scope": "Sleipnirの主クレーン2基と船体",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Huisman（クレーン）"
+          },
+          {
+            "label": "施工会社",
+            "value": "Heerema Marine Contractors（洋上据付）"
+          },
+          {
+            "label": "建設対象",
+            "value": "リバイアサン・ガス田の海上生産設備"
+          },
+          {
+            "label": "建造年",
+            "value": "2019年"
+          },
+          {
+            "label": "つり上げ能力",
+            "value": "1基あたり10,000 t（作業半径48 m）"
+          },
+          {
+            "label": "主クレーン",
+            "value": "2基"
+          },
+          {
+            "label": "全長 × 幅",
+            "value": "220 m × 102 m"
+          }
+        ],
+        "note": "1万トンは主クレーン1基の能力です。写真は港での姿で、海上設備をつり上げた瞬間の写真ではありません。",
+        "sourceName": "Heeremaの船体諸元と施工記録",
+        "sourceURL": "https://www.heerema.com/heerema-marine-contractors/fleet/sleipnir",
+        "additionalSources": [
+          {
+            "title": "Huismanの主クレーン仕様",
+            "url": "https://www.werkenbijhuisman.com/innovations/2/2x10000mt-tub-mounted-cranes"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "リバイアサン・ガス田｜海上設備の据付",
+        "story": "2019年9月、海上プラットフォームの上部設備を、重さ1万5,300トンの大きなまとまりのままつり上げました。1基の能力を上回る荷に、同じ船の2基で取り組んだ事例です。",
+        "sourceURL": "https://www.heerema.com/heerema-marine-contractors/fleet/sleipnir"
+      },
+      "trivia": [
+        {
+          "title": "1万トンのクレーンは何の上で回る？",
+          "story": "大きな車輪を円周上に並べる方式もありますが、この機体ではHuismanが自社で製作した大径の軸受が旋回を支えます。",
+          "sourceName": "Huismanの旋回機構解説",
+          "sourceURL": "https://www.werkenbijhuisman.com/innovations/2/2x10000mt-tub-mounted-cranes"
+        }
+      ]
+    },
+    {
+      "id": "belfast-samson-goliath",
+      "title": "ベルファストの「サムソン」と「ゴリアテ」",
+      "subtitle": "造船所の屋根をまたぐ黄色い門形クレーン",
+      "exterior": {
+        "id": "exterior",
+        "title": "大きな門の奥に、もう一つの門",
+        "caption": "手前の黄色い桁に書かれた「H & W」の下をのぞくと、奥にも同じ文字が見えます。右寄りの赤い台車からは、何本ものロープが下がっています。\n\n写真「Samson and Goliath 2018-07-27.jpg」／August Schwerdfeger（Wikimedia Commons、CC BY 4.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Samson_and_Goliath_2018-07-27.jpg\nhttps://creativecommons.org/licenses/by/4.0/",
+        "asset": "atlas_belfast_pair"
+      },
+      "details": [
+        {
+          "id": "detail",
+          "title": "ゴリアテに残る3つの輪",
+          "caption": "黄色の鋼板に浮き出た3つの輪と「KRUPP」の文字が、製作した会社を伝えています。全景の写真で見た造船所の頭文字と見比べてください。\n\n写真「\"Goliath\", Belfast (3) - geograph.org.uk - 2247112.jpg」／Albert Bridge（Wikimedia Commons、CC BY-SA 2.0、掲載用に再圧縮）\nhttps://commons.wikimedia.org/wiki/File:%22Goliath%22,_Belfast_(3)_-_geograph.org.uk_-_2247112.jpg\nhttps://creativecommons.org/licenses/by-sa/2.0/",
+          "asset": "atlas_belfast_krupp"
+        }
+      ],
+      "specifications": {
+        "type": "造船用門形クレーン",
+        "scope": "ハーランド・アンド・ウルフ造船所の2基",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Krupp（ドイツ）"
+          },
+          {
+            "label": "施工会社",
+            "value": "Krupp（クレーン建設）"
+          },
+          {
+            "label": "用途",
+            "value": "大型乾ドックでの船体の組立て"
+          },
+          {
+            "label": "造船所",
+            "value": "Harland & Wolff"
+          },
+          {
+            "label": "つり上げ能力",
+            "value": "各840 t"
+          },
+          {
+            "label": "先に完成した機体",
+            "value": "ゴリアテ（1969年）"
+          }
+        ],
+        "note": "写真の手前と奥では、遠近のために大きさが違って見えます。どちらも同じつり上げ能力を持ちます。",
+        "sourceName": "北アイルランド政府の建造物記録",
+        "sourceURL": "https://apps.communities-ni.gov.uk/Buildings/buildview.aspx?id=13750&js=false",
+        "additionalSources": [
+          {
+            "title": "ベルファスト観光局の解説",
+            "url": "https://visitbelfast.com/listing/samson-%26-goliath-cranes/97541101/"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "北アイルランド・ベルファスト｜大型乾ドック",
+        "story": "大型船を造るため、造船所は乾ドックと工場を整備し、ドックの上に2基のクレーンを設けました。橋のような桁の下に、船体を組み立てる大きな空間を確保しています。",
+        "sourceURL": "https://apps.communities-ni.gov.uk/Buildings/buildview.aspx?id=13750&js=false"
+      },
+      "trivia": [
+        {
+          "title": "同じ桁に見える二つの会社名",
+          "story": "「H & W」は機体を使う造船所の名前です。一方、機体の細部にある「KRUPP」はクレーンを造った会社の名前です。",
+          "sourceName": "ベルファスト観光局の機体紹介",
+          "sourceURL": "https://visitbelfast.com/listing/samson-%26-goliath-cranes/97541101/"
+        }
+      ]
+    },
+    {
+      "id": "kennedy-vab",
+      "title": "月へ向かうロケットを組むNASAの天井クレーン",
+      "subtitle": "巨大な組立棟の中でロケットの向きを変える",
+      "exterior": {
+        "id": "exterior",
+        "title": "横向きになったロケットの中心部",
+        "caption": "オレンジ色の筒は、アルテミスII用ロケットのコアステージです。右端の黄色いつり具から天井に向かって視線を移すと、荷を支えるロープが見えます。2025年3月14日の作業です。\n\n写真「Artemis II Core Stage Lift from HB2 to Transfer Aisle (KSC-20250314-PH-KLS06 0013).jpg」／NASA Kennedy Space Center / NASA/Kim Shiflett（Wikimedia Commons、Public domain、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Artemis_II_Core_Stage_Lift_from_HB2_to_Transfer_Aisle_(KSC-20250314-PH-KLS06_0013).jpg",
+        "asset": "atlas_vab_core_stage"
+      },
+      "details": [
+        {
+          "id": "detail",
+          "title": "作業床も空から運び込む",
+          "caption": "中央の作業床を、オレンジ色のつりビームと緑のスリングで支えています。下に並ぶ床の丸い切り欠きは、ロケットを囲む空間です。\n\n写真「KSC-20170112-PH FWM01 0313.jpg」／NASA（Wikimedia Commons、Public domain、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:KSC-20170112-PH_FWM01_0313.jpg",
+          "asset": "atlas_vab_platform"
+        }
+      ],
+      "specifications": {
+        "type": "天井クレーン",
+        "scope": "ケネディ宇宙センターの組立棟（VAB）にある325米トン級の主クレーン",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Ederer（325米トン級2号機、現PAR Systems傘下）"
+          },
+          {
+            "label": "施工会社",
+            "value": "Amentum（アルテミスIIの組立作業の主契約者）"
+          },
+          {
+            "label": "用途",
+            "value": "大型ロケットの段をつり上げ、姿勢を変えて組み立てる"
+          },
+          {
+            "label": "主フック能力",
+            "value": "325米トン（約295 t）"
+          },
+          {
+            "label": "補助フック能力",
+            "value": "50米トン（約45 t）"
+          },
+          {
+            "label": "同じ能力の機体",
+            "value": "2基"
+          },
+          {
+            "label": "フック高さ",
+            "value": "462.5フィート（約141 m）"
+          }
+        ],
+        "note": "NASAの米トン表記を併記しています。写真は組立棟での作業例です。写っているつり具だけでは、クレーンの号機までは特定できません。",
+        "sourceName": "NASAの組立棟設備一覧",
+        "sourceURL": "https://www.nasa.gov/kennedy/partnerships/vehicleassemblybuilding/",
+        "additionalSources": [
+          {
+            "title": "PAR Systemsの機体仕様",
+            "url": "https://www.par.com/2022/12/01/nasas-sls-artemis-moon-mission-and-par-systems-specialized-crane-systems/"
+          },
+          {
+            "title": "2号機の製造記録と訓練取材",
+            "url": "https://www.cranebriefing.com/news/rocket-lift-training/2142083.article"
+          },
+          {
+            "title": "NASAの3月14日の作業記録",
+            "url": "https://www.nasa.gov/blogs/missions/2025/03/14/nasa-artemis-ii-core-stage-goes-horizontal-ahead-of-final-integration/"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "米国フロリダ州｜アルテミスIIのロケット組立て",
+        "story": "2025年3月、NASAと主契約者のAmentumは、組立棟の搬送通路からコアステージをつり上げ、先に組み立てた2本の固体ロケットブースターの間に据え付けました。",
+        "sourceURL": "https://www.nasa.gov/blogs/missions/2025/03/24/nasas-artemis-ii-core-stage-integration-complete-at-kennedy/"
+      },
+      "trivia": [
+        {
+          "title": "横に寝かせるにも高さがいる",
+          "story": "3月14日には、縦に保管していたコアステージをいったん地上約69 mまで持ち上げ、搬送通路で横向きにしました。長い筒の向きを変える空間も必要だったのです。",
+          "sourceName": "NASAの姿勢変更の記録",
+          "sourceURL": "https://www.nasa.gov/blogs/missions/2025/03/14/nasa-artemis-ii-core-stage-goes-horizontal-ahead-of-final-integration/"
+        }
+      ]
+    },
+    {
+      "id": "clydebank-titan",
+      "title": "豪華客船を造った「タイタン」",
+      "subtitle": "クイーン・メリーの造船所で機関を積み込む",
+      "exterior": {
+        "id": "exterior",
+        "title": "クライド川に張り出す水色の腕",
+        "caption": "水平な腕の右側を下からたどると、先端より塔に近いところにフックが見えます。水際に立つ塔の位置と、岸壁から腕が張り出す方向を確認してみましょう。\n\n写真「Preserved Titan Crane, Clydebank, Scotland, 30 Sept. 2011 - Flickr - PhillipC.jpg」／Phillip Capper from Wellington, New Zealand（Wikimedia Commons、CC BY 2.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Preserved_Titan_Crane,_Clydebank,_Scotland,_30_Sept._2011_-_Flickr_-_PhillipC.jpg\nhttps://creativecommons.org/licenses/by/2.0/",
+        "asset": "atlas_clydebank_quay"
+      },
+      "details": [
+        {
+          "id": "detail",
+          "title": "腕の上から見たワイヤの通り道",
+          "caption": "見学通路の金網越しに、何本ものワイヤが中央に集まる様子が見えます。遠くからは一本の線にしか見えない部分にも、荷を支える仕組みがあります。\n\n写真「Cantilever of the Titan Crane - geograph.org.uk - 1330525.jpg」／Stephen Sweeney（Wikimedia Commons、CC BY-SA 2.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Cantilever_of_the_Titan_Crane_-_geograph.org.uk_-_1330525.jpg\nhttps://creativecommons.org/licenses/by-sa/2.0/",
+          "asset": "atlas_clydebank_walkway"
+        }
+      ],
+      "specifications": {
+        "type": "電動カンチレバークレーン",
+        "scope": "クライドバンクの旧ジョン・ブラウン造船所",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "Sir William Arrol & Co.（Stothert & Pittが協力）"
+          },
+          {
+            "label": "施工会社",
+            "value": "Sir William Arrol & Co.（クレーン建設）"
+          },
+          {
+            "label": "建設対象",
+            "value": "客船クイーン・メリーなどの艤装"
+          },
+          {
+            "label": "竣工",
+            "value": "1907年"
+          },
+          {
+            "label": "当初の能力",
+            "value": "150トン級"
+          },
+          {
+            "label": "増強後の能力",
+            "value": "200トン級（1937年）"
+          },
+          {
+            "label": "高さ",
+            "value": "約50 m"
+          }
+        ],
+        "note": "能力は英国の歴史資料に記載された当時のトン数です。艤装とは、船体に機関や必要な設備を取り付ける工程をいいます。",
+        "sourceName": "スコットランド歴史環境局の指定記録",
+        "sourceURL": "https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CLB22993",
+        "additionalSources": [
+          {
+            "title": "米国機械学会の機械遺産解説",
+            "url": "https://www.asme.org/about-asme/engineering-history/landmarks/253-titan-crane"
+          },
+          {
+            "title": "米国土木学会の建造記録",
+            "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/titan-crane"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "英国スコットランド｜ジョン・ブラウン造船所",
+        "story": "船体が水に浮かんでも、まだ航海はできません。クイーン・メリーやクイーン・エリザベスを造ったこの造船所では、タイタンが重い機関などを船内に積み込む役目を担いました。",
+        "sourceURL": "https://www.imeche.org/news/news-article/titan-crane-provides-impressive-reminder-of-scotland-s-shipbuilding-heritage"
+      },
+      "trivia": [
+        {
+          "title": "同じクレーンに二つの能力がある理由",
+          "story": "1907年の建設時には150トン級だったタイタンは、30年後に200トン級へ増強されました。古いクレーンの仕様を読むときは、記録された年にも注目しましょう。",
+          "sourceName": "歴史環境局の改修記録",
+          "sourceURL": "https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CLB22993"
+        }
+      ]
+    },
+    {
+      "id": "gdansk-zuraw",
+      "title": "人が歩いて荷を揚げたグダニスクの「ジュラフ」",
+      "subtitle": "水門の中に隠れた4つの巨大な踏み車",
+      "exterior": {
+        "id": "exterior",
+        "title": "門の上にある黒い木造部",
+        "caption": "赤い屋根を持つ二つの塔。その間にある縦長の木造部に巻上機構が収められています。いちばん下には、町へ抜ける門が開いています。\n\n写真「Danzig Krantor-20070402-RM-094133.jpg」／Ermell（Wikimedia Commons、CC BY-SA 4.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Danzig_Krantor-20070402-RM-094133.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+        "asset": "atlas_gdansk_front"
+      },
+      "details": [
+        {
+          "id": "detail",
+          "title": "川へ向かって張り出す屋根",
+          "caption": "雪の積もった屋根の下で、黒い木造部が手前に張り出しています。正面からでは分かりにくい、船の上まで荷をつりに行くための奥行きが見えます。\n\n写真「Gdansk Zuraw 1.jpg」／Andrzej Otrębski（Wikimedia Commons、CC BY-SA 3.0、掲載用に縮小・再圧縮）\nhttps://commons.wikimedia.org/wiki/File:Gdansk_Zuraw_1.jpg\nhttps://creativecommons.org/licenses/by-sa/3.0/",
+          "asset": "atlas_gdansk_winter"
+        }
+      ],
+      "specifications": {
+        "type": "人力式港湾クレーン",
+        "scope": "ポーランド国立海事博物館が伝える中世の巻上機構",
+        "items": [
+          {
+            "label": "メーカー",
+            "value": "中世の製作者名は博物館の解説に記載なし"
+          },
+          {
+            "label": "施工会社",
+            "value": "Skorłutowski（近年の修復工事）"
+          },
+          {
+            "label": "用途",
+            "value": "船倉からの荷揚げと水辺の市門"
+          },
+          {
+            "label": "建設時期",
+            "value": "1442〜1444年"
+          },
+          {
+            "label": "動力",
+            "value": "人が内側を歩いて回す踏み車"
+          },
+          {
+            "label": "踏み車の数",
+            "value": "2組、計4輪"
+          },
+          {
+            "label": "巻上能力の例",
+            "value": "4人で最大2 t"
+          }
+        ],
+        "note": "現在の建物は戦災後に復元されたものです。修復工事の会社と、中世に建造した職人とは区別しています。",
+        "sourceName": "ポーランド国立海事博物館の歴史解説",
+        "sourceURL": "https://nmm.pl/en/crane/historia-obiektu/",
+        "additionalSources": [
+          {
+            "title": "博物館の修復工事記録",
+            "url": "https://nmm.pl/en/2024/04/30/closing-ceremony-of-the-gdansk-crane-restoration-project/"
+          }
+        ]
+      },
+      "fieldCase": {
+        "location": "ポーランド・グダニスク｜モトワヴァ川の港",
+        "story": "川岸の市門が、荷役設備を兼ねていました。作業者が大きな車輪の内側を歩くと車輪が回り、その力でロープを巻き取って船の中から荷を引き上げました。",
+        "sourceURL": "https://nmm.pl/en/crane/historia-obiektu/"
+      },
+      "trivia": [
+        {
+          "title": "動力はどこにあった？",
+          "story": "動力源は車輪の中を歩く人です。博物館によると、4人の力で最大2トンの荷をつり上げられる仕組みでした。復元された建物は1962年に博物館に引き渡されました。",
+          "sourceName": "博物館の巻上機構解説",
+          "sourceURL": "https://nmm.pl/en/crane/historia-obiektu/"
+        }
+      ]
+    }
+  ],
+  "referenceEntries": [
     {
       "id": "liebherr-megamax-southampton",
       "title": "Liebherr Megamax STS",
@@ -279,14 +882,14 @@
         "id": "exterior",
         "title": "外観｜ラチスブームと後部ウエイト",
         "asset": "atlas_mechanics_crawler_exterior_20261218",
-        "caption": "鋼管を三角形に組んだブームが機体の前方へ伸びる。ブームを支えるペンダントロープをたどると、後方の支持部と積み重ねたカウンターウエイトが見える。"
+        "caption": "構造イメージCG。鋼管を三角形に組んだブームが機体の前方へ伸びる。ブームを支えるペンダントロープをたどると、後方の支持部と積み重ねたカウンターウエイトが見える。"
       },
       "details": [
         {
           "id": "tracks",
           "title": "詳細｜履帯と旋回ベアリング",
           "asset": "atlas_mechanics_crawler_detail_20261218",
-          "caption": "一枚ずつつながった履板、その内側に並ぶローラー、履帯の上にのぞく分厚い旋回ベアリング。走行体と旋回体が重なる機体下部を、地面すれすれから見る。"
+          "caption": "構造イメージCG。一枚ずつつながった履板、その内側に並ぶローラー、履帯の上にのぞく分厚い旋回ベアリング。走行体と旋回体が重なる機体下部を、地面すれすれから見る。"
         }
       ],
       "specifications": {
@@ -306,9 +909,9 @@
             "value": "390 kW"
           }
         ],
-        "note": "図はこのタイプの構造イメージです。能力はブームの構成や作業半径によって変わります。",
+        "note": "図はこの種類の特徴を表したCGです。数値は実在の製品の仕様例です。能力はブームの構成や作業半径によって変わります。",
         "sourceName": "Liebherr LR 1300.1 SXの製品仕様",
-        "sourceURL": "https://www.liebherr.com/en-ie/p/lr1300-5332192"
+        "sourceURL": "https://www.liebherr.com/en-ie/p/lr1300-9507157"
       }
     },
     {
@@ -319,14 +922,14 @@
         "id": "exterior",
         "title": "外観｜塔に載る水平ジブ",
         "asset": "atlas_mechanics_tower_exterior_20261218",
-        "caption": "マストから長く伸びる側が作業ジブ。反対側の短いカウンタージブはウエイトを支える。フックをつるトロリは、水平ジブの下を移動する。"
+        "caption": "構造イメージCG。マストから長く伸びる側が作業ジブ。反対側の短いカウンタージブはウエイトを支える。フックをつるトロリは、水平ジブの下を移動する。"
       },
       "details": [
         {
           "id": "slewing",
           "title": "詳細｜塔頂の旋回台と運転室",
           "asset": "atlas_mechanics_tower_detail_20261218",
-          "caption": "マストの上に歯付きの旋回リングがのぞく。その上に運転室、機器、点検用の歩廊が密集し、左右にジブが伸びる。長い機体を一か所で支える接合部の見応え。"
+          "caption": "構造イメージCG。マストの上に歯付きの旋回リングがのぞく。その上に運転室、機器、点検用の歩廊が密集し、左右にジブが伸びる。長い機体を一か所で支える接合部の見応え。"
         }
       ],
       "specifications": {
@@ -346,9 +949,9 @@
             "value": "2.8 t"
           }
         ],
-        "note": "図はこのタイプの構造イメージです。水平ジブ上の台車を遠くへ動かすほど、つれる荷は軽くなります。",
+        "note": "図はこの種類の特徴を表したCGです。数値は実在の製品の仕様例です。水平ジブ上の台車を遠くへ動かすほど、つれる荷は軽くなります。",
         "sourceName": "Liebherr 370 EC-B 12 Fibreの製品仕様",
-        "sourceURL": "https://www.liebherr.com/en-gb/p/303315-7615739"
+        "sourceURL": "https://www.liebherr.com/en-int/p/303315-5378426"
       }
     },
     {
@@ -359,14 +962,14 @@
         "id": "exterior",
         "title": "外観｜船上へ張り出す岸壁の門形機",
         "asset": "atlas_mechanics_port_exterior_20261218",
-        "caption": "背の高い門形の脚から、船の上まで長いブームが伸びる。海側に張り出したトロリと黄色いスプレッダを追うと、港に立つ機体の大きさが分かる。"
+        "caption": "構造イメージCG。背の高い門形の脚から、船の上まで長いブームが伸びる。海側に張り出したトロリと黄色いスプレッダを追うと、港に立つ機体の大きさが分かる。"
       },
       "details": [
         {
           "id": "spreader",
           "title": "詳細｜横行トロリとスプレッダ",
           "asset": "atlas_mechanics_port_detail_20261218",
-          "caption": "青いトロリから伸びるワイヤロープが、黄色いスプレッダを支える。四隅のツイストロックがコンテナの隅金具とかみ合い、箱全体をつり上げる。"
+          "caption": "構造イメージCG。青いトロリから伸びるワイヤロープが、黄色いスプレッダを支える。四隅のツイストロックがコンテナの隅金具とかみ合い、箱全体をつり上げる。"
         }
       ],
       "specifications": {
@@ -390,7 +993,7 @@
             "value": "20列以上"
           }
         ],
-        "note": "図はこのタイプの構造イメージです。港によって寸法やつり具の仕様が異なります。",
+        "note": "図はこの種類の特徴を表したCGです。数値は実在の製品の仕様例です。港によって寸法やつり具の仕様が異なります。",
         "sourceName": "Liebherrの岸壁クレーン技術資料",
         "sourceURL": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-%28lcc%29/mcc_ship_to_shore_cranes_sts/liebherr-port-equipment-sts-datasheet-2026-v2.pdf#page=2"
       }

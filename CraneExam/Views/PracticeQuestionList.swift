@@ -51,6 +51,19 @@ struct PracticeActions: View {
     }
 }
 
+struct PracticeFilterPicker: View {
+    @Binding var filter: PracticeFilter
+    let questions: [Question]
+
+    var body: some View {
+        Picker("問題の種類", selection: $filter) {
+            ForEach(PracticeFilter.allCases, id: \.self) { kind in
+                Text("\(kind.rawValue) \(questions.filter(kind.includes).count)問").tag(kind)
+            }
+        }.pickerStyle(.segmented)
+    }
+}
+
 struct PracticeQuestionList: View {
     let source: Exam
     let section: PracticeSection?
@@ -58,7 +71,7 @@ struct PracticeQuestionList: View {
     @EnvironmentObject private var store: ExamStore
     @EnvironmentObject private var purchases: PurchaseStore
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var filter: PracticeFilter = .all
+    @Binding var filter: PracticeFilter
     @State private var paywall = false
 
     var body: some View {
@@ -72,11 +85,7 @@ struct PracticeQuestionList: View {
                         Text("第\(source.round)章 · 第\(ordinal)節").font(.caption.bold()).foregroundColor(Theme.accent2)
                     }
                     Text(section.title).font(.title2.bold()).foregroundColor(Theme.fg)
-                    Picker("問題の種類", selection: $filter) {
-                        ForEach(PracticeFilter.allCases, id: \.self) { kind in
-                            Text(kind.rawValue).tag(kind)
-                        }
-                    }.pickerStyle(.segmented)
+                    PracticeFilterPicker(filter: $filter, questions: questions)
                 }
                 if section == nil {
                     Text("章・節別と解答履歴を共有しています。")
@@ -88,7 +97,7 @@ struct PracticeQuestionList: View {
                     Text("この節には「\(filter.rawValue)」の問題がありません。")
                         .font(.subheadline).foregroundColor(Theme.muted)
                 } else {
-                    if let saved = store.savedQuiz(round: source.round, chapter: true) {
+                    if let saved = store.savedQuiz(round: source.round, chapter: true, filter: filter) {
                         Button {
                             session = PracticeSession(exam: saved.exam, resume: saved.draft)
                         } label: {

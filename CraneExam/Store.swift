@@ -385,8 +385,11 @@ final class ExamStore: ObservableObject {
 }
 
 extension ExamStore {
-    func savedQuiz(round: Int, chapter: Bool) -> SavedQuiz? {
-        savedQuizzes.first { $0.draft.round == round && $0.draft.chapter == chapter }
+    func savedQuiz(round: Int, chapter: Bool, filter: PracticeFilter? = nil) -> SavedQuiz? {
+        savedQuizzes.first {
+            $0.draft.round == round && $0.draft.chapter == chapter &&
+                (filter == nil || $0.exam.practiceFilter == filter)
+        }
     }
 
     func restoreQuizzes() {
@@ -402,7 +405,11 @@ extension ExamStore {
     }
 
     func saveQuiz(_ draft: QuizDraft, exam: Exam) {
-        savedQuizzes.removeAll { $0.draft.chapter == draft.chapter && $0.draft.round == draft.round }
+        let filter = draft.chapter ? exam.practiceFilter : nil
+        savedQuizzes.removeAll {
+            $0.id == draft.id || ($0.draft.chapter == draft.chapter && $0.draft.round == draft.round &&
+                (!draft.chapter || $0.exam.practiceFilter == filter))
+        }
         savedQuizzes.insert(SavedQuiz(draft: draft, exam: exam), at: 0)
         persistQuizzes()
     }

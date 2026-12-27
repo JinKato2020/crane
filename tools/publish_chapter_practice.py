@@ -41,6 +41,43 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def validate_guide(q, at):
+    guide = q.get("studyGuide")
+    if guide is None:
+        return
+    check(isinstance(guide, dict) and isinstance(guide.get("summary"), str) and guide["summary"].strip(),
+          at + " 解説の見出しが不正")
+    check(("choices" in guide) != ("statements" in guide), at + " 解説の対象が不明")
+    check(isinstance(guide.get("legend", ""), str), at + " 解説の凡例が不正")
+    key = q["choices"][q["answer"] - 1]
+    if "choices" in guide:
+        items = guide["choices"]
+        check(isinstance(items, dict) and set(items) == set(q["choices"]), at + " 選択肢と解説が不一致")
+        inverted = guide["summary"].startswith("誤っている記述")
+        expected = {s: (s == key) != inverted for s in q["choices"]}
+    else:
+        items = guide["statements"]
+        lines = [s for s in q["text"].splitlines() if len(s) > 2 and s[0] in "ABCDE" and s[1] == "　"]
+        expected = {s[2:]: s[0] in key for s in lines}
+        check(isinstance(items, dict) and items and set(items) == set(expected)
+              and len(expected) == len(lines), at + " 記述と解説が不一致")
+    for statement, item in items.items():
+        check(isinstance(item, dict) and item.get("valid") is expected[statement], at + " 解説の○×が不一致")
+        reason = item.get("reason", statement)
+        check(isinstance(reason, str) and reason.strip() and len(reason.splitlines()) == 1, at + " 解説文が不正")
+        if not item["valid"]:
+            fragment, focus = item.get("fragment"), item.get("focus")
+            if q.get("choiceRows") and "choices" in guide:
+                selected = q["choiceRows"][q["choices"].index(statement)]
+                correct = q["choiceRows"][q["answer"] - 1]
+                cells = [f"{h}は「{right}」" for h, value, right in zip(q["choiceHeaders"], selected, correct)
+                         if value != right]
+                check(focus == "、".join(cells), at + " 表の訂正箇所が不一致")
+            else:
+                check(isinstance(fragment, str) and fragment and statement.count(fragment) == 1, at + " 誤りの強調箇所が不正")
+            check(isinstance(focus, str) and focus and focus in reason, at + " 訂正の強調箇所が不正")
+
+
 def validate(bank, n, anchors, resources, stems):
     check(bank["round"] == n and bank["title"].strip() and bank["questions"], f"第{n}章の見出し・問題が必要です")
     figures, seen = set(), set()
@@ -66,6 +103,7 @@ def validate(bank, n, anchors, resources, stems):
                   and isinstance(rows, list) and len(rows) == 5 and all(isinstance(row, list) and
                   len(row) == len(headers) and all(isinstance(s, str) and s.strip() for s in row) for row in rows)
                   and len({tuple(row) for row in rows}) == 5, at + " 選択肢表が不正")
+        validate_guide(q, at)
         refs = q.get("refs") or ([q["ref"]] if q.get("ref") else [])
         check(refs and all((r["section"], r["blockID"]) in anchors for r in refs), at + " 教材リンクが見つかりません")
         for name in filter(None, (q.get("figImg"), q.get("figImgExp"))):

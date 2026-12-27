@@ -58,6 +58,24 @@ struct VerifyQuizDrafts {
             precondition(restored.questions.map(\.choices) == run.questions.map(\.choices))
             precondition(restored.questions.map(\.choiceRows) == run.questions.map(\.choiceRows))
             precondition(restored.questions.map(\.answer) == run.questions.map(\.answer))
+            precondition(restored.questions.map(\.studyExplanation) == run.questions.map(\.studyExplanation))
+            let marks = Array("①②③④⑤")
+            for q in restored.questions {
+                let parts = q.studyExplanation.components(separatedBy: Question.explanationDivider)
+                precondition(parts.count == 2 && parts[0].hasPrefix("答え　\(marks[q.answer - 1])　"))
+                if let choices = q.studyGuide?.choices {
+                    let lines = parts[1].components(separatedBy: "\n")
+                    precondition(lines.count == q.choices.count)
+                    for (i, choice) in q.choices.enumerated() {
+                        let item = choices[choice]!
+                        if q.choiceRows != nil {
+                            precondition((q.incorrectCells(at: i) == nil) == item.valid)
+                        }
+                        let verdict = item.valid ? "○" : "×"
+                        precondition(lines[i] == "\(marks[i]) \(verdict)　\(item.reason ?? choice)")
+                    }
+                }
+            }
             draft.index = -1
             precondition(draft.restore(from: bank) == nil)
         }
@@ -80,7 +98,14 @@ struct VerifyQuizDrafts {
         precondition(all.filter(PracticeFilter.paper.includes).map(\.no).sorted() == expected)
         precondition(library.papers.flatMap { $0.questions.map(\.no) }.sorted() == expected)
         precondition(library.papers.map(\.round) == groups.earlier.compactMap(\.publishedYM))
+        precondition(PracticeFilter.allCases == [.paper, .original])
         for chapter in library.chapters {
+            let paper = PracticeFilter.paper.subset(of: chapter)
+            let original = PracticeFilter.original.subset(of: chapter)
+            precondition(paper.questions.count + original.questions.count == chapter.questions.count)
+            precondition(paper.practiceFilter == .paper && original.practiceFilter == .original)
+            precondition(chapter.practiceFilter == nil)
+            for q in paper.questions { precondition(q.studyExplanation == q.explanation) }
             let sections = ChapterPracticeBank.sections(in: chapter, textbook: book)
             precondition(sections.flatMap { $0.questions.map(\.no) }.sorted() == chapter.questions.map(\.no).sorted())
             for section in sections {

@@ -5,6 +5,18 @@ struct CraneAtlasFigure: Decodable, Identifiable {
     let title: String
     let asset: String
     let caption: String
+
+    var descriptionText: String { caption.components(separatedBy: "\n\n写真「").first ?? caption }
+    var credit: String? {
+        guard let start = caption.range(of: "\n\n写真「") else { return nil }
+        return "写真「" + String(caption[start.upperBound...].prefix { !$0.isNewline })
+    }
+    var creditLinks: [URL] {
+        caption.split(whereSeparator: \.isNewline).compactMap { line in
+            guard line.hasPrefix("https://"), let url = URL(string: String(line)), url.host != nil else { return nil }
+            return url
+        }
+    }
 }
 
 struct CraneAtlasFieldCase: Decodable {
@@ -33,6 +45,11 @@ struct CraneAtlasTrivia: Decodable, Identifiable {
 }
 
 struct CraneAtlasSpecifications: Decodable {
+    struct Source: Decodable, Identifiable {
+        let title: String
+        let url: URL
+        var id: URL { url }
+    }
     struct Item: Decodable, Identifiable {
         let label: String
         let value: String
@@ -47,6 +64,7 @@ struct CraneAtlasSpecifications: Decodable {
     let note: String?
     let sourceName: String
     let sourceURL: URL
+    let additionalSources: [Source]?
 
     var isValid: Bool {
         !type.isEmpty && !scope.isEmpty && !sourceName.isEmpty
@@ -54,6 +72,9 @@ struct CraneAtlasSpecifications: Decodable {
             && (1...10).contains(items.count)
             && Set(items.map(\.id)).count == items.count
             && items.allSatisfy(\.isValid)
+            && (additionalSources ?? []).allSatisfy {
+                !$0.title.isEmpty && $0.url.scheme == "https" && $0.url.host?.isEmpty == false
+            }
     }
 }
 
@@ -75,19 +96,21 @@ struct CraneAtlasCatalog: Decodable {
     static let key = "content/crane_gallery.json"
     let schema: Int
     let entries: [CraneAtlasEntry]
+    let referenceEntries: [CraneAtlasEntry]?
+    var allEntries: [CraneAtlasEntry] { entries + (referenceEntries ?? []) }
 
     static func decode(_ data: Data) -> Self? {
         guard data.count <= 256_000,
               let catalog = try? JSONDecoder().decode(Self.self, from: data),
               catalog.schema == 2,
-              (1...50).contains(catalog.entries.count),
-              Set(catalog.entries.map(\.id)).count == catalog.entries.count else { return nil }
+              !catalog.entries.isEmpty, catalog.allEntries.count <= 50,
+              Set(catalog.allEntries.map(\.id)).count == catalog.allEntries.count else { return nil }
 
         func isIdentifier(_ value: String) -> Bool {
             value.range(of: "^[A-Za-z0-9_-]{1,100}$", options: .regularExpression) != nil
         }
 
-        guard catalog.entries.allSatisfy({ entry in
+        guard catalog.allEntries.allSatisfy({ entry in
             let trivia = entry.trivia ?? []
             return isIdentifier(entry.id) && !entry.title.isEmpty && !entry.subtitle.isEmpty
                 && (entry.fieldCase?.isValid ?? true)
@@ -107,7 +130,7 @@ struct CraneAtlasCatalog: Decodable {
     static func load() -> Self? {
         func availableCatalog(from data: Data?) -> Self? {
             guard let data, let catalog = decode(data),
-                  catalog.entries.allSatisfy({ entry in
+                  catalog.allEntries.allSatisfy({ entry in
                       entry.figures.allSatisfy { ContentOTA.imagePath(name: $0.asset) != nil }
                   }) else { return nil }
             return catalog

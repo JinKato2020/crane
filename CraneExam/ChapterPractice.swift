@@ -160,13 +160,15 @@ enum LearningAccuracy {
 }
 
 enum PracticeFilter: String, CaseIterable {
-    case all = "すべて"
-    case original = "オリジナル"
     case paper = "過去問"
+    case original = "オリジナル"
+
+    func subset(of chapter: Exam) -> Exam {
+        Exam(round: chapter.round, title: chapter.title, questions: chapter.questions.filter(includes))
+    }
 
     func includes(_ question: Question) -> Bool {
         switch self {
-        case .all: return true
         case .original: return question.practicePaper == nil
         case .paper: return question.practicePaper != nil
         }
@@ -174,6 +176,13 @@ enum PracticeFilter: String, CaseIterable {
 }
 
 extension Exam {
+    // A mixed draft saved by a previous version is still resumable from Home.
+    var practiceFilter: PracticeFilter? {
+        guard let first = questions.first else { return nil }
+        let kind: PracticeFilter = first.practicePaper == nil ? .original : .paper
+        return questions.allSatisfy(kind.includes) ? kind : nil
+    }
+
     var practiceTitle: String {
         if let month = questions.first?.practicePaper?.month, round == month {
             return "過去問　\(month / 100)年\(month % 100)月"

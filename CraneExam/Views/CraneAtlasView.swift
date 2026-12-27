@@ -11,13 +11,23 @@ struct CraneAtlasView: View {
             ScrollView {
                 LazyVStack(spacing: 18) {
                     if let catalog {
-                        ForEach(catalog.entries) { entry in
-                            NavigationLink {
-                                CraneAtlasEntryView(entry: entry)
-                            } label: {
-                                cover(entry)
+                        Text("実在のクレーン　全\(catalog.entries.count)件")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.muted)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityAddTraits(.isHeader)
+                        entryLinks(catalog.entries)
+                        if let references = catalog.referenceEntries, !references.isEmpty {
+                            DisclosureGroup("資料編　種類と構造をCGで見る") {
+                                LazyVStack(spacing: 18) {
+                                    Text("機体の仕組みを示すイメージCGです。仕様欄では実在する機種や港の例を紹介します。")
+                                        .font(.footnote)
+                                        .foregroundStyle(Theme.muted)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    entryLinks(references)
+                                }.padding(.top, 12)
                             }
-                            .buttonStyle(.plain)
+                            .padding(.vertical, 10)
                         }
                     } else {
                         Text("図鑑のデータを読み込めませんでした。")
@@ -37,6 +47,17 @@ struct CraneAtlasView: View {
         .task(id: store.contentRevision) { catalog = CraneAtlasCatalog.load() }
     }
 
+    private func entryLinks(_ entries: [CraneAtlasEntry]) -> some View {
+        ForEach(entries) { entry in
+            NavigationLink {
+                CraneAtlasEntryView(entry: entry)
+            } label: {
+                cover(entry)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
     private func cover(_ entry: CraneAtlasEntry) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             CraneAtlasPhoto(asset: entry.exterior.asset) { photo in
@@ -47,7 +68,7 @@ struct CraneAtlasView: View {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 5) {
                     if let specifications = entry.specifications {
-                        Text(specifications.type)
+                        Text(entry.exterior.credit == nil ? "構造イメージCG　\(specifications.type)" : "実写　\(specifications.type)")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(Color(white: 0.82))
                     }
@@ -109,7 +130,7 @@ private struct CraneAtlasEntryView: View {
 
     private func specificationsSection(_ specifications: CraneAtlasSpecifications) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("種類とスペック")
+            Text("機体情報とスペック")
                 .font(.title3.bold())
                 .foregroundStyle(Theme.fg)
                 .accessibilityAddTraits(.isHeader)
@@ -134,6 +155,13 @@ private struct CraneAtlasEntryView: View {
                 Label(specifications.sourceName, systemImage: "arrow.up.right")
                     .font(.footnote.weight(.semibold))
                     .frame(minHeight: 44)
+            }
+            ForEach(specifications.additionalSources ?? []) { source in
+                Link(destination: source.url) {
+                    Label(source.title, systemImage: "arrow.up.right")
+                        .font(.footnote.weight(.semibold))
+                        .frame(minHeight: 44)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -239,12 +267,33 @@ private struct CraneAtlasEntryView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: 12))
 
-            Text(figure.caption)
+            Text(figure.descriptionText)
                 .font(.body)
                 .foregroundStyle(Theme.fg)
                 .fixedSize(horizontal: false, vertical: true)
+            if let credit = figure.credit {
+                Text(credit)
+                    .font(.caption)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 18) { creditLinks(figure) }.fixedSize()
+                    VStack(alignment: .leading, spacing: 0) { creditLinks(figure) }
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func creditLinks(_ figure: CraneAtlasFigure) -> some View {
+        ForEach(figure.creditLinks, id: \.self) { url in
+            let license = url.host == "creativecommons.org" || url.path.hasSuffix("copyright.html")
+            Link(destination: url) {
+                Label(license ? "利用条件" : "写真の出典", systemImage: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+        }
     }
 }
 
@@ -276,7 +325,18 @@ private struct CraneAtlasPhoto<Content: View>: View {
             }
         }
         .task(id: asset) {
-            photo = ContentOTA.imagePath(name: asset).flatMap { UIImage(contentsOfFile: $0) }
+            guard let path = ContentOTA.imagePath(name: asset), let image = UIImage(contentsOfFile: path) else {
+                photo = nil
+                return
+            }
+            // The original Sky Tree JPEGs have upright pixels but a stale 90° EXIF
+            // thumbnail. Ignore that rotation only for these two legacy cached photos.
+            if (asset == "atlas_skytree_cranes_20101103" || asset == "atlas_skytree_site_20101103"),
+               let pixels = image.cgImage, pixels.height > pixels.width, image.imageOrientation != .up {
+                photo = UIImage(cgImage: pixels, scale: image.scale, orientation: .up)
+            } else {
+                photo = image
+            }
         }
     }
 }

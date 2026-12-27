@@ -133,6 +133,24 @@ struct PracticePaper: Codable {
     var requiresPro: Bool { round > 1 }
 }
 
+/// Keys are the actual choice or statement text. Numbers change when a practice
+/// session is shuffled, restored or retried.
+struct PracticeGuide: Codable {
+    struct Item: Codable {
+        let valid: Bool
+        let reason: String?
+        let fragment: String?
+        let focus: String?
+    }
+
+    let summary: String
+    let choices: [String: Item]?
+    let statements: [String: Item]?
+    let legend: String?
+
+    func item(for text: String) -> Item? { choices?[text] ?? statements?[text] }
+}
+
 /// 1問
 struct Question: Codable, Identifiable {
     let no: Int
@@ -147,6 +165,7 @@ struct Question: Codable, Identifiable {
     var choiceRows: [[String]]?
     var answer: Int          // 1始まりの正解番号
     let explanation: String
+    var studyGuide: PracticeGuide? = nil
     let figure: String?      // 旧ASCII図（現在は未使用）
     let figImg: String?      // 回答前の図アセット名（条件図）
     let figImgExp: String?   // 回答後の図アセット名（解説図）
@@ -162,6 +181,65 @@ struct Question: Codable, Identifiable {
     }
     var id: Int { no }
     var numberForDisplay: Int { displayNo ?? no }
+}
+
+extension Question {
+    static let explanationDivider = "\n\n覚えよう！\n"
+    private static let marks = Array("①②③④⑤")
+
+    func incorrectCells(at index: Int) -> String? {
+        guard let headers = choiceHeaders, let rows = choiceRows,
+              rows.indices.contains(index), rows.indices.contains(answer - 1) else { return nil }
+        let selected = rows[index], correct = rows[answer - 1]
+        guard selected.count == headers.count, correct.count == headers.count else { return nil }
+        let differences = headers.indices.filter { selected[$0] != correct[$0] }
+        guard !differences.isEmpty else { return nil }
+        return differences.map { "\(headers[$0])は「\(selected[$0])」" }.joined(separator: "、")
+    }
+
+    /// Dated papers already contain formatted notes. Keep the original prose
+    /// available to older OTA clients and compute displayed numbers at read time.
+    var studyExplanation: String {
+        if explanation.hasPrefix("答え　"), explanation.contains(Self.explanationDivider) {
+            return explanation
+        }
+        guard choices.indices.contains(answer - 1), choices.count == Self.marks.count else {
+            return explanation
+        }
+        let prefix = "答え　\(Self.marks[answer - 1])　"
+        if let guide = studyGuide {
+            let rows: [(Character, String)]
+            if guide.statements != nil {
+                rows = text.split(whereSeparator: \.isNewline).compactMap { line in
+                    guard let key = line.first, "ABCDE".contains(key), line.hasPrefix("\(key)　") else { return nil }
+                    return (key, String(line.dropFirst(2)))
+                }
+            } else {
+                rows = Array(zip(Self.marks, choices))
+            }
+            let lines = rows.compactMap { marker, statement -> String? in
+                guard let item = guide.item(for: statement) else { return nil }
+                let verdict = item.valid ? "○" : "×"
+                return "\(marker) \(verdict)　\(item.reason ?? statement)"
+            }
+            if !lines.isEmpty, lines.count == rows.count {
+                return prefix + guide.summary + Self.explanationDivider + lines.joined(separator: "\n")
+            }
+        }
+        // Calculation and identification questions need a worked solution.
+        // Do not label a numerical distractor as an incorrect factual assertion.
+        let solution = explanation.split(whereSeparator: \.isNewline).flatMap { paragraph -> [String] in
+            let parts = String(paragraph).components(separatedBy: "。")
+            return parts.enumerated().compactMap { i, text -> String? in
+                guard !text.isEmpty else { return nil }
+                return text + (i < parts.count - 1 ? "。" : "")
+            }
+        }
+        let steps = solution.enumerated().map { index, step in
+            solution.count > 1 ? "\(index + 1). \(step)" : step
+        }
+        return prefix + choices[answer - 1] + Self.explanationDivider + steps.joined(separator: "\n")
+    }
 }
 
 struct MockQuestionOrigin: Codable {

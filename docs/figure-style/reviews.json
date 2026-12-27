@@ -1,4 +1,180 @@
 {
+  "atlas_nagasaki_night.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "fcf353956c52f8e2292320b9bc1bdd4962689fa881026641b39859e5f406f459",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。照明に浮かび上がる鉄骨の三角形。水面に映る金色の光をたどると、塔から左右に伸びる腕が見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_nagasaki_day.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "db603086b8714a1cf80a3e038d647f25e69dc7d69abae8edbc99440fd3e71bdd",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。昼の長崎港で、塔と腕の境目を探す。塔の真上に、水平な腕を支える円形の部分が見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_sleipnir_stern.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "30d4bafd9f0cce6297938d1fa5beeb2f78101a491e012d4cf22a8f722d21a2d5",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。船名を挟んで並ぶ2つの旋回体。赤い機械室が船の左右に一つずつ見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_sleipnir_lights.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "512c1aabe866261a6f2d6e83a88f5f4e79b3bd19f88c77fef4234cab8c74257f",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。横から見えるブームとワイヤ。右側のブームを先端までたどると、下へ伸びる細いワイヤが見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_belfast_pair.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "5e02af0c9a6c5a9bfee4fbc0e5b04807adc9154c2e8d4fceec126b247fe3e755",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。大きな門の奥に、もう一つの門。手前の黄色い桁に書かれた「H & W」の下をのぞくと、奥にも同じ文字が見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_belfast_krupp.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "65a7be8bd6dee10e74115b3f4016d7459ca8fb60fd891341330431e3113944b4",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。ゴリアテに残る3つの輪。黄色の鋼板に浮き出た3つの輪と「KRUPP」の文字が、製作した会社を伝えています。上下の向きと解説の分離を確認。"
+  },
+  "atlas_vab_core_stage.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "9a9a31027f66c077dc95b25855df18922c6c0ce826d4914752e880a5e9dd32d4",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。横向きになったロケットの中心部。オレンジ色の筒は、アルテミスII用ロケットのコアステージです。上下の向きと解説の分離を確認。"
+  },
+  "atlas_vab_platform.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "9a48b7c37a8ec191ad12149f499bd04497c58c0583e29aba55fe27aa8f391e57",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。作業床も空から運び込む。中央の作業床を、オレンジ色のつりビームと緑のスリングで支えています。上下の向きと解説の分離を確認。"
+  },
+  "atlas_clydebank_quay.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "9868060f1c62969699aecfb4b8342a525c48e01314fe8c673fae650eda4323e1",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。クライド川に張り出す水色の腕。水平な腕の右側を下からたどると、先端より塔に近いところにフックが見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_clydebank_walkway.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "56551fac5390718a16754d7f06883465455f86eecb07abcd4ebcf0fa9b1bb4f5",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。腕の上から見たワイヤの通り道。見学通路の金網越しに、何本ものワイヤが中央に集まる様子が見えます。上下の向きと解説の分離を確認。"
+  },
+  "atlas_gdansk_front.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "3e306419bb01ff2f60e3c1cf8cae6e39ba39eb4a528cccf1a05f9c26c89afd90",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。門の上にある黒い木造部。赤い屋根を持つ二つの塔。上下の向きと解説の分離を確認。"
+  },
+  "atlas_gdansk_winter.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "e35d53486d27f18f2f66f9a1b52802f9074df984610f7b6709cfa8ed64a2f445",
+    "subject": "gallery",
+    "visual_note": "実写。原写真と幅320px・拡大表示を照合。川へ向かって張り出す屋根。雪の積もった屋根の下で、黒い木造部が手前に張り出しています。上下の向きと解説の分離を確認。"
+  },
+  "atlas_skytree_cranes_20101103.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "12fca7031e6015a97c65c99bc53068d47b2d603563b052a31c50dcd53045989d",
+    "subject": "gallery",
+    "visual_note": "実写。縦位置の塔体と4基のジブを幅320pxおよび拡大で照合。画像本体の画素を維持し、右90度を指定した埋込サムネイルごとExifを除去。高いマストの上に左右のジブが見え、文字の重なりなし。"
+  },
+  "atlas_skytree_site_20101103.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "2c2f9c6a7040df123427880568acb8f8ffab188a103df1044e6430ba013647fd",
+    "subject": "gallery",
+    "visual_note": "実写。幅320pxおよび拡大で街路が下、塔頂が上にある。写真本体を再圧縮せず古いExifを除去。手前のビルと塔の向きが一致し、文字の重なりなし。"
+  },
+  "atlas_gate_bridge_lift.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "7e2e119c31ed16eb1f2d8a4117ab7550674e0d4805856af96ad4e4b48ef61402",
+    "subject": "gallery",
+    "visual_note": "実写。関東地方整備局の記録写真を原寸と幅320pxで確認。工事報告の写真2・17と比較し、格子状の腕の海翔と中央の第50吉田号、右の武蔵、橋桁、橋脚を確認。写真と解説は分離。"
+  },
+  "atlas_gate_bridge_fuji.jpg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "24e1940d8746918057f7486ab1dd4c6f0003633bc9786634cd1d11bc8a0079e1",
+    "subject": "gallery",
+    "visual_note": "実写。関東地方整備局の完成写真。幅320pxと拡大で左右のトラス、橋脚と海面、奥の富士山を確認。解説の文字と重ならない。"
+  },
   "sky_short_cranes_20261225.png": {
     "checks": ["reference_match", "labels_clear", "read_at_320", "physical_accuracy"],
     "reference": "ch2_plate_03_20261129.png",

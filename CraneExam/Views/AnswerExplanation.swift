@@ -35,6 +35,17 @@ private struct ExplanationGuide: Decodable {
         } else {
             return nil
         }
+        if let item = question.studyGuide?.item(for: statement),
+           let focus = item.focus, reason.contains(focus) {
+            // A value may be correct in one column and wrong in the next.
+            if let index = question.choices.firstIndex(of: statement),
+               let wrong = question.incorrectCells(at: index) {
+                return Match(statement: wrong, pair: Correction(fragment: wrong, focus: focus))
+            }
+            if let fragment = item.fragment, statement.contains(fragment) {
+                return Match(statement: statement, pair: Correction(fragment: fragment, focus: focus))
+            }
+        }
         guard let pair = bundled?.corrections[statement],
               statement.contains(pair.fragment), reason.contains(pair.focus) else { return nil }
         return Match(statement: statement, pair: pair)
@@ -71,7 +82,7 @@ struct AnswerExplanation: View {
     }
 
     var body: some View {
-        let parts = question.explanation.components(separatedBy: "\n\n覚えよう！\n")
+        let parts = question.studyExplanation.components(separatedBy: Question.explanationDivider)
         if parts.count == 2, parts[0].hasPrefix("答え　") {
             let notes = parts[1].split(separator: "\n").map { Note(String($0), question: question) }
             VStack(alignment: .leading, spacing: 10) {
@@ -80,7 +91,7 @@ struct AnswerExplanation: View {
                 Divider()
                 Text("覚えよう！").font(.headline)
                 if notes.contains(where: { $0.isTrue != nil }) {
-                    Text("○ は正しい記述、× は誤った記述です。")
+                    Text(question.studyGuide?.legend ?? "○ は正しい記述、× は誤った記述です。")
                         .font(.footnote).foregroundColor(Theme.muted)
                 }
                 ForEach(notes.indices, id: \.self) { index in
@@ -110,7 +121,7 @@ struct AnswerExplanation: View {
                     .font(.subheadline.bold())
                     .foregroundColor(truth ? Theme.practiceCorrectText : Theme.practiceIncorrectText)
                     .fixedSize()
-                    .accessibilityLabel(Text("\(String(marker))、\(truth ? "正しい記述" : "誤った記述")"))
+                    .accessibilityLabel(Text("\(String(marker))、\(truth ? "まる" : "ばつ")"))
                 VStack(alignment: .leading, spacing: 4) {
                     if let match = note.correction {
                         originalStatement(match)
@@ -150,6 +161,12 @@ struct AnswerExplanation: View {
             }
         } else if let regex = ExplanationGuide.keywords {
             let matches = regex.matches(in: text, range: NSRange(text.startIndex..., in: text))
+            if matches.isEmpty, text.hasPrefix("答え　"),
+               question.choices.indices.contains(question.answer - 1),
+               let answer = value.range(of: question.choices[question.answer - 1]) {
+                value[answer].foregroundColor = Theme.studyKey
+                value[answer].inlinePresentationIntent = .stronglyEmphasized
+            }
             for match in matches.prefix(3) {
                 guard let range = Range(match.range, in: text),
                       let start = AttributedString.Index(range.lowerBound, within: value),

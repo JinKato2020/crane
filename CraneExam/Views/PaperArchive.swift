@@ -60,7 +60,7 @@ struct MonthlyPracticeView: View {
     var body: some View {
         Group {
             if let source = store.practiceLibrary.papers.first(where: { $0.round == month }) {
-                PracticeQuestionList(source: source, section: nil, session: $session)
+                PracticeQuestionList(source: source, section: nil, session: $session, filter: .constant(.paper))
             } else {
                 Text("教材が更新されました。公表年を選び直してください。")
             }

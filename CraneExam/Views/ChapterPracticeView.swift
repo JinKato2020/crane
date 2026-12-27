@@ -10,6 +10,7 @@ struct PracticeSession: Identifiable {
 struct ChapterPracticeView: View {
     @EnvironmentObject private var store: ExamStore
     @State private var byMonth = false
+    @State private var filter: PracticeFilter = .paper
     @State private var session: PracticeSession?
 
     var body: some View {
@@ -24,16 +25,11 @@ struct ChapterPracticeView: View {
                     if byMonth {
                         PaperArchive(exams: earlier)
                     } else {
-                        let total = store.practiceChapters.reduce(0) { $0 + $1.questions.count }
-                        let papers = store.practiceLibrary.papers.reduce(0) { $0 + $1.questions.count }
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text("全\(total)問").font(.title2.bold()).foregroundColor(Theme.fg)
-                            Text("オリジナル \(total - papers)問　過去問 \(papers)問")
-                                .font(.subheadline).foregroundColor(Theme.muted)
-                        }
-                        ForEach(store.practiceChapters) { chapter in
+                        PracticeFilterPicker(filter: $filter, questions: store.practiceChapters.flatMap(\.questions))
+                        let chapters = store.practiceChapters.map { filter.subset(of: $0) }
+                        ForEach(chapters) { chapter in
                             NavigationLink {
-                                PracticeSectionsView(chapterID: chapter.round, session: $session)
+                                PracticeSectionsView(chapterID: chapter.round, session: $session, filter: $filter)
                             } label: {
                                 chapterCard(chapter)
                             }
@@ -85,12 +81,12 @@ struct ChapterPracticeView: View {
         let subject = chapter.questions.first?.subject
         return StudyListRow(number: chapter.round, title: chapter.title,
                             tint: Theme.subjectColor(subject ?? ""), isChapter: true) {
-            Text("全\(total)問　過去問 \(chapter.questions.filter { $0.practicePaper != nil }.count)問")
+            Text("\(filter.rawValue) \(total)問")
                 .font(.caption).foregroundStyle(Theme.muted)
-            if let saved = store.savedQuiz(round: chapter.round, chapter: true) {
+            if let saved = store.savedQuiz(round: chapter.round, chapter: true, filter: filter) {
                 Text("中断中　\(saved.draft.resumeLabel)").font(.footnote.bold()).foregroundColor(Theme.studyKey)
             }
-            ProgressView(value: Double(correct), total: Double(total))
+            ProgressView(value: Double(correct), total: Double(max(1, total)))
                 .tint(Theme.good).accessibilityLabel("直近の解答で正解した問題")
             Text("正解 \(correct)問　要復習 \(mistakes.count)問　未回答 \(unanswered.count)問")
                 .font(.caption).foregroundStyle(Theme.muted)
@@ -102,6 +98,7 @@ struct ChapterPracticeView: View {
 private struct PracticeSectionsView: View {
     let chapterID: Int
     @Binding var session: PracticeSession?
+    @Binding var filter: PracticeFilter
     @EnvironmentObject private var store: ExamStore
 
     var body: some View {
@@ -110,7 +107,9 @@ private struct PracticeSectionsView: View {
                 LazyVStack(alignment: .leading, spacing: 10) {
                     StudyChapterHeading(number: chapterID, title: chapter.title,
                                         tint: Theme.subjectColor(chapter.questions.first?.subject ?? ""))
-                    if let saved = store.savedQuiz(round: chapter.round, chapter: true) {
+                    PracticeFilterPicker(filter: $filter, questions: chapter.questions)
+                    let subset = filter.subset(of: chapter)
+                    if let saved = store.savedQuiz(round: chapter.round, chapter: true, filter: filter) {
                         Button {
                             session = PracticeSession(exam: saved.exam, resume: saved.draft)
                         } label: {
@@ -119,20 +118,20 @@ private struct PracticeSectionsView: View {
                                 .foregroundColor(Theme.studyKey).background(Theme.card2, in: RoundedRectangle(cornerRadius: 12))
                         }
                     }
-                    ForEach(ChapterPracticeBank.sections(in: chapter, textbook: store.textbook)) { section in
-                        if section.questions.isEmpty {
+                    ForEach(ChapterPracticeBank.sections(in: subset, textbook: store.textbook)) { section in
+                        NavigationLink {
+                            PracticeQuestionsView(chapterID: chapterID, sectionID: section.id, session: $session, filter: $filter)
+                        } label: {
                             sectionRow(section)
-                        } else {
-                            NavigationLink {
-                                PracticeQuestionsView(chapterID: chapterID, sectionID: section.id, session: $session)
-                            } label: {
-                                sectionRow(section)
-                            }
-                            .buttonStyle(StudyListPressStyle())
                         }
+                        .buttonStyle(StudyListPressStyle())
+                        .disabled(section.questions.isEmpty)
                     }
-                    if store.savedQuiz(round: chapter.round, chapter: true) == nil {
-                        PracticeActions(source: chapter, questions: chapter.questions, session: $session)
+                    if subset.questions.isEmpty {
+                        Text("この章には「\(filter.rawValue)」の問題がありません。")
+                            .font(.subheadline).foregroundColor(Theme.muted)
+                    } else if store.savedQuiz(round: chapter.round, chapter: true, filter: filter) == nil {
+                        PracticeActions(source: chapter, questions: subset.questions, session: $session)
                     }
                 }
                 .padding(16)
@@ -149,10 +148,8 @@ private struct PracticeSectionsView: View {
         }.count
         let subject = store.practiceChapters.first { $0.round == chapterID }?.questions.first?.subject
         return StudyListRow(number: section.ordinal, title: section.title,
-                            tint: Theme.subjectColor(subject ?? ""),
-                            accessory: section.questions.isEmpty ? nil : "chevron.right") {
-            let past = section.questions.filter { $0.practicePaper != nil }.count
-            Text(section.questions.isEmpty ? "問題なし" : "全\(section.questions.count)問（過去問\(past)問） · 回答済み \(answered)問")
+                            tint: Theme.subjectColor(subject ?? "")) {
+            Text(section.questions.isEmpty ? "\(filter.rawValue)なし" : "回答済み \(answered) / \(section.questions.count)問")
                 .font(.caption).foregroundStyle(Theme.muted)
         }
     }
@@ -163,13 +160,14 @@ private struct PracticeQuestionsView: View {
     let chapterID: Int
     let sectionID: String
     @Binding var session: PracticeSession?
+    @Binding var filter: PracticeFilter
     @EnvironmentObject private var store: ExamStore
 
     var body: some View {
         Group {
             if let chapter = store.practiceChapters.first(where: { $0.round == chapterID }),
                let section = ChapterPracticeBank.sections(in: chapter, textbook: store.textbook).first(where: { $0.id == sectionID }) {
-                PracticeQuestionList(source: chapter, section: section, session: $session)
+                PracticeQuestionList(source: chapter, section: section, session: $session, filter: $filter)
             } else {
                 Text("この節の問題は現在ありません。")
                     .font(.subheadline).foregroundColor(Theme.muted).padding(16)
