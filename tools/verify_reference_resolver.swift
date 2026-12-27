@@ -7,7 +7,7 @@ struct ReferenceVerification {
         let root = URL(fileURLWithPath: CommandLine.arguments[1])
         let decoder = JSONDecoder()
         let textbook = try decoder.decode(Textbook.self, from: Data(contentsOf: root.appendingPathComponent("textbook.json")))
-        let exams = try ["exams.json", "retired_exams.json"].flatMap { name in
+        let exams = try ["exams.json", "legacy_exams.json", "retired_exams.json"].flatMap { name in
             try decoder.decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent(name)))
         }
         let sections = Dictionary(uniqueKeysWithValues: textbook.chapters.flatMap(\.sections).map { ($0.id, $0) })
@@ -90,6 +90,6 @@ struct ReferenceVerification {
         precondition(rotor.matches("巻線形 すべり") && !rotor.matches("巻線形 存在しない語句"))
         precondition(TBTerm.searchKey("ＶＶＶＦ") == TBTerm.searchKey("vvvf"))
         print("PASS: glossary references \(glossaryRefs), legacy decoding, unique figures, kana/alias/AND search")
-        print("PASS: 480 questions / \(count) references; stable IDs, table/list fallback and legacy data")
+        print("PASS: \(exams.count * 40) questions / \(count) references; stable IDs, table/list fallback and legacy data")
     }
 }

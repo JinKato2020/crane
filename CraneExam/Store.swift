@@ -33,12 +33,14 @@ final class ExamStore: ObservableObject {
     @Published private(set) var paperGroups = PastPaperGroups([])
     var exams: [Exam] { paperGroups.recent + paperGroups.earlier }
     // 過去の受験成績・誤答・ブックマークの参照に使う。
-    private let retiredExams: [Exam] = {
-        guard let url = Bundle.main.url(forResource: "retired_exams", withExtension: "json"),
+    private let retiredExams = ExamStore.archivedExams("retired_exams")
+    private let legacyExams = ExamStore.archivedExams("legacy_exams")
+    private static func archivedExams(_ name: String) -> [Exam] {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let exams = try? JSONDecoder().decode([Exam].self, from: data) else { return [] }
         return exams
-    }()
+    }
     @Published private(set) var practiceChapters: [Exam] = []
     @Published private(set) var practiceProgress = ChapterPracticeProgress()
     @Published private(set) var announcements: [Announcement] = []
@@ -172,9 +174,16 @@ final class ExamStore: ObservableObject {
     }
 
     private func loadExams() {
-        guard let data = ContentOTA.contentData(key: "content/exams.json", bundledResource: "exams"),
-              let decoded = PastPaperGroups.decode(data) else { return }
-        paperGroups = decoded
+        if let data = ContentOTA.contentData(key: "content/exams.json", bundledResource: "exams"),
+           let decoded = PastPaperGroups.decode(data), decoded.recent.first?.publishedYM != nil {
+            paperGroups = decoded
+            return
+        }
+        // 古い模試のキャッシュで同梱の過去問を置き換えない。
+        guard let url = Bundle.main.url(forResource: "exams", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let bundled = PastPaperGroups.decode(data) else { return }
+        paperGroups = bundled
     }
 
     private func loadPracticeChapters() {
@@ -224,8 +233,11 @@ final class ExamStore: ObservableObject {
         exams.first { $0.round == round } ?? retiredExams.first { $0.round == round }
     }
 
-    func paperLabel(round: Int) -> String {
-        exam(round)?.publicationLabel ?? "第\(round)回"
+    func paperLabel(round: Int, question: Question) -> String {
+        if legacyExams.first(where: { $0.round == round })?.questions.contains(where: { $0.no == question.no }) == true {
+            return "旧模試 第\(round)回"
+        }
+        return exam(round)?.publicationLabel ?? "第\(round)回"
     }
 
     var retiredExamsWithResults: [Exam] {
@@ -356,7 +368,7 @@ final class ExamStore: ObservableObject {
     func bookmarkedQuestions(excluding practiceKeys: Set<String> = []) -> [(Exam, Question)] {
         var out: [(Exam, Question)] = []
         let mockKeys = bookmarks.subtracting(practiceKeys)
-        for e in exams + retiredExams {
+        for e in exams + retiredExams + legacyExams {
             for q in e.questions where mockKeys.contains(QuestionBookmarkID.mock(round: e.round, question: q.no)) {
                 out.append((e, q))
             }
@@ -366,5 +378,6 @@ final class ExamStore: ObservableObject {
 
     func question(_ w: WrongRef) -> Question? {
         exam(w.round)?.questions.first { $0.no == w.no }
+            ?? legacyExams.first { $0.round == w.round }?.questions.first { $0.no == w.no }
     }
 }

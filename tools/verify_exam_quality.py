@@ -5,11 +5,11 @@ from fractions import Fraction
 import json,re,math,hashlib,unicodedata
 
 ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'CraneExam/Resources'
-active_exams=json.loads((RES/'exams.json').read_text(encoding='utf-8'))
+original_mocks=json.loads((RES/'legacy_exams.json').read_text(encoding='utf-8'))
 retired_exams=json.loads((RES/'retired_exams.json').read_text(encoding='utf-8'))
-assert [e['round'] for e in active_exams]==list(range(1,9))
+assert [e['round'] for e in original_mocks]==list(range(1,9))
 assert [e['round'] for e in retired_exams]==list(range(9,13))
-exams=active_exams+retired_exams
+exams=original_mocks+retired_exams
 ledger=json.loads((ROOT/'tools/exam_quality/changes.json').read_text(encoding='utf-8'))
 qs={f"{e['round']}-{q['no']}":q for e in exams for q in e['questions']}
 order=['クレーンに関する知識','関係法令','原動機・電気','力学']
@@ -73,7 +73,7 @@ for exam in exams:
 from question_patterns import check_patterns
 from exam_quality.prior_items import prior_questions
 check_patterns()
-live_qs = {f"{e['round']}-{q['no']}":q for e in active_exams for q in e['questions']}
+mock_qs = {f"{e['round']}-{q['no']}":q for e in original_mocks for q in e['questions']}
 qs = prior_questions(qs)
 for record in ledger['changes']:
  q=qs[record['id']]
@@ -178,7 +178,7 @@ def length_only_score(questions, extreme):
    total+=1/lengths.count(target)
  return total/len(questions)
 
-for group in [list(live_qs.values())]+[[q for q in live_qs.values() if q['subject']==s] for s in order]:
+for group in [list(mock_qs.values())]+[[q for q in mock_qs.values() if q['subject']==s] for s in order]:
  # A coarse regression alarm, allowing three standard errors above chance.
  # A difficulty estimate would require actual learner responses.
  upper=.2+3*math.sqrt(.2*.8/len(group))
@@ -186,7 +186,7 @@ for group in [list(live_qs.values())]+[[q for q in live_qs.values() if q['subjec
   score=length_only_score(group,extreme)
   assert score<=upper,(group[0]['subject'],extreme.__name__,score,upper)
 print('PASS: length-only strategies across all questions and each subject; longest {:.1%}, shortest {:.1%}'.format(
- length_only_score(list(live_qs.values()),max),length_only_score(list(live_qs.values()),min)))
+ length_only_score(list(mock_qs.values()),max),length_only_score(list(mock_qs.values()),min)))
 before=RES/'exams.json.bak_pre_quality_20261101'
 if before.exists():
  old={f"{e['round']}-{q['no']}":q for e in json.loads(before.read_text(encoding='utf-8')) for q in e['questions']}
@@ -212,6 +212,6 @@ if before.exists():
    continue
   assert sorted(old[key]['choices'])==sorted(qs[key]['choices'])
   assert old[key]['choices'][old[key]['answer']-1]==qs[key]['choices'][qs[key]['answer']-1]
-print(f'PASS: {len(live_qs)} active mock questions, subject order, choice tables, figure references and duplicate limits')
+print(f'PASS: {len(mock_qs)} archived mock questions, subject order, choice tables, figure references and duplicate limits')
 print(f'Historical answer fixtures: {len(ledger["truthChecks"])} truth tables, {len(ledger["circuitFixtures"])} circuits, 7 coefficient checks')
 print(f'PASS: {len(scalar_cases)} independently calculated numerical answers and {len(pairs)+len(prose_pairs)} paired answers')

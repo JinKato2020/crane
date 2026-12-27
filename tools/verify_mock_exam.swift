@@ -26,12 +26,13 @@ struct MockExamVerification {
         func decode(_ items: [Exam]) throws -> PastPaperGroups? {
             PastPaperGroups.decode(try JSONEncoder().encode(items))
         }
-        let legacyGroups = try decode(exams)
+        let legacyGroups = PastPaperGroups.decode(try Data(contentsOf: root.appendingPathComponent("legacy_exams.json")))
         precondition(legacyGroups?.earlier.count == 4)
         let months = [202610, 202604, 202510, 202504, 202410, 202404, 202310, 202304]
-        let datedPapers = zip(exams, months).map { exam, month in
-            Exam(round: exam.round, title: exam.title, questions: exam.questions, publishedYM: month)
-        }
+        let datedPapers = exams
+        precondition(datedPapers.compactMap(\.publishedYM) == months)
+        let bundled = try decode(datedPapers)
+        precondition(bundled?.recent.count == 4 && bundled?.earlier.count == 4)
         func paper(_ ym: Int) -> Exam {
             Exam(round: ym, title: "過去問", questions: exams[0].questions, publishedYM: ym)
         }

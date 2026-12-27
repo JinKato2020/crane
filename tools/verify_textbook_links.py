@@ -11,7 +11,7 @@ from link_repair.lessons import LESSONS
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'CraneExam/Resources'
 book = json.loads((RES/'textbook.json').read_text(encoding='utf-8'))
-exams = json.loads((RES/'exams.json').read_text(encoding='utf-8'))
+exams = json.loads((RES/'legacy_exams.json').read_text(encoding='utf-8'))
 exams += json.loads((RES/'retired_exams.json').read_text(encoding='utf-8'))
 plan = json.loads((ROOT/'tools/link_repair/plan.json').read_text(encoding='utf-8'))
 sections = {s['id']: s for c in book['chapters'] for s in c['sections']}

@@ -129,7 +129,7 @@ struct QCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 10) {
-                Text("\(store.paperLabel(round: round)) 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
+                Text("\(store.paperLabel(round: round, question: q)) 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
                     .font(.system(size: 13, weight: .bold)).foregroundColor(Theme.fg)
                 Spacer()
                 Pill(text: tagText, fg: tagColor, bg: tagColor.opacity(0.18))

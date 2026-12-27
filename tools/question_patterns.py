@@ -1,4 +1,4 @@
-"""Check the active mock exams and all chapters against the editorial pattern inventory."""
+"""Check past papers, archived mock exams and all chapters against the editorial pattern inventory."""
 from collections import Counter
 import json
 from pathlib import Path
@@ -15,15 +15,26 @@ def check_patterns(resources=RESOURCES, overrides=None):
     inventory = json.loads(INVENTORY.read_bytes())
     banks = overrides or {}
     exams = json.loads((resources / 'exams.json').read_bytes())
+    if not all(e.get('publishedYM') for e in exams) or not exams:
+        raise ValueError('同梱する過去問には公表年月が必要です')
     practice = [banks[n] if n in banks else json.loads(
         (resources / f'chapter_practice_{n}.json').read_bytes()) for n in range(1, 5)]
-    check_groups(exams, practice, inventory)
+    check_groups(exams, practice, inventory, resources)
 
 
-def check_groups(exams, practice, inventory=None):
+def check_groups(exams, practice, inventory=None, resources=RESOURCES):
     if inventory is None:
         inventory = json.loads(INVENTORY.read_bytes())
     questions = set()
+    if any(e.get('publishedYM') for e in exams):
+        # 公表問題には実際に繰り返された出題がある。模試の出題型制限は旧模試で検証する。
+        from verify_past_papers import verify_papers
+        verify_papers(exams, resources)
+        for exam in exams:
+            for question in exam['questions']:
+                stem = re.sub(r'\s+', '', unicodedata.normalize('NFKC', question['text'].split('\n', 1)[-1]))
+                questions.add((stem, tuple(sorted(question['choices']))))
+        exams = json.loads((resources / 'legacy_exams.json').read_bytes())
     for scope, groups, limit in [('mock', exams, 1), ('practice', practice, 2)]:
         counts = Counter()
         numeric_stems = Counter()
