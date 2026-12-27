@@ -5,37 +5,49 @@ struct CraneAtlasView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: ExamStore
     @State private var catalog: CraneAtlasCatalog?
+    @State private var showTypes = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVStack(spacing: 12) {
-                    if let catalog {
-                        Text("実在のクレーン　全\(catalog.entries.count)件")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.muted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityAddTraits(.isHeader)
-                        entryLinks(catalog.entries)
-                        if let references = catalog.referenceEntries, !references.isEmpty {
-                            DisclosureGroup("資料編　種類と構造をCGで見る") {
-                                LazyVStack(spacing: 12) {
-                                    Text("機体の仕組みを示すイメージCGです。仕様欄では実在する機種や港の例を紹介します。")
-                                        .font(.footnote)
-                                        .foregroundStyle(Theme.muted)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                    entryLinks(references)
-                                }.padding(.top, 12)
-                            }
-                            .padding(.vertical, 10)
-                        }
-                    } else {
-                        Text("図鑑のデータを読み込めませんでした。")
-                            .foregroundStyle(Theme.muted)
+            let types = catalog?.referenceEntries ?? []
+            let showingTypes = showTypes && !types.isEmpty
+            VStack(spacing: 0) {
+                if !types.isEmpty {
+                    Picker("図鑑の表示", selection: $showTypes) {
+                        Text("世界のクレーン").tag(false)
+                        Text("クレーンの種類（CG）").tag(true)
                     }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                    .padding(.bottom, 8)
                 }
-                .padding(16)
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 12) {
+                        if let catalog {
+                            let entries = showingTypes ? types : catalog.entries
+                            Text(showingTypes ? "種類と構造　全\(entries.count)件" : "実在のクレーン　全\(entries.count)件")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.muted)
+                                .accessibilityAddTraits(.isHeader)
+                            if showingTypes {
+                                Text("機体の仕組みを示すイメージCGです。仕様欄では実在する機種や港の例を紹介します。")
+                                    .font(.footnote)
+                                    .foregroundStyle(Theme.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            entryLinks(entries)
+                        } else {
+                            Text("図鑑のデータを読み込めませんでした。")
+                                .foregroundStyle(Theme.muted)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
+                }
+                .id(showingTypes)
             }
             .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("クレーン図鑑")
