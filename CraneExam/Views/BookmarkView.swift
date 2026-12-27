@@ -1,11 +1,10 @@
 import SwiftUI
 
 /// ブックマーク一覧（ホームから独立した画面として開く）。
-/// 過去問の保存済み問題を見返し、章別の保存済み問題を解き直す。
+/// 過去問も章別の問題も、正解を隠した状態で解き直せる。
 struct BookmarkView: View {
     @EnvironmentObject var store: ExamStore
     @Environment(\.dismiss) private var dismiss
-    @State private var detail: QDetail?
     @State private var practiceSession: PracticeSession?
 
     struct QDetail: Identifiable {
@@ -32,11 +31,7 @@ struct BookmarkView: View {
                     if !mock.isEmpty {
                         SectionHead(title: "過去問", trailing: "\(mock.count)問")
                         ForEach(mock) { item in
-                            QCard(round: item.round, q: item.q,
-                                  tagColor: Theme.accent2, tagText: "保存済",
-                                  showBookmarkToggle: true) {
-                                detail = item
-                            }
+                            PastQuestionRow(round: item.round, question: item.q, returnTitle: "ブックマーク")
                         }
                     }
                 }
@@ -51,9 +46,6 @@ struct BookmarkView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("閉じる") { dismiss() }
                 }
-            }
-            .sheet(item: $detail) { d in
-                QuestionDetailView(round: d.round, q: d.q).environmentObject(store)
             }
         }
         .fullScreenCover(item: $practiceSession) { selection in
@@ -90,8 +82,8 @@ struct BookmarkView: View {
     private func empty(_ icon: String, _ title: String, _ sub: String) -> some View {
         VStack(spacing: 11) {
             Image(systemName: icon).font(.system(size: 40)).foregroundColor(Theme.faint)
-            Text(title).font(.system(size: 15, weight: .bold)).foregroundColor(Theme.fg)
-            Text(sub).font(.system(size: 12)).foregroundColor(Theme.muted).multilineTextAlignment(.center)
+            Text(title).font(.headline).foregroundColor(Theme.fg)
+            Text(sub).font(.footnote).foregroundColor(Theme.muted).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 60)
     }

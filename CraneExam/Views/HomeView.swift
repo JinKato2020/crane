@@ -7,6 +7,8 @@ struct HomeView: View {
     @EnvironmentObject var store: ExamStore
     @EnvironmentObject var purchases: PurchaseStore
     @EnvironmentObject var router: Router
+    @State private var resumeQuiz: SavedQuiz?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showGuide = false
     @State private var showAnnouncements = false
     @State private var openPracticeAfterAnnouncements = false
@@ -21,6 +23,9 @@ struct HomeView: View {
             VStack(spacing: 0) {
                 hero
                 VStack(spacing: 13) {
+                    if let saved = store.savedQuizzes.first(where: { $0.draft.chapter || $0.exam.round == 1 || purchases.isPro }) {
+                        continueButton(saved)
+                    }
                     countdownCard
                     if let latest = store.announcements.first {
                         announcementCard(latest)
@@ -37,6 +42,15 @@ struct HomeView: View {
         // Extend the photograph itself behind the status bar. Keep the bottom safe area for the tabs.
         .ignoresSafeArea(.container, edges: .top)
         .background(Theme.bg.ignoresSafeArea())
+        .fullScreenCover(item: $resumeQuiz) { saved in
+            if saved.draft.chapter {
+                PracticeSessionView(selection: PracticeSession(exam: saved.exam, resume: saved.draft))
+            } else {
+                NavigationStack {
+                    QuizView(exam: saved.exam, timeLimitEnabled: saved.draft.limited, resume: saved.draft)
+                }.interactiveDismissDisabled()
+            }
+        }
         .sheet(isPresented: $showGuide) { ExamGuideView() }
         .sheet(isPresented: $showAnnouncements, onDismiss: {
             guard openPracticeAfterAnnouncements else { return }
@@ -54,6 +68,24 @@ struct HomeView: View {
         .sheet(isPresented: $showBookmarks) { BookmarkView().environmentObject(store) }
         .sheet(isPresented: $showFavTerms) { FavoriteTermsScreen().environmentObject(store).trackStudyCompletion(kind: .glossary) }
         .sheet(isPresented: $showDateSheet) { ExamDateSheet(examEpoch: $examEpoch) }
+    }
+
+    private func continueButton(_ saved: SavedQuiz) -> some View {
+        Button { resumeQuiz = saved } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "play.circle.fill").font(.title)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("前回の続きから").font(.headline)
+                    Text(saved.title).font(.subheadline)
+                    Text(saved.draft.resumeLabel).font(.subheadline.bold())
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .multilineTextAlignment(.leading)
+            .foregroundColor(Color(hex: 0x241703))
+            .padding(16).background(Theme.gold, in: RoundedRectangle(cornerRadius: 16))
+        }.buttonStyle(.plain)
     }
 
     private func announcementCard(_ latest: Announcement) -> some View {
@@ -229,29 +261,29 @@ struct HomeView: View {
         let d1m = cal.date(byAdding: .month, value: -1, to: Date()) ?? Date()
         let twoW = store.learningAccuracy(through: d2w)
         let oneM = store.learningAccuracy(through: d1m)
-        let mockWeak = store.subjectAccuracy().contains { $0.pct < 40 }
-        let mockPass = !mockWeak && store.results.reduce(0) { $0 + $1.examScore } >= store.results.count * 60
-        let mockColor = mockPass ? Theme.good : Theme.warn
         let nowColor = Theme.studyKey
         return Card {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     Label("分野別の正答率", systemImage: "chart.pie.fill")
-                        .font(.system(size: 15, weight: .bold)).foregroundColor(Theme.fg)
+                        .font(.headline).foregroundColor(Theme.fg)
                     Spacer()
-                    if !store.results.isEmpty {
-                        Text(mockPass ? "過去問：合格圏" : "過去問：弱点あり")
-                            .font(.system(size: 12, weight: .heavy)).foregroundColor(mockColor)
-                            .padding(.horizontal, 9).padding(.vertical, 4)
-                            .background(mockColor.opacity(0.14)).clipShape(Capsule())
-                    }
                 }
                 if let now {
-                    GrowthRadar(now: now, twoW: twoW, oneM: oneM, nowColor: nowColor)
-                        .frame(maxWidth: .infinity)
-                    growthLegend(twoW: twoW, oneM: oneM, nowColor: nowColor)
-                    Text("練習問題と過去問の解答から集計。解答データのない分野は「—」で表示します。")
-                        .font(.system(size: 11)).foregroundColor(Theme.muted)
+                    if typeSize.isAccessibilitySize {
+                        ForEach(now, id: \.name) { item in
+                            VStack(alignment: .leading) {
+                                Text(item.name).font(.headline)
+                                Text(item.pct.map { "\($0)％" } ?? "未回答").font(.body)
+                            }
+                        }
+                    } else {
+                        GrowthRadar(now: now, twoW: twoW, oneM: oneM, nowColor: nowColor)
+                            .frame(maxWidth: .infinity)
+                        growthLegend(twoW: twoW, oneM: oneM, nowColor: nowColor)
+                    }
+                    Text("章別練習と採点済みの過去問を合算。過去問の未回答は不正解に含みます。")
+                        .font(.footnote).foregroundColor(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     growthEmpty
@@ -367,7 +399,7 @@ struct HomeView: View {
 
     // 2x2 カード
     private var cardsGrid: some View {
-        let cols = [GridItem(.flexible(), spacing: 11), GridItem(.flexible(), spacing: 11)]
+        let cols = Array(repeating: GridItem(.flexible(), spacing: 11), count: typeSize >= .xxLarge ? 1 : 2)
         return LazyVGrid(columns: cols, spacing: 11) {
             homeCard("book.fill", "教材で学ぶ", "全4章の解説・図表") { router.tab = 1 }
             homeCard("character.book.closed.fill", "用語集", "全4章の重要用語") { showGlossary = true }
@@ -403,8 +435,8 @@ struct HomeView: View {
                     }
                 }
                 .padding(.bottom, 6)
-                Text(title).font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                Text(sub).font(.system(size: 11)).foregroundColor(Theme.faint)
+                Text(title).font(.subheadline.bold()).foregroundColor(Theme.fg)
+                Text(sub).font(.caption).foregroundColor(Theme.faint)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

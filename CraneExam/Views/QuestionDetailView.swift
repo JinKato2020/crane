@@ -15,21 +15,21 @@ struct QuestionDetailView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
                         Text("\(store.paperLabel(round: round, question: q)) 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
-                            .font(.system(size: 13, weight: .bold)).foregroundColor(Theme.muted)
+                            .font(.subheadline.bold()).foregroundColor(Theme.muted)
                         Spacer()
                         QuestionBookmarkButton(id: QuestionBookmarkID.mock(round: round, question: q.no))
                     }
 
                     Text(q.text)
-                        .font(.system(size: 16, weight: .bold)).foregroundColor(Theme.fg)
+                        .font(.body.bold()).foregroundColor(Theme.fg)
                         .fixedSize(horizontal: false, vertical: true).lineSpacing(5)
 
                     if let fig = q.figImg, !fig.isEmpty {
                         FigureImageView(assetName: fig, thumbMaxHeight: 230)
                     }
 
-                    ForEach(Array(q.choices.enumerated()), id: \.offset) { i, c in
-                        choiceRow(i, c)
+                    ForEach(q.choices.indices, id: \.self) { i in
+                        choiceRow(i)
                     }
 
                     explanationBox
@@ -51,7 +51,7 @@ struct QuestionDetailView: View {
     }
 
     // 復習表示：正解の肢を緑でハイライト
-    private func choiceRow(_ i: Int, _ text: String) -> some View {
+    private func choiceRow(_ i: Int) -> some View {
         let correct = (i == q.answer - 1)
         return HStack(alignment: .top, spacing: 12) {
             Text("\(i + 1)")
@@ -60,10 +60,7 @@ struct QuestionDetailView: View {
                 .background(correct ? Theme.good : Theme.raise)
                 .foregroundColor(correct ? Color(hex: 0x06230F) : Theme.muted)
                 .clipShape(Circle())
-            Text(text)
-                .font(.system(size: 13.5)).foregroundColor(Theme.fg)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading).lineSpacing(3)
+            ChoiceContent(question: q, index: i)
         }
         .padding(13)
         .background(correct ? Theme.good.opacity(0.14) : Theme.card)
@@ -73,11 +70,11 @@ struct QuestionDetailView: View {
 
     private var explanationBox: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("正解 (\(q.answer))")
-                .font(.system(size: 13, weight: .heavy)).foregroundColor(Theme.good)
-            Text("【解説】\(q.explanation)")
-                .font(.system(size: 12.5)).foregroundColor(Theme.muted).lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
+            if !q.explanation.hasPrefix("答え　") {
+                Text("正解 (\(q.answer))")
+                    .font(.subheadline.bold()).foregroundColor(Theme.good)
+            }
+            AnswerExplanation(question: q)
             if let fe = q.figImgExp, !fe.isEmpty {
                 FigureImageView(assetName: fe, thumbMaxHeight: 230)
             }

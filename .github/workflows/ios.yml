@@ -1,11 +1,11 @@
 name: iOS Build & TestFlight
-run-name: "iOS · ${{ inputs.version && format('v{0}', inputs.version) || github.event.head_commit.message || '自動採番' }} · ${{ (inputs.testflight_ota || contains(github.event.head_commit.message, '[TestFlight OTA]')) && '内部テスト' || '通常版' }}"
+run-name: "iOS · ${{ inputs.version && format('v{0}', inputs.version) || github.event.head_commit.message || '自動採番' }} · ${{ (inputs.testflight_ota || contains(github.event.head_commit.message, '[TestFlight OTA]')) && '内部テスト専用' || 'TestFlight ＋ 公開用IPA' }}"
 
 on:
   workflow_dispatch:
     inputs:
       testflight_ota:
-        description: TestFlight 内部テスト専用（開発教材の切り替えを有効化）
+        description: OFF は TestFlight と公開用の共通 IPA、ON は開発教材付き内部テスト専用（公開不可）
         type: boolean
         default: false
       version:
@@ -49,11 +49,12 @@ jobs:
           PREVIEW: ${{ inputs.testflight_ota || contains(github.event.head_commit.message, '[TestFlight OTA]') }}
         run: |
           python3 tools/test_build_version.py
+          python3 tools/test_ios_export.py
           python3 tools/build_version.py --reserve --expected "$EXPECTED"
           echo "preview=$PREVIEW" >> "$GITHUB_OUTPUT"
   testflight:
     needs: version
-    name: "iOS v${{ needs.version.outputs.version }} · ${{ needs.version.outputs.preview == 'true' && 'TestFlight OTA' || '通常版' }}"
+    name: "iOS v${{ needs.version.outputs.version }} · ${{ needs.version.outputs.preview == 'true' && '内部テスト専用 OTA' || 'TestFlight ＋ 公開用IPA' }}"
     runs-on: ${{ (inputs.use_intel || needs.version.outputs.preview == 'true') && 'macos-26-intel' || 'macos-26' }}
     env:
       SCHEME: CraneExam
@@ -84,6 +85,8 @@ jobs:
           "$RUNNER_TEMP/verify-mock-exam" "$GITHUB_WORKSPACE/CraneExam/Resources"
           swiftc CraneExam/Models.swift CraneExam/Textbook.swift CraneExam/ChapterPractice.swift tools/verify_chapter_practice.swift -o "$RUNNER_TEMP/verify-chapter-practice"
           "$RUNNER_TEMP/verify-chapter-practice" "$GITHUB_WORKSPACE/CraneExam/Resources"
+          swiftc CraneExam/Models.swift CraneExam/Textbook.swift CraneExam/ChapterPractice.swift CraneExam/QuizDraft.swift tools/verify_quiz_drafts.swift -o "$RUNNER_TEMP/verify-drafts"
+          "$RUNNER_TEMP/verify-drafts" "$GITHUB_WORKSPACE/CraneExam/Resources"
           swiftc CraneExam/PromotionPolicy.swift tools/verify_promotion.swift -o "$RUNNER_TEMP/verify-promotion"
           "$RUNNER_TEMP/verify-promotion"
 
@@ -96,9 +99,7 @@ jobs:
           BLD=$(grep -m1 'CURRENT_PROJECT_VERSION:' project.yml | sed -E 's/.*"([^"]+)".*/\1/')
           echo "VER=$VER" >> "$GITHUB_ENV"
           echo "BLD=$BLD" >> "$GITHUB_ENV"
-          # GitHub Actions の先頭(通知)とサマリに必ず v{VER} ({BLD}) を表示
-          echo "::notice title=Version::v$VER ($BLD)"
-          echo "## 🏷️ v$VER ($BLD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Reserved::v$VER"
 
       # 表示版はGitHubで予約した番号に固定。内部ビルド番号だけをAppleの値から採番。
       # project.yml の値は“下限(フロア)”として使い、CI が上書きする。これにより、承認済みの表示版での再提出(90062)や
@@ -238,6 +239,7 @@ jobs:
               <key>$BUNDLE_ID</key>
               <string>$PROFILE_UUID</string>
             </dict>
+            <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>
             <key>stripSwiftSymbols</key><true/>
           </dict></plist>
@@ -253,25 +255,57 @@ jobs:
             -archivePath "$RUNNER_TEMP/CraneExam.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
             -exportPath "$RUNNER_TEMP/export"
-          IPA_PATH=$(find "$RUNNER_TEMP/export" -name "*.ipa" | head -1)
-          if [ -z "$IPA_PATH" ]; then echo "::error::IPA export failed"; exit 1; fi
-          echo "::notice::IPA created: $IPA_PATH"
 
-      - name: Upload to TestFlight
+      - name: Verify the single signed IPA
+        id: ipa
+        run: python3 tools/verify_ios_export.py
+
+      - name: Save signed IPA before TestFlight upload
+        id: artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ steps.ipa.outputs.name }}
+          path: ${{ steps.ipa.outputs.path }}
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Link IPA and record the distribution mode
         env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          IPA_SHA256: ${{ steps.ipa.outputs.sha256 }}
+        run: |
+          {
+            echo "## v$VER ($BLD)"
+            if [ "$PREVIEW" = "true" ]; then
+              echo "[TestFlight 内部テスト専用 IPA]($ARTIFACT_URL) — App Store 提出不可"
+            else
+              echo "[公開用 IPA]($ARTIFACT_URL) — TestFlight と App Store 共通"
+            fi
+            echo
+            echo "IPA SHA-256 \`$IPA_SHA256\`"
+            echo
+            echo "App Store への審査提出・一般公開は行いません。"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the saved IPA to TestFlight
+        env:
+          IPA_PATH: ${{ steps.ipa.outputs.path }}
+          IPA_SHA256: ${{ steps.ipa.outputs.sha256 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
         run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$IPA_SHA256" "$IPA_PATH" | shasum -a 256 -c -
           mkdir -p ~/.appstoreconnect/private_keys
-          echo "$ASC_KEY_P8_BASE64" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
-          IPA_PATH=$(find "$RUNNER_TEMP/export" -name "*.ipa" | head -1)
-          echo "::notice::Uploading $IPA_PATH to TestFlight..."
+          KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$KEY_FILE"
           xcrun altool --upload-app --file "$IPA_PATH" --type ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
-          rm -rf ~/.appstoreconnect
+          echo "TestFlight アップロード送信済み　v$VER ($BLD)" >> "$GITHUB_STEP_SUMMARY"
 
       # GitHub側にも必ず v{VER} ({BLD}) をタイトルとして残す(タグ＋リリース)。
-      # バージョンは project.yml で手動管理。再ビルド時は CURRENT_PROJECT_VERSION を必ず増やすこと。
+      # 予約済みの表示版と採番済みのビルド番号を利用する。
       - name: Tag & Release (GitHub タイトル = v{VER} ({BLD}))
         if: success()
         env:
@@ -279,7 +313,11 @@ jobs:
         run: |
           TAG="v$VER+$BLD"
           TITLE="v$VER ($BLD)"
-          if [ "$PREVIEW" = "true" ]; then TITLE="$TITLE · TestFlight OTA"; fi
+          if [ "$PREVIEW" = "true" ]; then
+            TITLE="$TITLE · TestFlight OTA 内部専用"
+          else
+            TITLE="$TITLE · TestFlight ＋ 公開用IPA"
+          fi
           git tag "$TAG" "$GITHUB_SHA"
           git push origin "refs/tags/$TAG"
           if gh release view "$TAG" >/dev/null 2>&1; then
@@ -289,11 +327,3 @@ jobs:
               --notes "TestFlight build $TITLE (bundle $BUNDLE_ID)"
           fi
           echo "::notice title=Released::$TITLE"
-
-      - name: Save IPA artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: CraneExam-v${{ needs.version.outputs.version }}-ipa
-          path: ${{ runner.temp }}/export/*.ipa
-          if-no-files-found: ignore

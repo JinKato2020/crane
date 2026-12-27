@@ -1,0 +1,66 @@
+import Foundation
+
+@main
+struct VerifyQuizDrafts {
+    static func main() throws {
+        let root = URL(fileURLWithPath: CommandLine.arguments[1])
+        let decoder = JSONDecoder()
+        let encoder = JSONEncoder()
+        let papers = try decoder.decode([Exam].self, from: Data(contentsOf: root.appendingPathComponent("exams.json")))
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let later = start.addingTimeInterval(Double(CraneExamFormat.durationSeconds))
+        for exam in papers {
+            var draft = QuizDraft(exam: exam, chapterSource: nil, limited: true, now: start)
+            let a = exam.questions[0]
+            let b = exam.questions[1]
+            draft.index = 17
+            draft.answers = Dictionary(uniqueKeysWithValues: exam.questions.map { ($0.no, $0.answer - 1) })
+            draft.answers[a.no] = a.answer % a.choices.count
+            draft.answers[b.no] = nil
+            let saved = try decoder.decode(QuizDraft.self, from: encoder.encode(draft))
+            precondition(saved.restore(from: exam) != nil && saved.index == 17 && saved.answers == draft.answers)
+            precondition(saved.clock(at: later).hasExpired(at: later))
+            let (first, mistakes) = saved.result(for: exam, at: later, seconds: CraneExamFormat.durationSeconds)
+            let record = try decoder.decode(ExamResult.self, from: encoder.encode(first))
+            precondition(record.attemptID == saved.id && record.correct == exam.questions.count - 2)
+            let review = AttemptReview(result: record, exam: exam)!
+            precondition(review.wrong.map(\.no) == [a.no] && review.skipped.map(\.no) == [b.no])
+            precondition(mistakes.map(\.no) == [a.no, b.no])
+            var second = QuizDraft(exam: exam, chapterSource: nil, limited: false, now: later)
+            second.answers = Dictionary(uniqueKeysWithValues: exam.questions.map { ($0.no, $0.answer - 1) })
+            let (perfect, _) = second.result(for: exam, at: later, seconds: 120)
+            let retake = AttemptReview(result: perfect, exam: exam)!
+            precondition(perfect.attemptID != first.attemptID && perfect.examScore == 100)
+            precondition(retake.wrong.isEmpty && retake.skipped.isEmpty)
+            var changed = exam.questions
+            changed[0].choices.swapAt(0, 1)
+            let replacement = Exam(round: exam.round, title: exam.title, questions: changed)
+            precondition(saved.restore(from: replacement) == nil)
+            precondition(AttemptReview(result: record, exam: replacement) == nil)
+            let legacy = MockExamScore(exam: exam, answers: [:], elapsed: 1).result
+            let oldRecord = try decoder.decode(ExamResult.self, from: encoder.encode(legacy))
+            precondition(AttemptReview(result: oldRecord, exam: exam) == nil)
+        }
+
+        for chapter in 1...4 {
+            let url = root.appendingPathComponent("chapter_practice_\(chapter).json")
+            let bank = try decoder.decode(Exam.self, from: Data(contentsOf: url))
+            let run = ChapterPracticeBank.session(from: bank, questions: Array(bank.questions.reversed()))
+            var draft = QuizDraft(exam: run, chapterSource: bank, limited: false, now: start)
+            draft.answers[run.questions[0].no] = 0
+            draft.pending[run.questions[1].no] = 3
+            draft.index = 1
+            draft.elapsed = 71
+            let saved = try decoder.decode(QuizDraft.self, from: encoder.encode(draft))
+            let restored = saved.restore(from: bank)!
+            precondition(saved.clock(at: later).elapsedSeconds(at: later) == 71)
+            precondition(saved.pending == draft.pending && saved.answers == draft.answers)
+            precondition(restored.questions.map(\.choices) == run.questions.map(\.choices))
+            precondition(restored.questions.map(\.choiceRows) == run.questions.map(\.choiceRows))
+            precondition(restored.questions.map(\.answer) == run.questions.map(\.answer))
+            draft.index = -1
+            precondition(draft.restore(from: bank) == nil)
+        }
+        print("PASS: quiz drafts, timer, question changes, legacy results and isolated retakes")
+    }
+}

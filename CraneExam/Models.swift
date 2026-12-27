@@ -191,6 +191,10 @@ struct ExamResult: Codable, Identifiable {
     let total: Int
     let perSubject: [String: [Int]]   // 分野 -> [正答, 出題]
     let elapsed: Int                  // 秒
+    // Older results only contain totals. Never infer their answers from cumulative mistakes.
+    var attemptID: UUID? = nil
+    var responses: [Int: Int]? = nil
+    var paperSignature: Data? = nil
     var id: String { "\(round)-\(Int(date.timeIntervalSince1970))" }
     var percent: Int { total == 0 ? 0 : Int((Double(correct) / Double(total) * 100).rounded()) }
     var examScore: Int {

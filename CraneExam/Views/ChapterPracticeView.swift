@@ -4,6 +4,7 @@ struct PracticeSession: Identifiable {
     let id = UUID()
     let exam: Exam
     var individualNumber: Int? = nil
+    var resume: QuizDraft? = nil
 }
 
 struct ChapterPracticeView: View {
@@ -30,13 +31,17 @@ struct ChapterPracticeView: View {
                             .foregroundColor(Theme.muted)
                     }
                     let earlier = store.paperGroups.earlier
-                    if !earlier.isEmpty {
-                        SectionHead(title: "以前の過去問", trailing: "\(earlier.count)回分")
-                            .padding(.top, 10)
-                        Text("時間制限なしで、1問ずつ正解と解説を確認できます。")
-                            .font(.subheadline).foregroundColor(Theme.muted)
-                        PastPaperList(exams: earlier, timeLimitEnabled: false, isPractice: true)
+                    if !earlier.isEmpty || !store.wrongs.isEmpty {
+                        SectionHead(title: "過去問の練習").padding(.top, 10)
                     }
+                    if !store.wrongs.isEmpty {
+                        NavigationLink { PastMistakesView() } label: {
+                            Label("過去の誤答・未回答を復習", systemImage: "arrow.counterclockwise")
+                                .font(.subheadline.bold()).foregroundColor(Theme.studyKey)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                    }
+                    if !earlier.isEmpty { PaperArchive(exams: earlier) }
                     if !store.retiredExamsWithResults.isEmpty {
                         DisclosureGroup("旧版の受験記録") {
                             ForEach(store.retiredExamsWithResults) { exam in
@@ -69,14 +74,10 @@ struct ChapterPracticeView: View {
         let answered = total - unanswered.count
         let correct = answered - mistakes.count
         let subject = chapter.questions.first?.subject
-        let mockAccuracy: Int? = subject.flatMap { name in
-            store.results.contains { ($0.perSubject[name]?.last ?? 0) > 0 }
-                ? store.subjectAccuracy().first { $0.name == name }?.pct : nil
-        }
         return StudyListRow(number: chapter.round, title: chapter.title,
                             tint: Theme.subjectColor(subject ?? ""), isChapter: true) {
-            if let mockAccuracy {
-                Text("過去問での正答率 \(mockAccuracy)％").font(.caption).foregroundStyle(Theme.muted)
+            if let saved = store.savedQuiz(round: chapter.round, chapter: true) {
+                Text("中断中　\(saved.draft.resumeLabel)").font(.footnote.bold()).foregroundColor(Theme.studyKey)
             }
             ProgressView(value: Double(correct), total: Double(total))
                 .tint(Theme.good).accessibilityLabel("直近の解答で正解した問題")
@@ -98,6 +99,15 @@ private struct PracticeSectionsView: View {
                 LazyVStack(alignment: .leading, spacing: 10) {
                     StudyChapterHeading(number: chapterID, title: chapter.title,
                                         tint: Theme.subjectColor(chapter.questions.first?.subject ?? ""))
+                    if let saved = store.savedQuiz(round: chapter.round, chapter: true) {
+                        Button {
+                            session = PracticeSession(exam: saved.exam, resume: saved.draft)
+                        } label: {
+                            Label(saved.draft.resumeLabel, systemImage: "arrow.clockwise")
+                                .font(.headline).frame(maxWidth: .infinity, minHeight: 48)
+                                .foregroundColor(Theme.studyKey).background(Theme.card2, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
                     ForEach(ChapterPracticeBank.sections(in: chapter, textbook: store.textbook)) { section in
                         if section.questions.isEmpty {
                             sectionRow(section)
@@ -110,8 +120,9 @@ private struct PracticeSectionsView: View {
                             .buttonStyle(StudyListPressStyle())
                         }
                     }
-                    batchActions(chapter)
-                        .padding(.top, 6)
+                    if store.savedQuiz(round: chapter.round, chapter: true) == nil {
+                        batchActions(chapter)
+                    }
                 }
                 .padding(16)
             }
@@ -289,7 +300,7 @@ struct PracticeSessionView: View {
     var body: some View {
         NavigationStack {
             QuizView(exam: run.exam, mode: .chapter, timeLimitEnabled: false,
-                     individualQuestionNumber: run.individualNumber, individualReturnTitle: returnTitle) { mistakes in
+                     individualQuestionNumber: run.individualNumber, individualReturnTitle: returnTitle, resume: run.resume) { mistakes in
                 let retry = ChapterPracticeBank.session(from: run.exam, questions: mistakes)
                 run = PracticeSession(exam: retry)
             }
@@ -323,7 +334,7 @@ struct ChapterPracticeResultView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                 }
-                Button("節一覧に戻る") { dismiss() }
+                Button("完了") { dismiss() }
                     .frame(minHeight: 44).foregroundColor(Theme.accent2)
             }
             .frame(maxWidth: .infinity).padding(20)

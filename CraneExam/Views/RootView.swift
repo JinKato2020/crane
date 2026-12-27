@@ -3,6 +3,15 @@ import StoreKit
 import UIKit
 
 struct RootView: View {
+    @Environment(\.dynamicTypeSize) private var deviceTypeSize
+    @AppStorage("cr_text_size") private var textSize = 0
+    private var readingSize: DynamicTypeSize {
+        switch textSize {
+        case 1: return max(deviceTypeSize, .xLarge)
+        case 2: return max(deviceTypeSize, .xxxLarge)
+        default: return deviceTypeSize
+        }
+    }
     @EnvironmentObject var router: Router
     @EnvironmentObject private var store: ExamStore
     @Environment(\.requestReview) private var requestReview
@@ -26,6 +35,7 @@ struct RootView: View {
         // Discard navigation paths pointing into the previous textbook.
         .id(store.contentRevision)
         #endif
+        .dynamicTypeSize(readingSize)
         .tint(Theme.accent)
         .onAppear {
             if feedbackFirstUse == 0 { feedbackFirstUse = Date().timeIntervalSince1970 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum QuizMode { case full, chapter }
+enum QuizMode { case full, chapter, review }
 
 struct QuizView: View {
     let exam: Exam
@@ -8,12 +8,19 @@ struct QuizView: View {
     var timeLimitEnabled = true
     var individualQuestionNumber: Int? = nil
     var individualReturnTitle = "問題一覧"
+    var resume: QuizDraft? = nil
     var retryPractice: ([Question]) -> Void = { _ in }
 
     @EnvironmentObject var store: ExamStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
+    @State private var draft: QuizDraft?
+    @State private var pending: [Int: Int] = [:]
+    @State private var leaving = false
+    @State private var showPause = false
+    @State private var showNumbers = false
+    @State private var confirmFinish = false
     @State private var index = 0
     @State private var selected: Int? = nil     // 0始まり
     @State private var answered = false
@@ -50,16 +57,25 @@ struct QuizView: View {
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
-        .onAppear {
-            if mode == .full {
-                store.rememberStudy(StudyPlace(kind: .exam, title: exam.paperTitle, examRound: exam.round))
-            }
-            if clock == nil { clock = MockExamClock(limited: timeLimitEnabled, startedAt: Date()) }
-            updateClock()
-        }
+        .onAppear { start() }
         .onReceive(timer) { date in updateClock(at: date) }
         .onChange(of: scenePhase) { phase in
-            if phase == .active { updateClock() }
+            if phase == .active { updateClock() } else { checkpoint() }
+        }
+        .confirmationDialog("学習を中断しますか？", isPresented: $showPause, titleVisibility: .visible) {
+            Button("保存して中断") { leave(discard: false) }
+            Button("今回の進み具合を破棄", role: .destructive) { leave(discard: true) }
+            Button("続ける", role: .cancel) {}
+        } message: {
+            Text(timeLimitEnabled ? "保存しても残り時間は減ります。再開時に期限を過ぎていた場合は自動採点します。" : "ホームから再開できます。確定した練習履歴と日別の解答数は破棄しても残ります。")
+        }
+        .alert("未回答が\(unanswered.count)問あります", isPresented: $confirmFinish) {
+            Button("未回答を見直す") { if let first = unanswered.first { jump(to: first) } }
+            Button("このまま採点", role: .destructive) { finish() }
+            Button("戻る", role: .cancel) {}
+        } message: { Text("未回答は不正解として採点します。") }
+        .sheet(isPresented: $showNumbers) {
+            QuizNumberList(exam: exam, index: index, answers: submittedAnswers, select: jump)
         }
         .alert("制限時間になりました", isPresented: $showTimeExpiredAlert) {
             Button("結果を確認", role: .cancel) { }
@@ -69,52 +85,70 @@ struct QuizView: View {
         .trackStudyCompletion(kind: .exam)
     }
 
+    private var exitButton: some View {
+        Button {
+            if resumable { showPause = true } else { dismiss() }
+        } label: {
+            Label(resumable ? "中断" : individualReturnTitle, systemImage: "chevron.left")
+                .font(.subheadline.bold()).frame(minHeight: 44)
+        }.foregroundColor(Theme.muted)
+    }
+
+    private var timeLabel: some View {
+        Label(timeLimitEnabled
+              ? "残り \(timeString(max(0, CraneExamFormat.durationSeconds - elapsed)))"
+              : "経過 \(timeString(elapsed))", systemImage: "clock")
+            .monospacedDigit().font(.subheadline.bold())
+            .foregroundColor(timeLimitEnabled && CraneExamFormat.durationSeconds - elapsed <= 300 ? Theme.warn : Theme.accent2)
+    }
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private var quiz: some View {
         VStack(spacing: 0) {
             // 上部
-            VStack(spacing: 9) {
-                HStack {
-                    Button { dismiss() } label: {
-                        Label(individualQuestionNumber == nil ? "中断" : individualReturnTitle, systemImage: "chevron.left")
-                            .font(.system(size: 13, weight: .bold))
-                    }.foregroundColor(Theme.muted)
-                    Spacer()
-                    Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : exam.paperTitle)
-                        .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
-                    Spacer()
-                    HStack(spacing: 5) {
-                        Image(systemName: "clock")
-                        Text(timeLimitEnabled
-                             ? "残り \(timeString(max(0, CraneExamFormat.durationSeconds - elapsed)))"
-                             : "経過 \(timeString(elapsed))").monospacedDigit()
-                    }.font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(timeLimitEnabled && CraneExamFormat.durationSeconds - elapsed <= 300 ? Theme.warn : Theme.accent2)
+            VStack(spacing: 3) {
+                if !typeSize.isAccessibilitySize {
+                    Text(mode == .chapter ? "第\(exam.round)章　\(exam.title)" : mode == .review ? exam.title : exam.paperTitle)
+                        .font(.footnote.bold()).foregroundColor(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                ProgressView(value: Double(index + 1), total: Double(count))
-                    .tint(Theme.accent)
-                Text(timeLimitEnabled ? "\(CraneExamFormat.durationMinutes)分で自動終了・採点" : "時間制限なし")
-                    .font(.system(size: 11)).foregroundColor(Theme.muted)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                ViewThatFits(in: .horizontal) {
+                    HStack { exitButton.fixedSize(); Spacer(); timeLabel.fixedSize() }
+                    VStack(alignment: .leading) { exitButton; timeLabel }
+                }
+                ProgressView(value: Double(index + 1), total: Double(count)).tint(Theme.accent)
+                if resumable && mode == .full {
+                    Button { showNumbers = true } label: {
+                        Label("問題一覧　\(index + 1) / \(count)　未回答 \(unanswered.count)問",
+                              systemImage: "square.grid.3x3")
+                            .font(.subheadline.bold()).foregroundColor(Theme.studyKey)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(Theme.card2, in: RoundedRectangle(cornerRadius: 10))
+                    }
+                }
             }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 10)
             .background(Theme.bg)
 
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        HStack(spacing: 9) {
+                        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 9))
+                        layout {
                             Text(q.subject)
-                                .font(.system(size: 11, weight: .bold))
+                                .font(.caption.bold())
                                 .padding(.horizontal, 10).padding(.vertical, 4)
                                 .background(Theme.raise).foregroundColor(Theme.accent2).clipShape(Capsule())
                             Text(individualQuestionNumber.map { "問題\($0)" } ?? "第\(index + 1)問 / \(count)")
-                                .font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
+                                .font(.footnote.bold()).foregroundColor(Theme.muted)
                             Spacer()
                             QuestionBookmarkButton(id: bookmarkID)
                         }
 
                         Text(q.text)
-                            .font(.system(size: 16, weight: .bold)).foregroundColor(Theme.fg)
+                            .font(.body.bold()).foregroundColor(Theme.fg)
                             .fixedSize(horizontal: false, vertical: true)
                             .lineSpacing(5)
 
@@ -130,21 +164,8 @@ struct QuizView: View {
                             .background(Theme.card2).clipShape(RoundedRectangle(cornerRadius: 10))
                         }
 
-                        if let headers = q.choiceHeaders {
-                            HStack(spacing: 12) {
-                                Color.clear.frame(width: 26, height: 1)
-                                ForEach(headers.indices, id: \.self) { column in
-                                    Text(headers[column])
-                                        .font(.system(size: 11, weight: .bold))
-                                        .foregroundColor(Theme.muted)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
-                            }
-                            .padding(.horizontal, 13)
-                        }
-                        ForEach(Array(q.choices.enumerated()), id: \.offset) { i, c in
-                            choiceButton(i, c)
+                        ForEach(q.choices.indices, id: \.self) { i in
+                            choiceButton(i)
                         }
 
                         if answered && !timeLimitEnabled {
@@ -164,16 +185,17 @@ struct QuizView: View {
             // 下部アクション
             HStack(spacing: 10) {
                 if index > 0 {
-                    Button { goPrev() } label: {
+                    Button { jump(to: index - 1) } label: {
                         Image(systemName: "chevron.left").frame(width: 52, height: 50)
                             .background(Theme.card).foregroundColor(Theme.muted)
                             .clipShape(RoundedRectangle(cornerRadius: 13))
                             .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.line, lineWidth: 1))
-                    }
+                    }.accessibilityLabel("前の問題")
                 }
                 Button { primaryAction() } label: {
                     Text(primaryLabel)
-                        .font(.system(size: 15, weight: .heavy)).foregroundColor(Color(hex: 0x241703))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .font(.headline).foregroundColor(Color(hex: 0x241703))
                         .frame(maxWidth: .infinity, minHeight: 50)
                         .background(Theme.gold).clipShape(RoundedRectangle(cornerRadius: 13))
                 }
@@ -189,12 +211,19 @@ struct QuizView: View {
         }
     }
 
-    private func choiceButton(_ i: Int, _ text: String) -> some View {
+    private func choiceButton(_ i: Int) -> some View {
         let state = choiceState(i)
         return Button {
             updateClock()
             guard !finished else { return }
-            if !answered || timeLimitEnabled { selected = i }
+            guard !answered || timeLimitEnabled else { return }
+            selected = i
+            if timeLimitEnabled {
+                submitCurrentAnswer()
+            } else {
+                pending[q.no] = i
+            }
+            checkpoint()
         } label: {
             HStack(alignment: .top, spacing: 12) {
                 Text("\(i + 1)")
@@ -202,20 +231,7 @@ struct QuizView: View {
                     .frame(width: 26, height: 26)
                     .background(state.numBg).foregroundColor(state.numFg)
                     .clipShape(Circle())
-                if let rows = q.choiceRows, rows.indices.contains(i) {
-                    ForEach(rows[i].indices, id: \.self) { column in
-                        Text(rows[i][column])
-                            .font(.system(size: 13.5)).foregroundColor(Theme.fg)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                } else {
-                    Text(text)
-                        .font(.system(size: 13.5)).foregroundColor(Theme.fg)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .lineSpacing(3)
-                }
+                ChoiceContent(question: q, index: i)
             }
             .padding(13)
             .background(state.bg)
@@ -223,6 +239,7 @@ struct QuizView: View {
             .overlay(RoundedRectangle(cornerRadius: 13).stroke(state.border, lineWidth: 1.5))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected == i ? .isSelected : [])
     }
 
     private struct CState { var bg: Color; var border: Color; var numBg: Color; var numFg: Color }
@@ -244,12 +261,10 @@ struct QuizView: View {
                 PracticeOutcomeBadge(correct: ok)
             } else {
                 Text(ok ? "正解!" : "不正解")
-                    .font(.system(size: 13, weight: .heavy))
+                    .font(.subheadline.bold())
                     .foregroundColor(ok ? Theme.good : Theme.warn)
             }
-            Text("【解説】\(q.explanation)")
-                .font(.system(size: 12.5)).foregroundColor(Theme.muted).lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
+            AnswerExplanation(question: q)
             if let fe = q.figImgExp, !fe.isEmpty {
                 FigureImageView(assetName: fe, thumbMaxHeight: 230)
             }
@@ -265,40 +280,93 @@ struct QuizView: View {
         .overlay(alignment: .leading) { Rectangle().fill(Theme.accent).frame(width: 3) }
     }
 
+    private var resumable: Bool { individualQuestionNumber == nil }
+
+    private func start() {
+        guard clock == nil else { return }
+        let now = Date()
+        if mode == .full && resumable {
+            store.rememberStudy(StudyPlace(kind: .exam, title: exam.paperTitle, examRound: exam.round))
+        }
+        if resumable {
+            let source = mode == .chapter ? store.practiceChapters.first(where: { $0.round == exam.round }) : nil
+            guard mode != .chapter || source != nil else { dismiss(); return }
+            let session = resume ?? QuizDraft(exam: exam, chapterSource: source, limited: timeLimitEnabled, now: now)
+            draft = session
+            index = session.index
+            submittedAnswers = session.answers
+            pending = session.pending
+            restoreAnswer()
+            clock = session.clock(at: now)
+        } else {
+            clock = MockExamClock(limited: timeLimitEnabled, startedAt: now)
+        }
+        updateClock(at: now)
+        checkpoint()
+    }
+
+    private func checkpoint() {
+        guard !finished, !leaving, var saved = draft, let clock else { return }
+        saved.index = index
+        saved.answers = submittedAnswers
+        saved.pending = pending
+        saved.elapsed = clock.elapsedSeconds(at: Date())
+        store.saveQuiz(saved, exam: exam)
+    }
+
+    private func leave(discard: Bool) {
+        updateClock()
+        guard !finished else { return }
+        if discard, let id = draft?.id { store.clearQuiz(id) }
+        else { checkpoint() }
+        leaving = true
+        dismiss()
+    }
+
+    private var unanswered: [Int] {
+        exam.questions.indices.filter { submittedAnswers[exam.questions[$0].no] == nil }
+    }
+
     private var primaryLabel: String {
         if individualQuestionNumber != nil {
             return answered ? "\(individualReturnTitle)に戻る" : "回答を確定"
         }
-        if timeLimitEnabled { return index == count - 1 ? "終了して採点" : (selected == nil ? "未回答で次へ" : "次の問題へ") }
+        if timeLimitEnabled {
+            if index == count - 1 || unanswered.isEmpty { return "終了して採点" }
+            return selected == nil ? "未回答で次へ" : "次の問題へ"
+        }
         if !answered { return "解答する" }
-        return index == count - 1 ? "結果を見る" : "次の問題へ"
+        if unanswered.isEmpty { return "結果を見る" }
+        if index == count - 1 { return "未回答の問題へ" }
+        return "次の問題へ"
     }
 
     private func primaryAction() {
         updateClock()
         guard !finished else { return }
-        if timeLimitEnabled {
+        if !timeLimitEnabled && !answered {
             submitCurrentAnswer()
-            if index == count - 1 { finish() }
-            else { index += 1; restoreAnswer() }
-            return
-        }
-        if !answered {
-            submitCurrentAnswer()
+            checkpoint()
         } else if individualQuestionNumber != nil {
             dismiss()
+        } else if unanswered.isEmpty {
+            finish()
+        } else if index < count - 1 {
+            jump(to: index + 1)
+        } else if let first = unanswered.first {
+            if timeLimitEnabled { confirmFinish = true } else { jump(to: first) }
         } else {
-            if index == count - 1 { finish() }
-            else { index += 1; restoreAnswer() }
+            finish()
         }
     }
 
     private func submitCurrentAnswer() {
         guard let sel = selected else { return }
-        let isFirstSubmission = submittedAnswers[q.no] == nil
+        let first = submittedAnswers[q.no] == nil
+        pending[q.no] = nil
         submittedAnswers[q.no] = sel
         answered = true
-        if isFirstSubmission {
+        if first && mode != .review {
             store.recordAnswers(1)
             if mode == .chapter {
                 store.recordPracticeAnswer(chapter: exam.round, question: q.no, correct: sel == q.answer - 1)
@@ -307,33 +375,45 @@ struct QuizView: View {
     }
 
     private func restoreAnswer() {
-        selected = submittedAnswers[q.no]
-        answered = selected != nil
+        selected = submittedAnswers[q.no] ?? pending[q.no]
+        answered = submittedAnswers[q.no] != nil
     }
 
-    private func goPrev() {
+    private func jump(to destination: Int) {
+        showNumbers = false
         updateClock()
-        guard !finished else { return }
-        if timeLimitEnabled { submitCurrentAnswer() }
-        if index > 0 { index -= 1; restoreAnswer() }
+        guard !finished, exam.questions.indices.contains(destination) else { return }
+        index = destination
+        restoreAnswer()
+        checkpoint()
     }
 
     private func updateClock(at date: Date = Date()) {
-        guard !finished, let clock else { return }
+        guard !finished, !leaving, let clock else { return }
         elapsed = clock.elapsedSeconds(at: date)
         if clock.hasExpired(at: date) { finish(timedOut: true) }
     }
 
     private func finish(timedOut: Bool = false) {
-        guard !finished else { return }
-        // 時間切れ直前に選択していた解答も採点対象にする。
-        if timeLimitEnabled || !answered { submitCurrentAnswer() }
-        let score = MockExamScore(exam: exam, answers: submittedAnswers, elapsed: elapsed)
-        if mode == .full { store.saveResult(score.result, wrongRefs: score.wrongRefs) }
-        result = score.result
-        selectedRef = nil
-        showTimeExpiredAlert = timedOut
+        guard !finished, !leaving, resumable else { return }
+        let now = Date()
+        let expired = timedOut || clock?.hasExpired(at: now) == true
+        elapsed = clock?.elapsedSeconds(at: now) ?? elapsed
         finished = true
+        showNumbers = false
+        confirmFinish = false
+        showPause = false
+        if mode == .full, var session = draft {
+            session.answers = submittedAnswers
+            let (record, wrongs) = session.result(for: exam, at: now, seconds: elapsed)
+            store.saveResult(record, wrongRefs: wrongs)
+            result = record
+        } else {
+            result = MockExamScore(exam: exam, answers: submittedAnswers, elapsed: elapsed).result
+        }
+        if let id = draft?.id { store.clearQuiz(id) }
+        selectedRef = nil
+        showTimeExpiredAlert = expired
     }
 
     private func timeString(_ s: Int) -> String {

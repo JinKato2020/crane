@@ -1,144 +1,114 @@
 import SwiftUI
 
+/// This screen belongs to one completed attempt. Historical mistakes live in Practice.
 struct ResultView: View {
-    @EnvironmentObject var store: ExamStore
     let exam: Exam
     let result: ExamResult
-
     @Environment(\.dismiss) private var dismiss
-    @State private var detail: QDetail?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var detail: Question?
+    @State private var filter: ReviewFilter?
 
-    /// タップした問題の詳細シート用
-    struct QDetail: Identifiable {
-        let round: Int; let q: Question
-        var id: String { "\(round)-\(q.no)" }
+    private enum ReviewFilter: String, CaseIterable {
+        case wrong = "誤答"
+        case skipped = "未回答"
+        case all = "全問"
     }
-
-    private var pass: Bool { result.isPassing }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                hero
-                stats
-                SectionHead(title: "分野別の正答率")
-                Card {
-                    VStack(spacing: 2) {
-                        ForEach(SUBJECTS, id: \.self) { s in
-                            let v = result.perSubject[s] ?? [0, 0]
-                            let pct = v[1] == 0 ? 0 : Int((Double(v[0]) / Double(v[1]) * 100).rounded())
-                            BarRow(name: subjectShort(s), pct: pct)
-                        }
-                    }
+            LazyVStack(alignment: .leading, spacing: 14) {
+                summary
+                if let attempt = AttemptReview(result: result, exam: exam) {
+                    review(attempt)
+                } else {
+                    Text("この記録には現在の問題に対応する解答の内訳がありません。")
+                        .font(.footnote).foregroundColor(Theme.muted)
                 }
-                weakSection
-                wrongSection
-                Button { dismiss() } label: {
-                    Text("完了").font(.system(size: 15, weight: .heavy)).foregroundColor(Color(hex: 0x241703))
-                        .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(Theme.gold).clipShape(RoundedRectangle(cornerRadius: 13))
-                }
-                .padding(.top, 4)
+            }.padding(16)
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button { dismiss() } label: {
+                Text("完了").font(.headline).foregroundColor(Color(hex: 0x241703))
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(Theme.gold, in: RoundedRectangle(cornerRadius: 13))
             }
-            .padding(16)
+            .padding(.horizontal, 16).padding(.vertical, 8).background(Theme.bg)
         }
         .background(Theme.bg.ignoresSafeArea())
-        .navigationTitle("過去問の結果")
-        .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $detail) { d in
-            QuestionDetailView(round: d.round, q: d.q).environmentObject(store)
+        .navigationTitle("今回の結果").navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $detail) { q in QuestionDetailView(round: exam.round, q: q) }
+    }
+
+    private var summary: some View {
+        let below = SUBJECTS.filter { name in
+            guard let counts = result.perSubject[name], counts.count == 2 else { return false }
+            return counts[0] * 100 < counts[1] * 40
+        }
+        return Card {
+            VStack(alignment: .leading, spacing: 9) {
+                Text(exam.paperTitle).font(.subheadline.bold()).foregroundColor(Theme.muted)
+                Text(result.date, format: .dateTime.year().month().day().hour().minute().locale(Locale(identifier: "ja_JP")))
+                    .font(.footnote).foregroundColor(Theme.muted)
+                Text("\(result.examScore) / 100点").font(.largeTitle.bold().monospacedDigit())
+                Text("\(result.total)問中 \(result.correct)問正解　\(result.elapsed / 60)分\(result.elapsed % 60)秒")
+                    .font(.subheadline)
+                Divider()
+                if result.isPassing {
+                    Text("合格基準を達成しました").foregroundColor(Theme.practiceCorrectText).bold()
+                } else {
+                    if result.examScore < 60 {
+                        Text("総合60点まであと\(60 - result.examScore)点").bold()
+                    }
+                    if !below.isEmpty {
+                        Text("40％未満の科目　" + below.map(subjectShort).joined(separator: "・"))
+                            .foregroundColor(Theme.practiceIncorrectText).bold()
+                    }
+                }
+                Text("合格の目安は総合60点以上、各科目40％以上です。")
+                    .font(.footnote).foregroundColor(Theme.muted)
+            }.frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    // この回で間違えた問題（タップで問題の詳細＝解説・正解・教材リンクへ）
-    private var wrongSection: some View {
-        let wrongQs = store.wrongQuestions(round: exam.round)
-        return Group {
-            if !wrongQs.isEmpty {
-                SectionHead(title: "間違えた問題", trailing: "\(wrongQs.count)問")
-                VStack(spacing: 12) {
-                    ForEach(Array(wrongQs.enumerated()), id: \.offset) { _, q in
-                        QCard(round: exam.round, q: q, tagColor: Theme.warn, tagText: "要復習") {
-                            detail = QDetail(round: exam.round, q: q)
+    @ViewBuilder private func review(_ attempt: AttemptReview) -> some View {
+        let wrong = attempt.wrong
+        let skipped = attempt.skipped
+        let current = filter ?? (!wrong.isEmpty ? .wrong : !skipped.isEmpty ? .skipped : .all)
+        let list = current == .wrong ? wrong : current == .skipped ? skipped : exam.questions
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
+        layout {
+            ForEach(ReviewFilter.allCases, id: \.self) { option in
+                let count = option == .wrong ? wrong.count : option == .skipped ? skipped.count : exam.questions.count
+                Button { filter = option } label: {
+                    Text("\(option.rawValue) \(count)").font(.subheadline.bold())
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .foregroundColor(current == option ? Theme.studyKey : Theme.muted)
+                        .background(current == option ? Theme.card2 : Theme.card, in: RoundedRectangle(cornerRadius: 10))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(current == option ? Theme.studyKey : Theme.line))
+                }.accessibilityAddTraits(current == option ? .isSelected : [])
+            }
+        }
+        if list.isEmpty {
+            Text("今回の\(current.rawValue)はありません。").foregroundColor(Theme.muted)
+        }
+        ForEach(list) { q in
+            let pick = attempt.answers[q.no]
+            Button { detail = q } label: {
+                Card(padding: 14) {
+                    VStack(alignment: .leading, spacing: 7) {
+                        HStack {
+                            Text("問\(q.numberForDisplay)　\(subjectShort(q.subject))").font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundColor(Theme.muted)
                         }
+                        Text(q.text).lineLimit(2).font(.subheadline)
+                        Text(pick.map { "あなたの解答 \($0 + 1)　正解 \(q.answer)" } ?? "未回答　正解 \(q.answer)")
+                            .font(.subheadline.bold())
+                            .foregroundColor(pick == q.answer - 1 ? Theme.practiceCorrectText : Theme.practiceIncorrectText)
                     }
                 }
-            }
+            }.buttonStyle(.plain).accessibilityHint("解説を開く")
         }
-    }
-
-    private var hero: some View {
-        Card(padding: 18) {
-            VStack(spacing: 8) {
-                Text("\(exam.paperTitle) · \(dateStr(result.date))")
-                    .font(.system(size: 12)).foregroundColor(Theme.muted)
-                Ring(progress: Double(result.examScore) / 100, size: 128, line: 12,
-                     label: "\(result.examScore)", sub: "点 / 100")
-                Text("総合評価").font(.system(size: 12, weight: .bold)).foregroundColor(Theme.muted)
-                Text(pass ? "総合60点以上・各科目40%以上を達成しました。" : "総合60点以上・各科目40%以上が合格の目安です。")
-                    .font(.system(size: 12.5, weight: .bold))
-                    .foregroundColor(pass ? Theme.good : Theme.accent2)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-        }
-    }
-
-    private var stats: some View {
-        HStack(spacing: 10) {
-            statCell("\(result.correct)/\(result.total)", "正答数")
-            statCell(timeString(result.elapsed), "所要時間")
-            statCell("\(result.percent)%", "正答率", Theme.accent2)
-        }
-    }
-
-    private func statCell(_ v: String, _ k: String, _ color: Color = Theme.fg) -> some View {
-        VStack(spacing: 3) {
-            Text(v).font(.system(size: 18, weight: .semibold, design: .rounded)).foregroundColor(color)
-            Text(k).font(.system(size: 10)).foregroundColor(Theme.muted)
-        }
-        .frame(maxWidth: .infinity).padding(.vertical, 11)
-        .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line, lineWidth: 1))
-    }
-
-    private var weakSection: some View {
-        let weak = SUBJECTS.compactMap { s -> (String, Int)? in
-            let v = result.perSubject[s] ?? [0, 0]
-            guard v[1] > 0 else { return nil }
-            let pct = Int((Double(v[0]) / Double(v[1]) * 100).rounded())
-            return pct < 70 ? (s, pct) : nil
-        }.sorted { $0.1 < $1.1 }
-
-        return Group {
-            if !weak.isEmpty {
-                SectionHead(title: "弱点分析")
-                ForEach(weak, id: \.0) { item in
-                    HStack(alignment: .top, spacing: 11) {
-                        Text(subjectShort(item.0))
-                            .font(.system(size: 11, weight: .bold))
-                            .padding(.horizontal, 9).padding(.vertical, 4)
-                            .background(Theme.warn.opacity(0.18)).foregroundColor(Theme.warn)
-                            .clipShape(Capsule())
-                        Text("正答率 \(item.1)%。この分野を重点的に復習しましょう。")
-                            .font(.system(size: 12)).foregroundColor(Theme.muted)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(11)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line, lineWidth: 1))
-                }
-            }
-        }
-    }
-
-    private func dateStr(_ d: Date) -> String {
-        let f = DateFormatter(); f.locale = Locale(identifier: "ja_JP"); f.dateFormat = "yyyy年M月d日"
-        return f.string(from: d)
-    }
-    private func timeString(_ s: Int) -> String {
-        s >= 3600 ? String(format: "%d:%02d:%02d", s/3600, (s%3600)/60, s%60)
-                  : String(format: "%d:%02d", s/60, s%60)
     }
 }

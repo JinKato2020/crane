@@ -4,6 +4,7 @@ import StoreKit
 struct SettingsView: View {
     @EnvironmentObject var purchases: PurchaseStore
     @EnvironmentObject private var store: ExamStore
+    @AppStorage("cr_text_size") private var textSize = 0
     @AppStorage("cr_notify") private var notify: Bool = true
     @AppStorage("cr_appearance") private var appearance: Int = 0   // 0:システム 1:ライト 2:ダーク
     @State private var showPaywall = false
@@ -41,6 +42,18 @@ struct SettingsView: View {
 
                     group("表示")
                     appearanceRow
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("文字サイズ", systemImage: "textformat.size")
+                            .font(.headline).foregroundColor(Theme.fg)
+                        Picker("文字サイズ", selection: $textSize) {
+                            Text("端末の設定").tag(0)
+                            Text("大きめ").tag(1)
+                            Text("特大").tag(2)
+                        }
+                        .labelsHidden().pickerStyle(.menu).frame(minHeight: 44)
+                        Text("問題文や教材はこの大きさで表示されます。端末の文字がさらに大きい場合は、そちらを優先します。")
+                            .font(.body).foregroundColor(Theme.fg)
+                    }.rowStyle()
 
                     group("データ")
                     #if TESTFLIGHT_OTA
@@ -88,7 +101,7 @@ struct SettingsView: View {
                 requestReview()
             } label: {
                 Label("評価画面を呼び出す", systemImage: "star.bubble")
-                    .font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.accent2)
+                    .font(.subheadline.bold()).foregroundColor(Theme.accent2)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
             }.buttonStyle(.plain)
             if reviewTriggered {
@@ -97,7 +110,7 @@ struct SettingsView: View {
             }
             Button { showFeedback = true } label: {
                 Label("リクエスト画面を開く", systemImage: "envelope")
-                    .font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.accent2)
+                    .font(.subheadline.bold()).foregroundColor(Theme.accent2)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
             }.buttonStyle(.plain)
             Text("日数の待機なしで確認できます。通常の依頼間隔は変更しません。評価画面の実表示はAppleが制御し、TestFlightでは表示されません。")
@@ -146,9 +159,9 @@ struct SettingsView: View {
                     iconBox("arrow.triangle.2.circlepath")
                     VStack(alignment: .leading, spacing: 3) {
                         Text("教材・画像を更新")
-                            .font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
+                            .font(.subheadline.bold()).foregroundColor(Theme.fg)
                         Text(store.contentSyncMessage)
-                            .font(.system(size: 11)).foregroundColor(Theme.muted)
+                            .font(.caption).foregroundColor(Theme.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
@@ -175,9 +188,9 @@ struct SettingsView: View {
                     iconBox("crown.fill")
                     VStack(alignment: .leading, spacing: 2) {
                         Text(purchases.hasLifetimeFreeAccess ? "無期限無料で利用できます" : "クレーン Pro 有効")
-                            .font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
+                            .font(.subheadline.bold()).foregroundColor(Theme.fg)
                         Text("教材・過去問・用語・相関図をすべて解放")
-                            .font(.system(size: 11)).foregroundColor(Theme.faint)
+                            .font(.caption).foregroundColor(Theme.faint)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
@@ -189,11 +202,11 @@ struct SettingsView: View {
                     HStack(spacing: 12) {
                         iconBox("crown.fill")
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Proにアップグレード").font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                            Text("過去問 全\(store.exams.count)回分を解放（練習問題内の回を含む）").font(.system(size: 11)).foregroundColor(Theme.faint)
+                            Text("Proにアップグレード").font(.subheadline.bold()).foregroundColor(Theme.fg)
+                            Text("過去問 全\(store.exams.count)回分を解放（練習問題内の回を含む）").font(.caption).foregroundColor(Theme.faint)
                         }
                         Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundColor(Theme.faint)
+                        Image(systemName: "chevron.right").font(.subheadline.bold()).foregroundColor(Theme.faint)
                     }
                     .rowStyle()
                 }
@@ -205,7 +218,7 @@ struct SettingsView: View {
             } label: {
                 HStack(spacing: 12) {
                     iconBox("arrow.clockwise")
-                    Text("利用権を復元").font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
+                    Text("利用権を復元").font(.subheadline.bold()).foregroundColor(Theme.fg)
                     Spacer()
                     if purchases.isWorking { ProgressView() }
                 }
@@ -227,8 +240,8 @@ struct SettingsView: View {
         HStack(spacing: 12) {
             iconBox(icon)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                Text(sub).font(.system(size: 11)).foregroundColor(Theme.faint)
+                Text(title).font(.subheadline.bold()).foregroundColor(Theme.fg)
+                Text(sub).font(.caption).foregroundColor(Theme.faint)
             }
             Spacer()
             Toggle("", isOn: bind).labelsHidden().tint(Theme.accent)
@@ -241,8 +254,8 @@ struct SettingsView: View {
             HStack(spacing: 12) {
                 iconBox("circle.lefthalf.filled")
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("外観").font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                    Text("ライト／ダークを選べます").font(.system(size: 11)).foregroundColor(Theme.faint)
+                    Text("外観").font(.subheadline.bold()).foregroundColor(Theme.fg)
+                    Text("ライト／ダークを選べます").font(.caption).foregroundColor(Theme.faint)
                 }
                 Spacer()
             }
@@ -259,8 +272,8 @@ struct SettingsView: View {
         HStack(spacing: 12) {
             iconBox(icon)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
-                Text(sub).font(.system(size: 11)).foregroundColor(Theme.faint)
+                Text(title).font(.subheadline.bold()).foregroundColor(Theme.fg)
+                Text(sub).font(.caption).foregroundColor(Theme.faint)
             }
             Spacer()
         }
@@ -285,7 +298,7 @@ private struct Stepperish: View {
         HStack(spacing: 12) {
             Image(systemName: "target").font(.system(size: 14)).foregroundColor(Theme.accent2)
                 .frame(width: 34, height: 34).background(Theme.raise).clipShape(RoundedRectangle(cornerRadius: 10))
-            Text(title).font(.system(size: 13.5, weight: .bold)).foregroundColor(Theme.fg)
+            Text(title).font(.subheadline.bold()).foregroundColor(Theme.fg)
             Spacer()
             Stepper("\(value)\(unit)", value: $value, in: range, step: step)
                 .labelsHidden()

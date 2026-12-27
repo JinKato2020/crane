@@ -47,25 +47,17 @@ struct BarRow: View {
     var name: String
     var pct: Int
     var body: some View {
-        HStack(spacing: 12) {
-            Text(name)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(Theme.fg)
-                .frame(width: 70, alignment: .leading)
-            GeometryReader { g in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.raise)
-                    Capsule().fill(Theme.gold)
-                        .frame(width: max(6, g.size.width * CGFloat(pct) / 100))
-                }
+        VStack(spacing: 4) {
+            HStack {
+                Text(name).font(.subheadline).foregroundColor(Theme.fg)
+                Spacer()
+                Text("\(pct)%").font(.subheadline.bold().monospacedDigit()).foregroundColor(Theme.studyKey)
             }
-            .frame(height: 8)
-            Text("\(pct)%")
-                .font(.system(size: 14, weight: .semibold, design: .rounded))
-                .foregroundColor(Theme.accent2)
-                .frame(width: 42, alignment: .trailing)
+            ProgressView(value: Double(pct), total: 100).tint(Theme.accent)
         }
-        .frame(height: 24)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(name)
+        .accessibilityValue("\(pct)％")
     }
 }
 
@@ -89,10 +81,10 @@ struct SectionHead: View {
     var trailing: String? = nil
     var body: some View {
         HStack {
-            Text(title).font(.system(size: 14, weight: .bold)).foregroundColor(Theme.fg)
+            Text(title).font(.headline).foregroundColor(Theme.fg)
             Spacer()
             if let t = trailing {
-                Text(t).font(.system(size: 12)).foregroundColor(Theme.muted)
+                Text(t).font(.footnote).foregroundColor(Theme.muted)
             }
         }
     }
@@ -116,45 +108,8 @@ struct QuestionBookmarkButton: View {
     }
 }
 
-/// 間違えた問題・ブックマークの一覧カード（タップで問題の詳細を開く）。
-struct QCard: View {
-    @EnvironmentObject private var store: ExamStore
-    let round: Int
-    let q: Question
-    var tagColor: Color
-    var tagText: String
-    var showBookmarkToggle: Bool = false
-    let onTap: () -> Void
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 10) {
-                Text("\(store.paperLabel(round: round, question: q)) 問\(q.numberForDisplay) · \(subjectShort(q.subject))")
-                    .font(.system(size: 13, weight: .bold)).foregroundColor(Theme.fg)
-                Spacer()
-                Pill(text: tagText, fg: tagColor, bg: tagColor.opacity(0.18))
-                if showBookmarkToggle {
-                    QuestionBookmarkButton(id: QuestionBookmarkID.mock(round: round, question: q.no))
-                }
-            }
-            Text(q.text).font(.system(size: 13)).foregroundColor(Theme.muted)
-                .lineLimit(3).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-            if q.answer - 1 < q.choices.count {
-                Text("正解 (\(q.answer)) \(q.choices[q.answer - 1])")
-                    .font(.system(size: 12.5, weight: .semibold)).foregroundColor(Theme.good)
-                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card).clipShape(RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.line, lineWidth: 1))
-        .contentShape(Rectangle())
-        .onTapGesture { onTap() }
-    }
-}
-
-/// 分野別の正答率を表すレーダーチャート（各分野＝1軸）。データは store.subjectAccuracy() を渡す。
+/// 分野別の正答率を表すレーダーチャート（各分野＝1軸）。
 struct RadarChart: View {
     let data: [(name: String, pct: Int)]
     var size: CGFloat = 196

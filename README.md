@@ -46,9 +46,19 @@ base64 -i AuthKey_XXXXXX.p8 | tr -d '\n'
 出力文字列を `ASC_KEY_P8_BASE64` に貼り付け。
 
 ### ビルドの実行
-- `main` ブランチに push すると自動実行。
-- もしくは GitHub の **Actions** タブ → *iOS Build & TestFlight* → **Run workflow**（手動実行）。
-- 成功すると TestFlight に出ます（内部テスターは App Store Connect の TestFlight で追加）。処理反映まで数分かかります。
+
+GitHub Actions の **iOS Build & TestFlight** を手動実行するか、main にビルド対象の変更を push します。通常は1回の実行で TestFlight と公開用の両方を準備します。
+
+| 用途 | 手動実行の testflight_ota | main のコミット | IPA |
+|---|---|---|---|
+| TestFlight と App Store 共通 | OFF（既定） | 専用指定なし | testflight-appstore |
+| 開発中の教材を内部テスト | ON | [TestFlight OTA] を含む | internal-only（公開不可） |
+
+共通版は公開用の同梱データを使用します。起動後の更新には本番教材を使用し、開発教材の切り替え機能は組み込みません。ビルド自体はどちらの OTA 配信も実行しません。
+
+Release を一度だけ署名・書き出しし、配布設定、アプリ ID、表示版、ビルド番号を確認します。GitHub Actions に IPA を保存した後、同じファイルの SHA-256 を再確認して App Store Connect に1回送信します。保存に失敗した場合やファイルの変更を検出した場合は送信しません。実行サマリーに表示される値は展開した IPA の SHA-256 です。
+
+公開時には App Store Connect でテスト済みの同じバージョンとビルド番号を選びます。再ビルドや再アップロードは不要です。審査提出・一般公開は別操作です。
 
 ### TestFlight専用教材
 

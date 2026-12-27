@@ -57,6 +57,7 @@ final class ExamStore: ObservableObject {
     private var lastContentSyncAt: Date?
     /// 図アセット名 → ラベル/凡例/キャプション(教材imgブロックから集約)
     private(set) var figureInfo: [String: TBFigureInfo] = [:]
+    @Published private(set) var savedQuizzes: [SavedQuiz] = []
     @Published private(set) var results: [ExamResult] = []
     @Published private(set) var bookmarks: Set<String> = []
     @Published private(set) var wrongs: [WrongRef] = []
@@ -79,6 +80,7 @@ final class ExamStore: ObservableObject {
         loadHomeHeroes()
         loadAnnouncements()
         load()
+        restoreQuizzes()
         // OTA: 裏で棚(R2)の最新コンテンツを取り込み、更新があれば同じ起動中に反映する。
         // 通信断などで失敗しても内蔵データで動く(壊れない)。反映は次回起動 or ここでの再読込。
         Task { [weak self] in
@@ -114,6 +116,7 @@ final class ExamStore: ObservableObject {
             loadTextbook()
             loadHomeHeroes()
             loadAnnouncements()
+            restoreQuizzes()
             contentRevision += 1
         }
         if let message = result.message {
@@ -250,6 +253,7 @@ final class ExamStore: ObservableObject {
     }
 
     func saveResult(_ r: ExamResult, wrongRefs: [WrongRef]) {
+        if let id = r.attemptID, results.contains(where: { $0.attemptID == id }) { return }
         results.append(r)
         for w in wrongRefs where !wrongs.contains(w) { wrongs.append(w) }
         save()
@@ -267,7 +271,7 @@ final class ExamStore: ObservableObject {
     func recordAnswers(_ n: Int) {
         guard n > 0 else { return }
         dailyAnswers[dayKey(Date()), default: 0] += n
-        save()
+        UserDefaults.standard.set(dailyAnswers, forKey: kDaily)
     }
     /// 直近 days 日（今日を含む）の (日付, 解答数)。古い順。
     func recentDaily(_ days: Int) -> [(date: Date, count: Int)] {
@@ -326,34 +330,8 @@ final class ExamStore: ObservableObject {
 
     func removeWrong(_ w: WrongRef) { wrongs.removeAll { $0 == w }; save() }
 
-    // 統計
-    var totalAnswered: Int { results.reduce(0) { $0 + $1.total } }
-    var totalCorrect: Int { results.reduce(0) { $0 + $1.correct } }
-    var accuracy: Int { totalAnswered == 0 ? 0 : Int((Double(totalCorrect) / Double(totalAnswered) * 100).rounded()) }
     var recentPaperRounds: Set<Int> { Set(paperGroups.recent.map(\.round)) }
     var recentPapersTaken: Int { Set(results.map(\.round)).intersection(recentPaperRounds).count }
-
-    /// 指定回で「間違えた問題」を問題番号順に返す（成績の復習用）
-    func wrongQuestions(round: Int) -> [Question] {
-        guard let ex = exam(round) else { return [] }
-        let nos = Set(wrongs.filter { $0.round == round }.map { $0.no })
-        return ex.questions.filter { nos.contains($0.no) }
-    }
-
-    /// 分野別の正答率。asOf を渡すと「その日時までに受けた模試」だけで計算する（過去時点の実力＝成長比較用）。既定(nil)は全期間＝現在。
-    func subjectAccuracy(asOf date: Date? = nil, rounds: Set<Int>? = nil) -> [(name: String, pct: Int)] {
-        var agg: [String: [Int]] = [:]
-        for r in results where (date == nil || r.date <= date!) {
-            if let rounds, !rounds.contains(r.round) { continue }
-            for (s, v) in r.perSubject {
-                var cur = agg[s] ?? [0, 0]; cur[0] += v[0]; cur[1] += v[1]; agg[s] = cur
-            }
-        }
-        return SUBJECTS.map { s in
-            let v = agg[s] ?? [0, 0]
-            return (s, v[1] == 0 ? 0 : Int((Double(v[0]) / Double(v[1]) * 100).rounded()))
-        }
-    }
 
     /// ホームの分野別正答率。模試の採点と章別練習の確定回答を合算する。
     func learningAccuracy(through date: Date? = nil) -> [(name: String, pct: Int?)]? {
@@ -379,5 +357,40 @@ final class ExamStore: ObservableObject {
     func question(_ w: WrongRef) -> Question? {
         exam(w.round)?.questions.first { $0.no == w.no }
             ?? legacyExams.first { $0.round == w.round }?.questions.first { $0.no == w.no }
+    }
+}
+
+extension ExamStore {
+    func savedQuiz(round: Int, chapter: Bool) -> SavedQuiz? {
+        savedQuizzes.first { $0.draft.round == round && $0.draft.chapter == chapter }
+    }
+
+    func restoreQuizzes() {
+        guard let data = UserDefaults.standard.data(forKey: "cr_quiz_drafts_v1"),
+              let drafts = try? JSONDecoder().decode([QuizDraft].self, from: data) else { return }
+        savedQuizzes = drafts.compactMap { draft in
+            let sources = draft.chapter ? practiceChapters : exams
+            guard !results.contains(where: { $0.attemptID == draft.id }),
+                  let source = sources.first(where: { $0.round == draft.round }),
+                  let exam = draft.restore(from: source) else { return nil }
+            return SavedQuiz(draft: draft, exam: exam)
+        }
+    }
+
+    func saveQuiz(_ draft: QuizDraft, exam: Exam) {
+        savedQuizzes.removeAll { $0.draft.chapter == draft.chapter && $0.draft.round == draft.round }
+        savedQuizzes.insert(SavedQuiz(draft: draft, exam: exam), at: 0)
+        persistQuizzes()
+    }
+
+    func clearQuiz(_ id: UUID) {
+        savedQuizzes.removeAll { $0.id == id }
+        persistQuizzes()
+    }
+
+    private func persistQuizzes() {
+        if let data = try? JSONEncoder().encode(savedQuizzes.map(\.draft)) {
+            UserDefaults.standard.set(data, forKey: "cr_quiz_drafts_v1")
+        }
     }
 }
