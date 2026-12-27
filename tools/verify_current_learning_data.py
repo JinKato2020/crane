@@ -16,6 +16,11 @@ rounds = 0
 for section in sections.values():
     pool = candidates(section)
     expected = set(TARGETS.get(section['id'],'').split('|'))-{''}
+    # The revised lessons add the engine warning and move the filing authority out of the introduction.
+    if section['id'] == '1-10':
+        expected.update({'内燃機関', '1 m'})
+    elif section['id'] == '2-0':
+        expected.remove('労働基準監督署長')
     assert {p['answer'] for p in pool} == expected, section['id']
     covered = set()
     for category in ['all','key','num']:

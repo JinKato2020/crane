@@ -40,11 +40,13 @@ class ChapterOTATests(unittest.TestCase):
         self.path.write_bytes(ota.encode(self.bank))
         self.key = "content/" + self.path.name
         self.book = (ota.RES / "textbook.json").read_bytes()
-        initial = {ota.BOOK: self.book, self.key: self.path.read_bytes(), "content/exams.json": b"untouched"}
+        initial = {ota.BOOK: self.book, self.key: self.path.read_bytes(),
+                   "content/exams.json": (ota.RES / "exams.json").read_bytes()}
         self.catalog = {"appId": "crane", "schema": 1, "generatedAt": "2026-01-01T00:00:00Z",
                         "files": {key: ota.meta(blob) for key, blob in initial.items()}}
         self.remote = Storage({**initial, ota.CATALOG: ota.encode(self.catalog)})
-        draft = dict(self.bank["questions"][0], text="追加時の教材リンク・画像取得の検証設問", figImg="practice_new")
+        draft = dict(self.bank["questions"][0], text="追加時の教材リンク・画像取得の検証設問",
+                     pattern="図の取得テスト用設問", figImg="practice_new")
         del draft["no"]
         (self.res / "images/practice_new.png").write_bytes(b"image fixture")
         self.updated = ota.append_questions(self.bank, [draft], 2)
@@ -55,7 +57,7 @@ class ChapterOTATests(unittest.TestCase):
 
     def test_append_publish_and_retry(self):
         self.assertEqual(self.updated["questions"][:-1], self.bank["questions"])
-        self.assertEqual(self.updated["questions"][-1]["no"], max(q["no"] for q in self.bank["questions"]) + 1)
+        self.assertEqual(self.updated["questions"][-1]["no"], max(self.bank["lastAssignedNo"], max(q["no"] for q in self.bank["questions"])) + 1)
         self.release(False)
         self.assertFalse(self.remote.writes)
         self.remote.interrupt_catalog = True
@@ -89,6 +91,27 @@ class ChapterOTATests(unittest.TestCase):
             ota.save_append(self.path, ota.encode(self.bank), self.updated)
         self.assertEqual(saved, self.path.read_bytes())
         self.assertFalse(self.path.with_suffix(".append-lock").exists())
+
+    def test_retire_question_without_reusing_its_history(self):
+        removed = self.updated["questions"].pop(0)
+        self.updated.setdefault("retiredNos", []).append(removed["no"])
+        self.path.write_bytes(ota.encode(self.updated))
+        self.release()
+        self.updated["questions"][0]["no"] = removed["no"]
+        self.path.write_bytes(ota.encode(self.updated))
+        with self.assertRaises(ValueError):
+            self.release()
+
+    def test_partial_release_counts_patterns_in_other_published_chapters(self):
+        peer = copy.deepcopy(self.updated["questions"][-1])
+        bank = {"round": 3, "questions": [dict(peer, no=i, text=f"別章の確認例 {i}") for i in (1, 2)]}
+        key = "content/" + ota.bank_name(3)
+        self.remote.objects[key] = ota.encode(bank)
+        self.catalog["files"][key] = ota.meta(self.remote.objects[key])
+        self.remote.objects[ota.CATALOG] = ota.encode(self.catalog)
+        with self.assertRaisesRegex(ValueError, "上限2問"):
+            self.release()
+        self.assertFalse(self.remote.writes)
 
 
 if __name__ == "__main__":

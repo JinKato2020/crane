@@ -36,6 +36,8 @@ def sha256_of(path: str) -> str:
 
 def main():
     from figure_style import verify
+    from question_patterns import check_patterns
+    check_patterns()
     verify()
     root = os.getcwd()
     files = {}

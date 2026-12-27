@@ -27,8 +27,12 @@ struct VerifyChapterPractice {
         let practiceIDSet = Set(allPracticeIDs)
         precondition(practiceIDSet.count == allPracticeIDs.count)
         precondition(practiceIDSet.isDisjoint(with: activeMockIDs))
-        precondition(practiceIDSet.isSuperset(of: retiredMockIDs))
-        let oldKey = QuestionBookmarkID.mock(round: 11, question: 10)
+        let transferred = chapters.flatMap { chapter in
+            chapter.questions.filter { $0.sourceMock != nil }.map { QuestionBookmarkID.practice(chapter: chapter.round, question: $0) }
+        }
+        precondition(Set(transferred).isSubset(of: Set(retiredMockIDs)))
+        let preserved = chapters[0].questions.first { $0.sourceMock != nil }!
+        let oldKey = QuestionBookmarkID.practice(chapter: 1, question: preserved)
         let practiceKey = QuestionBookmarkID.practice(chapter: 1, question: chapters[0].questions[0])
         let marked = ChapterPracticeBank.bookmarkedQuestions(in: chapters, textbook: book, keys: [oldKey, practiceKey])
         precondition(Set(marked.map(\.id)) == [oldKey, practiceKey])

@@ -1,4 +1,59 @@
 {
+  "sky_short_cranes_20261225.png": {
+    "checks": ["reference_match", "labels_clear", "read_at_320", "physical_accuracy"],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "7b51b9708e4eac4269a4f456feb750e6b8a526046b01ae8d45a5084ea8ea1b17",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS図鑑02ショート。大型機と小型機の対比、取り外した部品を別カットで表示。実機の再現ではないと明示。原寸と幅320pxで青い鋼材と橙の小型機が判別でき、全景と字幕を分離。"
+  },
+  "sky_short_lift_20261225.png": {
+    "checks": ["reference_match", "labels_clear", "read_at_320", "physical_accuracy"],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "fb4726c9139f922416200568dae33df1024f6765161da96781fcc0b778d8ad50",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS図鑑02ショート。エレベーターでの部品搬出のイメージ。白背景、銀色の扉と橙色の部品。原寸と幅320pxで荷がかご内に納まり、字幕が図に重ならないことを確認。"
+  },
+  "03_車輪と巻き軸の原理.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f10e8879784a452e19716ee6879ccd69938b2ac136895e98b9868f00cbdc48c1",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS図鑑04用の輪軸の原理模型。白背景、木製の車輪と軸、紺系の金具を立体表示。320px幅と拡大で同軸の巻き取り部からつり荷までを確認。文字は別字幕。"
+  },
+  "1-10_supplement_f27_20261023_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ef07eb5a7caa7b67c0fa3d5bdddd28d52e645b63bc8c663a9d0bdd52f4d90535",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "足で踏む安全スイッチ。この例では足で踏むとスイッチが働き、主回路の電流を遮断します。"
+  },
+  "1-4_climbing_style26_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c22e15de48a8161de734ee0f0716317c2f906ee1b530c41b34d1b3e521e8bda0",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "クレーンが高くなる二つの方式。左はマストの部材を継ぎ足す方式。右は建物の床に反力を取り、機体をせり上げる方式です。"
+  },
   "2-3_storm_quake_trigger.svg": {
     "checks": [
       "reference_match",
@@ -11,6 +66,123 @@
     "style": "standard-3d",
     "subject": "worksite",
     "visual_note": "屋外の機体と建屋内の機体を同じ視点で比較。暴風は屋外、地震は双方で作業再開前の点検。"
+  },
+  "2-3_storm_quake_trigger_std_fallback.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ece1d3c46fe2523dd9cc15bc8f72978a0b3f8110965fc112ee8aa26bd89b9aeb",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "用語集の互換表示：暴風後・地震後の点検。暴風や地震の後は作業を再開する前に、クレーンの各部分に異常がないか点検します。"
+  },
+  "2-5_supplement_f35_20261023_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ccee07f97d1e0928a5cf53aa25a86952def3bc376779e2d5e94e74fd26045eef",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ロープの輪が引き締まるとキンクに。ロープにできた輪を引き締めると、鋭い折れやより崩れが残ります。この損傷をキンクといいます。"
+  },
+  "3-4_contactor_motion_daily_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c94dd37fd52e9aefc8201f3ba660206c1efe08bd93ff80b3d931113d60ed0b1e",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "電磁接触器は電磁石で接点を動かす。通電したコイルが鉄片を引き、主接点が閉じます。電流を切るとばねで元に戻ります。図は仕組みに注目した例です。"
+  },
+  "3-6_grounding_concept21_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "0416fe94aed32d73ce42b5e21bf732f7496ae8862842dd001bd2ca7ea5886f31",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "金属の外箱を接地する。故障で外箱に電気が漏れたとき、接地は電流の通り道をつくり、外箱の電位上昇を抑えます。人体に流れる電流が必ずゼロになるわけではなく、漏電遮断器などと組み合わせます。"
+  },
+  "4-1_action_concept21.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "69b002048abd1fe94983cb98b9d63493ecb4ab2ba580e55a32fe6b6933c3e5a1",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。接点に働く二力は同一直線・逆向き。つり荷では取付点と重心を区別し等長。"
+  },
+  "4-1_balance_example3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "172070f13a0b522e14485dca8f5b0516f94845daea86f60de65dc33bc54ebaf0",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。天秤の腕を2対2.5、荷重矢印を62.5対50、支持力を両者の和の長さで表示。"
+  },
+  "4-1_beam_moments_example4.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "3c3d81e1065503d9961ca80d812bd871996722c1234669bef74cbe9697929514",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。支点二つの青矢印を3対7とし、合計が下向き98 kNの長さと一致。"
+  },
+  "4-4_friction_daily.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "d219c85cb9badc4b6d32031167507bc6883bc1f9cb6ba02bae14813e2fe21c4b",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。水平成分を示す自由体図。静止は10 Nずつ、加速は引く力20 N・摩擦12 N。"
+  },
+  "4-7_supplement_f58_20261023.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "d9b0b5837c6d4c60e3cc4887c2eff63027d46d37b9b44ba9c5f652af6319d3ee",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。支持区間を6本・8本と数え、動く枠との連結、自由端が枠から独立することを確認。"
   },
   "ch2_plate_02_20261129.png": {
     "checks": [
@@ -51,6 +223,266 @@
     "subject": "component",
     "visual_note": "滑車の溝に沿うワイヤロープの両側をたどり、赤い領域が曲がりの内側にあることを確認。"
   },
+  "mech4_beam_weight.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "97269e4551b5f4f0c26f73e96924a36acfb675157f8087ddc6f037ef282aa0a3",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。点荷重12 kNと梁中央の6 kNを位置・比率で区別。"
+  },
+  "mech4_cg_height.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "68ff502ff5f3b4378431fc9d6c8a3e349d6e3f8735027ac9056888a64e91838c",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。三角形の重心から底辺への垂線と全高の寸法が平行。"
+  },
+  "mech4_floor_forces.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "3a58d6b7306fef3491fc91338a336059fff4ec37c42c3300a4061dee6666e2f8",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。同じ箱を二度描き、重心からの下向きの重力と接触面からの上向きの垂直抗力を等長で表示。"
+  },
+  "mech4_four_parts.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "a4c2a90804b7ad62490ee4265e67f39809dcea288c8d45656456647d48ec07a6",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。4区間、重量8.0 kN、張力2.0 kNと二つの速さを設問と照合。"
+  },
+  "mech4_medians.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "885da2d3d4e3b96720bd6c6f6e080520811ffdcb87210db386e6872bac8d5daf",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。二本の中線と点Cが同一の座標で交わり、記号と線を区別できる。"
+  },
+  "mech4_support_test.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "d94a963be035e9eb697242b3c74cd37c763f43541a0fa173341d2a22167123bf",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。1本の連続したロープで、図Aは2区間、図Bは4区間が下枠を支持。解答は図中に表示しない。"
+  },
+  "mech4_tension90.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "dc572d12f96add6ca7722869e5b8002f45ed9ef723e0dcc7aadfc0d61107ee99",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。直交する縦横の分力は等長、1本分の斜め張力は約16.9 kN。"
+  },
+  "mech4_vector_choices.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "4-1_force_vector_clear.png",
+    "sha256": "577e9d7e24589fe92d9a3411812d434f9b48bb13d1d30d506d10ed78178756ef",
+    "style": "standard-concept",
+    "subject": "concept",
+    "visual_note": "320pxと拡大表示で照合。全段の格子と矢印の縮尺を統一。右4・左2・上3に対し候補Bだけが右2・上3。"
+  },
+  "practice_ch3_nodes_pqst.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "exam_12-22_q_v20261103.png",
+    "sha256": "b94fa2be85a2a0c5d49e5503a8b36df45e608da45fb3af8c2ec1628adde627d6",
+    "style": "concept",
+    "subject": "circuit",
+    "visual_note": "既存回路図の抵抗記号・紺の導線と照合。320pxと原寸でP・Q・S・T、電池の極性、6Ωと12Ωの枝が別々に読める。Q–Sは同一ノード。"
+  },
+  "study-coverage-jib-structure_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "98dbad341f847529134d8e54314c1810c42e1938087b9a0b5ea83e44c4a70db0",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ジブの骨組みを見分ける。トラスはパイプを三角形につなぐ構造。ボックスは鋼板を閉じた箱形に組む構造です。形は異なりますが、軽さと剛性を両立させる目的は共通です。"
+  },
+  "study_ch3_wire_resistance_steps.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "study_electric_basics_area.svg",
+    "sha256": "fabc628bba18f686965aff3c50cb6e597a417605797936748ae28ebd42d64e1b",
+    "style": "concept",
+    "subject": "formula",
+    "visual_note": "既存の円形断面の説明図に続く数式図。320pxと原寸で長さ2倍、断面積4倍の二段と最終1/2を確認。"
+  },
+  "study_crane_brace_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "2c5981fc8027ec6dcc15bd4d068323b03104da8199c292e41190be0e2daa90c5",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "主桁と補桁を、斜めにつなぐ。走り出すときや止まるときには水平方向の力が働きます。主桁と補桁を斜めにつなぐと、桁が横にゆがみにくくなります。"
+  },
+  "study_crane_brake_contacts_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "6f0f45fb018737226e2a5380ba4a0a140b2bcea7e753c0205583a826ac830061",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ブレーキはどこに当たる？。左はシューをドラムに押し当て、中央は帯でドラムを締め、右はパッドで円板を挟みます。"
+  },
+  "study_crane_camber_20261219_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "a5fbe2f44fbd07e032697e796adf4a51130a816280f1d38b246a97ec0aca580c",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "荷をつる前と後のガーダ。あらかじめ付けた上向きのそりをキャンバといいます。見比べやすいよう、変形を強調しています。"
+  },
+  "study_crane_claw_tilt_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ccb6e7812377b9958090ef7ee32ea1104f508fcef56d0cb5ba0cf46d2f7c304e",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "同じ3D部品で支持姿勢と荷を置いた後の傾転姿勢を比較。左の傾転・右の巻上げに引出線を付け、幅320pxで文字・爪先の向き・ロープの接続を確認。"
+  },
+  "study_crane_drive_wheels_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "732b66a04b68756fb7130376861a43c058f7c918ba145930a380597d9b55ce64",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "駆動輪と遊動輪。電動機と減速機から動力を伝える側が駆動輪です。もう一方の遊動輪もレール上を転がります。"
+  },
+  "study_crane_flanges_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "18a262838e386956b1bc672072340a11ad191619d676756a7d1d2f4ad99804b9",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "車輪がレールを外れにくい理由。レールの上を転がる面が踏面です。両つばの例では、踏面より外側に張り出した左右のつばが横ずれを抑えます。"
+  },
+  "study_crane_grab_ropes_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "20ef2c337dddae3e190f92ca5a10a1d7270e71565055bfca461b60dcca8f8187",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "グラブバケットはどう開閉する？。支持ロープでバケットを支えます。支持ロープを止めた状態で開閉ロープを繰り出すと口が開き、巻き取ると閉じます。"
+  },
+  "study_crane_ground_clearance_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "228d360b7bae9c8cd066e1217e6d74f6bfa6bf1c2f1bc7542f6bd743848ccd5d",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "地切りしたら、いったん停止。荷が床を少し離れたところで止め、水平につれているか、玉掛用具がずれていないかを確かめます。"
+  },
+  "study_crane_key_plate_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "69c2a7d392f64546ad29d21445cabdee9a1dc11586c0993f3090f6bdbada5d0f",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "固定軸を留めるキー板。キー板を固定軸の溝に掛けてボルトで留めると、軸の回転や軸方向への抜け出しを抑えられます。"
+  },
   "study_crane_overwind_clearance_20261219.svg": {
     "checks": [
       "reference_match",
@@ -63,6 +495,71 @@
     "style": "standard-3d",
     "subject": "clearance",
     "visual_note": "第2章の3D巻過ぎ図と同じ原図。一般25cmと直働式5cm。"
+  },
+  "study_crane_reverse_winding_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "ca62bb7c3ad39734fdf2f175842e55cb04dd4cc87c456d28e8b152e5ff4855fd",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "巻き下げすぎると逆巻きになる。ロープが出切ったあとも同じ向きにドラムを回すと、反対側から巻き取り、巻下げ操作でフックが上がるおそれがあります。"
+  },
+  "study_crane_rope_clip_orientation_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "13131dc8c55453642c0fbf7c1a8a13b613723097acfa723a38bef2fa7bad8258",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "クリップは本体側と端末側を区別。荷重を受ける長い本体側にサドル、折り返した短い端末側にUボルトを当てます。図は1個の向きを示しています。"
+  },
+  "study_crane_rope_inspection_points_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "0c8eec6478cb28cf0800fe7d4d80633252440e8dffa7cf947667f4630b1a9621",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "ロープの点検で見る3か所。左は繰り返し曲げられる部分、中央は端末金具の近く、右は張力をそろえるシーブに掛かる部分です。"
+  },
+  "study_crane_spreader_lock_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "258b48421157397cc0d7b8c3ef93d2f64c22be78d0cc3bc227959369db6d9be3",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "スプレッダはコンテナの四隅で留める。図は四隅のうち1か所を拡大したもの。ロックの先端を長穴に合わせて差し込み、向きを変えると抜けなくなります。"
+  },
+  "study_crane_taper_washer_20261219_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "770e0414a8aca8b4094761f5fcbdf353a4025996bb82a5570683af77f843a822",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "勾配座金が斜面の傾きを埋める。斜めのフランジに厚みの変わる座金を当て、ナットを受ける面がボルトの軸に直角になるようにします。"
   },
   "study_electric_basics_area.svg": {
     "checks": [
@@ -206,6 +703,19 @@
     "style": "concept",
     "subject": "concept",
     "visual_note": "二つの水面の高さと水の流れを分けて示す。"
+  },
+  "study_electric_basics_voltage_standard_v2.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "3-2_pipe_paths_daily.png",
+    "sha256": "4148a400152dc8f24a2dc7276eb1ebdea772dd88522dda0e476c1e96082f4bee",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "標準の配管図と同じ簡潔な仕上げで両端に極名と電位を対応。"
   },
   "study_electric_calc_energy.svg": {
     "checks": [
@@ -493,6 +1003,19 @@
     "subject": "concept",
     "visual_note": "扉の既存のたとえを導入へ移動。"
   },
+  "study_electric_control_roles_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "3-2_pipe_paths_daily.png",
+    "sha256": "cc97b5c0e5b0ecba565141e878378deb2ad322a7d282a16bb66a49bd3fa97457",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "手で動かす扉と、ボタンで動かす扉。左では手が扉を動かし、右ではボタンの指示で駆動装置が動かします。制御器でも、指示を出す役と主回路を開閉する役に注目します。"
+  },
   "study_electric_control_zero.svg": {
     "checks": [
       "reference_match",
@@ -531,6 +1054,19 @@
     "style": "concept",
     "subject": "concept",
     "visual_note": "水位差・一定時間の流量・管の狭まりを別々に表現。"
+  },
+  "study_electric_intro_water_standard_v2.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "3-2_pipe_paths_daily.png",
+    "sha256": "749befc9315ea299573b86a74347d1aa7cc66fc03925df67a4d3ce4628cc210d",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "標準の配管図を見本に、高低の水面と絞り管を描写。"
   },
   "study_electric_intro_winch_3d.svg": {
     "checks": [
@@ -687,6 +1223,45 @@
     "style": "standard-3d",
     "subject": "component",
     "visual_note": "ナイフスイッチの刃と接触部の位置を確認。"
+  },
+  "study_electric_service_spark_std_fallback.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "81656ace33df457453c714a7f58baa1670f240bc6860f7dcd5dc3b368cc66295",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "用語集の互換表示：スパーク。通電中の接点が離れる瞬間、すき間に火花が生じることがあります。"
+  },
+  "study_flange_web_20261218_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "a00c0ded4219013278677c881e56ff52c566a1d878c9a9cf49579d0d141e2cc1",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "I形断面のフランジとウェブ。フランジは主に曲げ、ウェブは主にせん断に抵抗します。手前の切り口で、横板と縦板の位置を確認してください。"
+  },
+  "study_intro_crane_moves_20261218_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c05a951791c58bdb266b6ef235de94a50e499eca6295e1a59d5d681f32773915",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "天井クレーンで荷を運ぶ。荷を床から浮かせ、台車や橋を移動してから目的の位置で下ろします。"
   },
   "study_law_assembly_zone_20261219.svg": {
     "checks": [
@@ -1156,6 +1731,19 @@
     "subject": "worksite",
     "visual_note": "使用場所で検査証を確認する作業者の姿と例外区分を確認。"
   },
+  "study_main_aux_hoists_20261218_std3.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e158e8f9a3385ed3a5fc66cb732dda37bdb2caf1bb7d662870b8c1c939bb369d",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "主巻と補巻をフックで見分ける。主巻の定格荷重は大きく、一般に低速です。補巻は定格荷重が小さく、一般に高速です。"
+  },
   "study_motor_principles_ac.svg": {
     "checks": [
       "reference_match",
@@ -1195,6 +1783,32 @@
     "subject": "concept",
     "visual_note": "既存のアラゴの円板の作例と機序を対応させた。"
   },
+  "study_motor_principles_disk_standard_v2.svg": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f73fb40a8d9fea9c3f0ef76b1c1dd23e7e4b61d56610c221231328c1e6393185",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "標準技術図の質感で円板を挟む磁極と同方向の運動を確認。"
+  },
+  "study_motor_principles_disk_standard_v2_std_fallback.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "a386c0b9b5f08b358e874d7d2840174d5c862d201d43c0f6b5260f46a5617cc5",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "用語集の互換表示：回転磁界・誘導電流。磁石を円板の縁に沿って動かすと、円板には誘導電流が流れ、磁石に触れなくても同じ向きに回り始めます。"
+  },
   "study_motor_principles_efficiency.svg": {
     "checks": [
       "reference_match",
@@ -1233,6 +1847,19 @@
     "style": "standard-3d",
     "subject": "machine",
     "visual_note": "巻上げ装置の電動機、減速機、ドラム、ロープを確認。"
+  },
+  "study_motor_principles_jobs_std_fallback.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "65b19974906db310d3f142212b635ed07df0712aaab6d94f58b71cbee90ada13",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "用語集の互換表示：電動機(モーター)。電動機の回転を仕事に変える例です。巻上げではドラムを回して荷を上下させ、横行・走行では車輪に回転を伝えます。"
   },
   "study_motor_principles_rotors.svg": {
     "checks": [
@@ -1311,6 +1938,19 @@
     "style": "standard-3d",
     "subject": "component",
     "visual_note": "回転軸上の円板、電磁石の励磁コイルと空隙を確認。"
+  },
+  "study_motor_speed_eddy_std_fallback.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "f91f8d6d80f46891de305c8aefd1bccca00d9b0eb86a1ba5f12c6b074af3c6c9",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "用語集の互換表示：電気ブレーキの方式。円板が磁極の間を動くと渦電流が流れ、回転を妨げる向きの力が働きます。円板と磁極は接触しません。"
   },
   "study_motor_speed_energy.svg": {
     "checks": [
@@ -1403,6 +2043,19 @@
     "subject": "concept",
     "visual_note": "既存台車イラストの水面を比較し、大小の加速度を見分ける。"
   },
+  "study_motor_speed_start_std3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "3-2_pipe_paths_daily.png",
+    "sha256": "795ce2937fa7d0ae5bcc8ad2374ca245c72d614b5ae6fb8426ea14688759ab31",
+    "style": "concept",
+    "subject": "concept",
+    "visual_note": "右へ走り出す台車と水面。台車が右へ急に加速すると水は後ろに残り、水面が大きく傾きます。横行・走行で急に動き始めると荷が揺れるのも、慣性があるためです。巻上げではブレーキを緩めた瞬間から荷を支える力が必要です。"
+  },
   "study_power_feed_cable.svg": {
     "checks": [
       "reference_match",
@@ -1454,6 +2107,19 @@
     "style": "standard-3d",
     "subject": "component",
     "visual_note": "一極を取り出し、連続した周面と接触するブラシを示す。"
+  },
+  "study_power_feed_ring_std_fallback.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "efc56c5bc5e2265370b6d03e5537f3582ef9d7af5e0b0cd93fbd28de9d3784a0",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "用語集の互換表示：ブラシ・スリップリング。回転側の導電性のリングに固定側のブラシが接触し、回転を続けながら電気を受け渡します。"
   },
   "study_power_feed_selection.svg": {
     "checks": [

@@ -44,10 +44,13 @@ def check(condition, message):
 def validate(bank, n, anchors, resources, stems):
     check(bank["round"] == n and bank["title"].strip() and bank["questions"], f"第{n}章の見出し・問題が必要です")
     figures, seen = set(), set()
+    retired = bank.get("retiredNos", [])
+    check(isinstance(retired, list) and all(type(v) is int and v > 0 for v in retired)
+          and len(set(retired)) == len(retired), "廃止した保存番号の一覧が不正です")
     for q in bank["questions"]:
         no = q["no"]
         at = f"第{n}章 問{no}"
-        check(type(no) is int and no > 0 and no not in seen, at + " 問題番号が不正または重複")
+        check(type(no) is int and no > 0 and no not in seen and no not in retired, at + " 問題番号が不正、重複または廃止済み")
         seen.add(no)
         stem = q["text"].strip()
         check(stem and stem not in stems and q["explanation"].strip(), at + " 重複した設問または本文・解説の不足")
@@ -76,12 +79,13 @@ def validate(bank, n, anchors, resources, stems):
 
 def append_questions(bank, draft, n):
     check(isinstance(draft, list) and draft, "追加データには問題の配列を指定してください")
-    number = max(q["no"] for q in bank["questions"])
+    number = max(bank.get("lastAssignedNo", 0), max(bank.get("retiredNos", []) or [0]),
+                 max(q["no"] for q in bank["questions"]))
     additions = []
     for offset, row in enumerate(draft, start=1):
         check(isinstance(row, dict) and "no" not in row, "追加する問題の no は自動採番です")
         additions.append({"no": number + offset, "subject": SUBJECTS[n-1], **row})
-    return {**bank, "questions": bank["questions"] + additions}
+    return {**bank, "questions": bank["questions"] + additions, "lastAssignedNo": number + len(additions)}
 
 
 def save_append(path, original, updated):
@@ -141,6 +145,15 @@ def release(remote, banks, resources, publish):
     book, _ = remote.read(BOOK)
     check(book is not None and matches(entries.get(BOOK), book), "本番教材と目録の指紋が一致しません")
     anchors = book_ids(json.loads(book))
+    from question_patterns import check_groups
+    def published_json(key):
+        data, _ = remote.read(key)
+        check(data is not None and matches(entries.get(key), data), "公開中の問題と目録が一致しません " + key)
+        return json.loads(data)
+
+    other_banks = [published_json("content/" + bank_name(n)) for n in range(1, 5)
+                   if n not in banks and "content/" + bank_name(n) in entries]
+    check_groups(published_json("content/exams.json"), [*banks.values(), *other_banks])
     blobs, stems = {}, set()
     for n, bank in banks.items():
         for key in sorted(validate(bank, n, anchors, resources, stems)):
@@ -162,9 +175,12 @@ def release(remote, banks, resources, publish):
             if old is not None:
                 check(matches(entries.get(key), old), "本番ファイルと目録が一致しません " + key)
                 if key.endswith(".json"):
-                    existing = {q["no"] for q in json.loads(old)["questions"]}
-                    incoming = {q["no"] for q in json.loads(blob)["questions"]}
-                    check(existing <= incoming, "公開済みの問題番号が欠けています " + key)
+                    previous, updated = json.loads(old), json.loads(blob)
+                    existing = {q["no"] for q in previous["questions"]}
+                    incoming = {q["no"] for q in updated["questions"]}
+                    retired = set(updated.get("retiredNos", []))
+                    check(existing <= incoming | retired and set(previous.get("retiredNos", [])) <= retired,
+                          "公開済みの問題番号が廃止一覧にもありません " + key)
             else:
                 check(key not in entries, "公開ファイルが見つかりません " + key)
         changes[key] = (blob, tag, old != blob)
@@ -228,6 +244,8 @@ def main():
         validate(bank, n, anchors, RES, stems)
         banks[n] = bank
         print(f"第{n}章 {len(bank['questions'])}問")
+    from question_patterns import check_patterns
+    check_patterns(RES, overrides=banks)
     if args.append:
         save_append(path, original, bank)
     if args.plan or args.publish:

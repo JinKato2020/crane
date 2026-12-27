@@ -85,44 +85,50 @@
     {
       "id": "yokohama-hammerhead",
       "title": "横浜港ハンマーヘッドクレーン",
-      "subtitle": "横浜・新港ふ頭｜1914年設置・最大50トン",
+      "subtitle": "横浜・新港ふ頭｜船に鋼材を積んだ英国製の50トン機",
       "exterior": {
         "id": "exterior",
-        "title": "船と岸壁の間をつないだ50トン起重機",
+        "title": "塔が柄、水平の腕が金づちの頭",
         "asset": "atlas_yokohama_hammerhead_20240210",
-        "caption": "地面に固定された鉄骨の塔と、その上に載った水平の腕（ジブ）。遠くから見ると、塔を柄、ジブを頭にした金づちの形です。隣の施設「横浜ハンマーヘッド」の名前もこの機体に由来します。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://commons.wikimedia.org/wiki/File:Yokohama_20240210_122739.jpg\nhttps://creativecommons.org/licenses/by/4.0/"
+        "caption": "横から見ると、鉄骨の塔の左右に一本の腕が張り出しています。金づちに似たこの輪郭が「ハンマーヘッド」の由来です。塔の脚は岸壁に固定され、上部が向きを変えて船側と陸側を結びます。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://commons.wikimedia.org/wiki/File:Yokohama_20240210_122739.jpg\nhttps://creativecommons.org/licenses/by/4.0/"
       },
       "details": [
         {
           "id": "jib",
-          "title": "真下から見る、水平ジブと赤いフック",
+          "title": "腕の下にある、小さな赤いフック",
           "asset": "atlas_yokohama_hammerhead_20200120",
-          "caption": "写真の左側、水平ジブの下に赤いフックが見えます。塔の高さは機械室の上まで約31 m、アーム全長は約43 mです。岸壁から船まで、どう荷を運んだのか想像しながら見上げてみましょう。\n\n写真「YOKOHAMA HAMMERHEAD - Hammerhead crane 03.jpg」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）\nhttps://commons.wikimedia.org/wiki/File:YOKOHAMA_HAMMERHEAD_-_Hammerhead_crane_03.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/"
+          "caption": "写真左側、水平の腕の下に赤いフックが見えます。荷の重みは、フックから腕、塔の脚、そして岸壁の下に隠れた基礎へと伝わります。足元の斜め材は、塔を三角形に組んで支える骨組みの一部です。\n\n写真「YOKOHAMA HAMMERHEAD - Hammerhead crane 03.jpg」／NEO-NEED（Wikimedia Commons、CC BY-SA 4.0）\nhttps://commons.wikimedia.org/wiki/File:YOKOHAMA_HAMMERHEAD_-_Hammerhead_crane_03.jpg\nhttps://creativecommons.org/licenses/by-sa/4.0/"
         }
       ],
       "fieldCase": {
-        "location": "横浜・新港ふ頭｜現・ハンマーヘッドパーク",
-        "story": "英国コーワンス・シェルドン社製の電動クレーン。新港ふ頭が完成した1914年に、日本初の港湾荷役専用クレーンとして設置されました。2001年まで88年間、横浜港の荷役を支えた実機が、今もふ頭の先端に残っています。",
-        "sourceURL": "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/kowan/2020/20200821165911229.files/0002_20200821.pdf#page=2"
+        "location": "横浜港・新港ふ頭西側の突堤",
+        "story": "かつて横浜港では、大きな船が沖に泊まり、「はしけ」という小舟が船と陸の間を往復していました。重い貨物ほど、途中で積み替える手間がかかります。\n\n横浜では1899年に新港ふ頭の埋め立てが始まり、1914年、岸壁に船を横づけして鋼材などを直接積み降ろしできる大型クレーンが据え付けられました。港で貨物を扱うために設けられた、日本初の荷役専用クレーンです。",
+        "sourceURL": "https://www.hammerhead.co.jp/history/"
       },
       "trivia": [
         {
-          "title": "沖の船へ、小舟で運んでいた",
-          "story": "以前は、荷を人の手で積み降ろししたり、大きな船が沖にいるときは小舟の「はしけ」に積み替えたりしていました。このクレーンがあると、岸壁に寄せた船に重い鋼材などを直接積み降ろしできます。50トンの力は、荷物の運び方そのものを変えました。",
-          "sourceName": "国土交通省の土木遺産認定資料",
-          "sourceURL": "https://www.pa.ktr.mlit.go.jp/kyoku/03info/03kisya/2018/181003dobokugakkaisennsyoudobokuisann_hammerhead.pdf"
+          "title": "船を降りた荷物の、その先",
+          "story": "1917年の新港ふ頭には、同時に13隻が接岸できました。貨物を一時的に置く上屋、赤レンガ倉庫、発電所が並び、鉄道が初代横浜駅（現在の桜木町駅）まで通じていました。クレーンは、海上輸送と陸上輸送が出会う場所に置かれていたのです。",
+          "sourceName": "横浜ハンマーヘッド「ヒストリー」",
+          "sourceURL": "https://www.hammerhead.co.jp/history/"
         },
         {
-          "title": "関東大震災をしのいだ、見えない足元",
-          "story": "1923年の地震を大きな損傷なく切り抜けた理由の一つが「ニューマチックケーソン基礎」。箱の下部に圧縮空気を送り、水が入るのを防ぎながら掘り進め、箱を地中へ沈めてつくる基礎です。立派な鉄骨の下には、100年以上この機体を支えてきた構造があります。",
-          "sourceName": "土木学会の機体・基礎の記録",
+          "title": "同時期に輸入された5基で、横浜だけ違う仕事をした",
+          "story": "長崎・呉・佐世保・横須賀の4基は、船に重い装備を取り付ける仕事を担いました。横浜の1基が扱ったのは、商船が運ぶ貨物です。当時の5基のうち、機体が残るのは横浜・長崎・佐世保です。",
+          "sourceName": "土木学会関東支部「横浜港ハンマーヘッドクレーン」",
           "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
         },
         {
-          "title": "同時期に輸入された5基で、商業港向けは横浜だけ",
-          "story": "ほかの4基は長崎・呉・佐世保・横須賀に置かれ、艦船に取り付ける重い部品を運びました。横浜の1基は商業貨物の積み降ろしが仕事。同じ金づち形でも、活躍した現場が違います。当時の5基のうち横浜・長崎・佐世保の3基が残っています。",
-          "sourceName": "土木学会の歴史解説",
+          "title": "1923年、関東大震災に耐えた足元",
+          "story": "新港ふ頭の施設が大きな被害を受ける中、この機体は大きく損傷せずに残りました。その理由の一つが、地上からは見えない基礎です。箱の底の作業室に圧縮空気を送り、地下水の流入を抑えて土を掘り、箱を地中へ沈める工法でした。",
+          "sourceName": "土木学会関東支部・機体と基礎の記録",
           "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
+        },
+        {
+          "title": "2001年まで貨物を運び、今は公園の中心に",
+          "story": "横浜市の記録では、1914年から2001年までの88年間、貨物の積み降ろしに使われました。2018年に土木学会選奨土木遺産に認定され、2020年には実機を囲むハンマーヘッドパークが開園。船と岸壁がどれほど近かったかを、当時の設置場所で見られます。",
+          "sourceName": "横浜市港湾局・公園の開園資料",
+          "sourceURL": "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/kowan/2020/20200821165911229.files/0002_20200821.pdf#page=2"
         }
       ],
       "specifications": {
@@ -130,12 +136,12 @@
         "scope": "横浜港・新港ふ頭に残る実機",
         "items": [
           {
-            "label": "メーカー",
-            "value": "コーワンス・シェルドン（英国）"
+            "label": "製造",
+            "value": "英国コーワンス・シェルドン社"
           },
           {
-            "label": "設置年",
-            "value": "1914年"
+            "label": "製作／設置",
+            "value": "1913年製作・1914年設置"
           },
           {
             "label": "最大つり上げ能力",
@@ -150,13 +156,21 @@
             "value": "約18 m"
           },
           {
-            "label": "機械室上部までの高さ",
-            "value": "30.7 m"
+            "label": "機械室の高さ",
+            "value": "下部26.0 m・上部30.7 m"
+          },
+          {
+            "label": "脚部",
+            "value": "2段のトラス組構造"
+          },
+          {
+            "label": "基礎",
+            "value": "ニューマチックケーソン"
           }
         ],
-        "note": "約43 mは金づち形のアーム全体の長さです。",
+        "note": "43 mは、塔の左右に伸びる腕を両端まで測った長さです。約18 mは旋回半径。長い腕の全長と、回転の中心からの距離を区別すると、機体の大きさをつかめます。",
         "sourceName": "土木学会の機体資料",
-        "sourceURL": "https://www.jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
+        "sourceURL": "https://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html"
       }
     },
     {

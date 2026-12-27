@@ -9,10 +9,10 @@
       "parts": [
         {
           "id": "field-story",
-          "title": "船と岸壁を結んだ50トンクレーン",
+          "title": "新港ふ頭の海と陸を結んだ電動クレーン",
           "x": 0.53,
           "y": 0.56,
-          "description": "1914年に横浜港の新港ふ頭に設置された、日本初の港湾荷役専用クレーン。英国製の電動式で、鋼材など最大50トンの貨物を船と岸壁の間で積み降ろししました。塔の上に水平の腕が伸びた形が、金づちの頭に似ています。実機はハンマーヘッドパークに保存されています。\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://creativecommons.org/licenses/by/4.0/",
+          "description": "沖の船から小舟に積み替えていた重い貨物を、接岸した船と岸壁の間で直接運ぶための機体です。英国コーワンス・シェルドン社が1913年に製作し、1914年に横浜港へ設置。最大50 tをつり上げ、腕の全長は約43 m、旋回半径は約18 m、機械室上部までの高さは30.7 mです。\n\n鉄骨の塔の下には、圧縮空気を使って地中に築いた基礎があります。1923年の関東大震災をしのぎ、2001年まで貨物の積み降ろしに活躍しました。2018年に土木学会選奨土木遺産に認定され、現在はハンマーヘッドパークに保存されています。\n\n出典：土木学会関東支部・横浜市港湾局\nhttps://jsce.or.jp/branch/kanto/04_isan/h30/h30_3.html\nhttps://www.city.yokohama.lg.jp/city-info/koho-kocho/press/kowan/2020/20200821165911229.files/0002_20200821.pdf#page=2\n\n写真「Yokohama 20240210 122739.jpg」／Ka23 13（Wikimedia Commons、CC BY 4.0）\nhttps://creativecommons.org/licenses/by/4.0/",
           "reference": {
             "section": "1-4",
             "blockID": "1-4-54e2140444a2"
