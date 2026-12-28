@@ -2335,5 +2335,529 @@
     "style": "standard-3d",
     "subject": "component",
     "visual_note": "露出導体と金属ダクトの切欠きを比較。"
+  },
+  "sns_202610_q22_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "acd55e62b16ef5ceae1789348dcf87250613e9eca5cd721f678281a1778a8322",
+    "subject": "circuit",
+    "visual_note": "SNS 2026後期 問22 解説。320pxと拡大で確認。A〜E間、8Ωの後の分岐と合流を確認。Bと配線を分離。"
+  },
+  "sns_202610_q22_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "7058caeba3af9e794a96a42281e4e91204751692ddc31dea86c381fadcbd49c0",
+    "subject": "circuit",
+    "visual_note": "SNS 2026後期 問22 出題。320pxと拡大で確認。A〜E間、8Ωの後の分岐と合流を確認。Bと配線を分離。"
+  },
+  "sns_202610_q29_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "f7972aaed48fc75b35b870fd484250594b73b2dcc65a6ce0d667060b5f7960b1",
+    "subject": "circuit",
+    "visual_note": "SNS 2026後期 問29 解説。320pxと拡大で確認。電流計が直列、電圧計が負荷に並列。記号と線の余白を照合。"
+  },
+  "sns_202610_q31_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "83cdb6ea84fa95cace521552acb2c6d32920381d871ce6d5574dd18fe2d58354",
+    "subject": "graph",
+    "visual_note": "SNS 2026後期 問31 解説。320pxと拡大で確認。三力の各成分を同じ尺度で投影。正負と向きを照合。"
+  },
+  "sns_202610_q31_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "1c82fd788c36272828ed65d628a6dbcd39726a9683f61ae20a23900274aab9fa",
+    "subject": "graph",
+    "visual_note": "SNS 2026後期 問31 出題。320pxと拡大で確認。三力の各成分を同じ尺度で投影。正負と向きを照合。"
+  },
+  "sns_202610_q32_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "d4675d5943e6d95b7ec8a9b2391e26be2e7e4d5e4a0f0a04311c3cd8e32dc762",
+    "subject": "graph",
+    "visual_note": "SNS 2026後期 問32 解説。320pxと拡大で確認。0秒10、1秒15、2秒20の傾きと縦軸、単位を照合。"
+  },
+  "sns_202610_q33_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c5d5478d1d6721023e7bc3660e101dadb45ad218965716551f173a3af3022fc0",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問33 解説。320pxと拡大で確認。支点の左右の比3対4、Pまで20cm。左右のおもりが画面内に収まる。"
+  },
+  "sns_202610_q33_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "1a8463b9a77f7a0e83e9542562b10f56c7a89c2ae2ee4ef3b5c723f2a311f15d",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問33 出題。320pxと拡大で確認。支点の左右の比3対4、Pまで20cm。左右のおもりが画面内に収まる。"
+  },
+  "sns_202610_q34_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "d93213eb6071b96896876267d36bbbabf9d6e7b2bb4fe6fa4e1de0d8c1605614",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問34 解説。320pxと拡大で確認。床と物体の接触面、水平の引く力の向き、490Nを確認。"
+  },
+  "sns_202610_q34_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "4bc663b06d0b25f0dcf7b563251676de5cee36ada38e8244233d16c7a956e00b",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問34 出題。320pxと拡大で確認。床と物体の接触面、水平の引く力の向き、490Nを確認。"
+  },
+  "sns_202610_q35_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "af889344d1f1f9a7e5731acd89a81606312bfc4b23af994acaccce00ebec2459",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問35 解説。320pxと拡大で確認。箱の右下角が支点、重心からの鉛直線は支点より右。接地点と線の分離を確認。"
+  },
+  "sns_202610_q35_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "507d98fba018da7bbe1e09b890693d0e6b2b71fe811ccecee02f36efcc7decf6",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問35 出題。320pxと拡大で確認。箱の右下角が支点、重心からの鉛直線は支点より右。接地点と線の分離を確認。"
+  },
+  "sns_202610_q36_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "20a9d3838bc21165948b1cd8cd7b85d9775496590585f4bccd296e82ee900043",
+    "subject": "concept",
+    "visual_note": "SNS 2026後期 問36 解説。320pxと拡大で確認。円柱と円錐、三角柱と球を対に配置し、上面の陰影と各記号を確認。"
+  },
+  "sns_202610_q36_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "5f6832c47dd5c47e39a8ecf2150c5c939571296b0f24239fdab13891e2272ea6",
+    "subject": "concept",
+    "visual_note": "SNS 2026後期 問36 出題。320pxと拡大で確認。円柱と円錐、三角柱と球を対に配置し、上面の陰影と各記号を確認。"
+  },
+  "sns_202610_q37_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c0c3c22d37123b5a21b842739e27f4cf69683faff39d91b398469f25523129cb",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS 2026後期 問37 解説。320pxと拡大で確認。フックの曲がりと荷重方向、引張りと曲げの説明を分離。"
+  },
+  "sns_202610_q38_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "4927f4f802d001baf901f6394660a0663a6e937fcdefcf26597e3aa91324ebac",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS 2026後期 問38 解説。320pxと拡大で確認。柱上面の面積比1対2を半径比で表現。切断面の強調色を確認。"
+  },
+  "sns_202610_q39_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c48c77dfa5dab161ee2cc2d6d6a6b50fe374ad59cf83f660658317edfd3ffac4",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問39 解説。320pxと拡大で確認。左右対称の２本づり。つり角と片側角を別の画面で表記。"
+  },
+  "sns_202610_q39_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "9c65908e01a93aace7150705097a239312fa3eae5a5badb09f84078647cdbe6d",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026後期 問39 出題。320pxと拡大で確認。左右対称の２本づり。つり角と片側角を別の画面で表記。"
+  },
+  "sns_202610_q40_explanation.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3a15d9fe2a7a0b33ad68079574a772c54d6c2ab7df0a45bcb833e46a80d0c67c",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026後期 問40 解説。320pxと拡大で確認。左上固定端から動滑車3個と定滑車、床と天井の向き替えを経て右の引き端まで追跡。"
+  },
+  "sns_202610_q40_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "fb8a40bcbd39936459d14ed84f1deab60e37e7c7ba0588aac52da12a5c3e6dd6",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026後期 問40 出題。320pxと拡大で確認。左上固定端から動滑車3個と定滑車、床と天井の向き替えを経て右の引き端まで追跡。"
+  },
+  "sns_202604_q22_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "fbba6009a3a2178e0ee2e4a419d3c92296f5e61002ed71b458772ce9df15896c",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS 2026年4月 問22 解説。320pxと拡大で確認。同じ長さの円柱の半径比1対2、断面積比1対4を確認。"
+  },
+  "sns_202604_q32_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "e3dfc3614575ee365bbfafab72029eed175b3ed093182b1861ff9addd4b4ead0",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026年4月 問32 解説。320pxと拡大で確認。支点間を8mと5mに分割し、荷の位置と柱の位置を照合。"
+  },
+  "sns_202604_q32_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c8fe015208e2ab0d9065ffadb99ae9850db917ffdf303fbae02b2d080ffb4e55",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026年4月 問32 出題。320pxと拡大で確認。支点間を8mと5mに分割し、荷の位置と柱の位置を照合。"
+  },
+  "sns_202604_q33_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "36ffdc916b0445bcf1dc976234adc2814d911697e22e0cea403ebdf2cfd172b9",
+    "subject": "concept",
+    "visual_note": "SNS 2026年4月 問33 解説。320pxと拡大で確認。立方体の辺の比1対2、分割方向、ラベルの余白を確認。"
+  },
+  "sns_202604_q34_explanation4.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "58b772df4653d8ace850e9e26196c3f90b21046c28554a988241fb50f912a05a",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問34 解説。320pxと拡大で確認。接地角と重心からの鉛直線の位置、転倒前後を照合。"
+  },
+  "sns_202604_q34_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "3f77e4fc219008dbfa45da1ec7de7dbc222a37b726199a1bd9a5d0a48b7a444a",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問34 解説。320pxと拡大で確認。接地角と重心からの鉛直線の位置、転倒前後を照合。"
+  },
+  "sns_202604_q35_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "e00ea10d2ec59251a358cd74867f4b9247f7032f75fb7386dcd8b97b52d70435",
+    "subject": "graph",
+    "visual_note": "SNS 2026年4月 問35 解説。320pxと拡大で確認。移動ベクトルの縦横3対4、直角記号、出題時に斜辺を隠す構成を確認。"
+  },
+  "sns_202604_q35_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "sha256": "d85df376c871cbf6370fc5a0c84497bcc525ea94623fb20795372731443c9fc9",
+    "subject": "graph",
+    "visual_note": "SNS 2026年4月 問35 出題。320pxと拡大で確認。移動ベクトルの縦横3対4、直角記号、出題時に斜辺を隠す構成を確認。"
+  },
+  "sns_202604_q36_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "51fe481a9c1eae6202bdd3bf6ce75073a436e84228ca6adca2fbec2254f507e9",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問36 解説。320pxと拡大で確認。水平な力の作用方向、床と箱の接触面を照合。"
+  },
+  "sns_202604_q38_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "5a4f51f178a92349ea549fbdd501717dfaf52dcee6160183ffd7a24248c9c16f",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS 2026年4月 問38 解説。320pxと拡大で確認。直径の線が丸棒の円形断面を横断すること、荷の単位を照合。"
+  },
+  "sns_202604_q38_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "d8b0b4025c838f7dc626b792fc9e0bf14ea0374ecb45fc4fa6e1cf58f0d77a88",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS 2026年4月 問38 出題。320pxと拡大で確認。直径の線が丸棒の円形断面を横断すること、荷の単位を照合。"
+  },
+  "sns_202604_q39_explanation3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "225cf717403023b56e6d1ceef201a4e08bce4fa75030f6706ddb22a5b92a5289",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問39 解説。320pxと拡大で確認。左右対称の2本づり。鉛直の破線と角度表示、各例の質量との対応を確認。"
+  },
+  "sns_202604_q39_explanation4.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "c8e4a2dc85f631afa137329b9a6b3b1c82d774d34ece4e50800153b5b779364a",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問39 解説。320pxと拡大で確認。左右対称の2本づり。鉛直の破線と角度表示、各例の質量との対応を確認。"
+  },
+  "sns_202604_q39_explanationask.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "505e085fbd55a2ce93b54da4736bc10fde30ff0eb2799f9b0f3b5ca843973c08",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問39 解説。320pxと拡大で確認。左右対称の2本づり。鉛直の破線と角度表示、各例の質量との対応を確認。"
+  },
+  "sns_202604_q39_question.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "b7096c20cf4e6b442ecce244f31d545a668e6dbb38b6659bc0d9b093481f06d2",
+    "style": "standard-3d",
+    "subject": "worksite",
+    "visual_note": "SNS 2026年4月 問39 出題。320pxと拡大で確認。左右対称の2本づり。鉛直の破線と角度表示、各例の質量との対応を確認。"
+  },
+  "sns_202604_q40_explanation3.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "5f4472ca18871f7ba90f56330d7c72b32d3937918cda36b014e6a1c160772e1a",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026年4月 問40 解説。320pxと拡大で確認。固定端から動滑車2個の左右4本、定滑車2個、引く端を追跡。強調順を確認。"
+  },
+  "sns_202604_q40_explanation4.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "aba85c4049c4d349eb63c070f49828e0d673d715b4fa910bc0e238b657b15d61",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026年4月 問40 解説。320pxと拡大で確認。固定端から動滑車2個の左右4本、定滑車2個、引く端を追跡。強調順を確認。"
+  },
+  "sns_202604_q40_explanationwhy.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "bf37052fbfb48b6b24f12bba92099ae4dd09c36feea4bbf3166408fa69898e01",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS 2026年4月 問40 解説。320pxと拡大で確認。固定端から動滑車2個の左右4本、定滑車2個、引く端を追跡。強調順を確認。"
+  },
+  "sns_day200_booth.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "d9f014458e3a77fd5044d793181a12dbfe7782182c9f6565bef50551eede8985",
+    "style": "standard-3d",
+    "subject": "machine",
+    "visual_note": "SNS「地上200m」解説用。指定見本と並べ、320pxと拡大で金属の陰影、形状、文字領域の分離を確認。窓・座席と左右レバーの位置。寸法は大林組の例として別欄に表示。"
+  },
+  "sns_day200_mast.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "bce165b790fed89e23831d2f27619065ba6fe04022290b4b9f1beb13903d952c",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS「地上200m」解説用。指定見本と並べ、320pxと拡大で金属の陰影、形状、文字領域の分離を確認。マストの筋交いとはしご。広島の基礎部からの高低差と想定事例を区別。"
+  },
+  "sns_day200_radio.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "4c2b83c7b5e34d13518f2286f8f6922772b456fa0643cea91406462a9264f625",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS「地上200m」解説用。指定見本と並べ、320pxと拡大で金属の陰影、形状、文字領域の分離を確認。無線機とハンドマイク。現場と運転士の連携を示す。"
+  },
+  "sns_day200_wind.png": {
+    "checks": [
+      "reference_match",
+      "labels_clear",
+      "read_at_320",
+      "physical_accuracy"
+    ],
+    "reference": "ch2_plate_03_20261129.png",
+    "sha256": "2218b2d0ee2539205a4c9240a9614657a9b5a470cc9f2a7c43dbd7fac4e1fccc",
+    "style": "standard-3d",
+    "subject": "component",
+    "visual_note": "SNS「地上200m」解説用。指定見本と並べ、320pxと拡大で金属の陰影、形状、文字領域の分離を確認。風杯式風速計の立体回転カット。三つのカップの開口を円周の接線方向に統一し、支柱・腕・カップの接続を確認。"
   }
 }
